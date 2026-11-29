@@ -6,7 +6,7 @@ load(csv_path) does, in order:
   3. drop Protocol 0 flows
   4. causal source time-window features (w10_flows, w60_flows, w60_dports, w60_dsts)
   5. drop attacker background flows and negative-time flows
-  6. chronological 70/30 split inside each (capture, label, attack source)
+  6. chronological 56/14/30 split (train / validation / test) inside each (capture, label, attack source)
 
 It returns a SimpleNamespace so every stage script uses the exact same data.
 """
@@ -39,13 +39,18 @@ LIGHT0 = ['Flow Duration', 'Tot Fwd Pkts', 'Tot Bwd Pkts', 'TotLen Fwd Pkts', 'T
 WIN = ['w10_flows', 'w60_flows', 'w60_dports', 'w60_dsts']
 CLASSES = ['Benign', 'Reconnaissance', 'Initial access', 'Lateral movement', 'Exfiltration']
 
-# Tier (= scenario) label scopes
-TIER_SCOPES = {
-    'T1': ['Benign', 'MQTT attack'],                       # life-support / patient monitoring
-    'T2': ['Benign', 'Server SSH guess'],                  # clinical support server
-    'T3': ['Benign', 'Reconnaissance', 'Device PW guess',  # CCTV chain
-           'Lateral movement', 'Exfiltration'],
+# Detectors are named by behavior and run on every flow, whatever the device (detection).
+# The device tier (1-3, a table the clinic fills in by IP) only decides the response (WBS 8).
+# Each detector learns the MedSec-25 labels that show its behavior. In MedSec-25 each behavior
+# happened to hit one kind of device (flood: MQTT broker, guess: SSH server, stages: IoMT devices),
+# which is why the labels look device-specific; the detectors are not.
+DETECTORS = {
+    'flood': ['Benign', 'MQTT attack'],                       # service flood
+    'guess': ['Benign', 'Server SSH guess'],                  # login guessing
+    'stage': ['Benign', 'Reconnaissance', 'Device PW guess',  # attack stages: recon, login guessing,
+              'Lateral movement', 'Exfiltration'],            #   lateral movement, exfiltration
 }
+DETS = list(DETECTORS)
 
 
 def _windows(o, cap_, src_, sec_, dp_, di_, W):
@@ -150,14 +155,17 @@ def load(csv_path, verbose=True):
     say('[DATA] after drops', len(d))
     say(pd.crosstab(d.cap, d.y).to_string())
 
-    # ---- 6) chronological 70/30 split inside each (capture, label, attack source) ----
+    # ---- 6) chronological 56/14/30 split inside each (capture, label, attack source) ----
+    #      train = first 56%, validation = next 14% (settings are chosen here), test = last 30% (looked at once)
     d = d.sort_values(['cap', 'y', 'att', 'ts'], kind='stable').reset_index(drop=True)
     g = d.groupby(['cap', 'y', 'att'])
     split_rank = (g.cumcount() / g['ts'].transform('size')).values
-    tr = split_rank < 0.7; te = ~tr
+    tr = split_rank < 0.56
+    va = (split_rank >= 0.56) & (split_rank < 0.70)
+    te = split_rank >= 0.70
     y, cap, att = d.y.values, d.cap.values, d.att.values
-    say('[SPLIT] train', int(tr.sum()), 'test', int(te.sum()))
-    say('[SPLIT] test per class', pd.Series(y[te]).value_counts().to_dict())
+    say('[SPLIT] train', int(tr.sum()), 'valid', int(va.sum()), 'test', int(te.sum()),
+        'total', int(tr.sum() + va.sum() + te.sum()), 'overlap', int((tr & va).sum() + (tr & te).sum() + (va & te).sum()))
 
     feat2 = [c for c in feat if d[c].nunique() > 1]
     IDENT = [c for c in IDENTITY_COLS if c in feat2]
@@ -175,21 +183,50 @@ def load(csv_path, verbose=True):
     ys[(y == 'Initial access') & (att == '108')] = 'MQTT attack'
     ys[pwv & srv] = 'Server SSH guess'
     ys[pwv & ~srv] = 'Device PW guess'
+    cnt = pd.DataFrame({'train': pd.Series(ys[tr]).value_counts(), 'valid': pd.Series(ys[va]).value_counts(),
+                        'test': pd.Series(ys[te]).value_counts()}).fillna(0).astype(int)
+    say('[SPLIT] flows per label\n' + cnt.to_string())
+    small = cnt[cnt.valid < 500]
+    say('[SPLIT] small validation classes (scores will be noisy):', small.valid.to_dict())
 
     def prep(cols):
         X = d[cols].to_numpy(dtype='float64'); X[~np.isfinite(X)] = -1; return X
 
     say(f'[LOAD] done {time.time() - t0:.0f}s')
-    return SimpleNamespace(d=d, y=y, ys=ys, cap=cap, att=att, tr=tr, te=te, split_rank=split_rank,
+    return SimpleNamespace(d=d, y=y, ys=ys, cap=cap, att=att, tr=tr, va=va, te=te, trva=tr | va, split_rank=split_rank,
                            FULL=FULL, IDENT=IDENT, LIGHT=LIGHT, WIN=WIN, prep=prep)
 
 
-def tier_mask(D, tier):
-    return np.isin(D.ys, TIER_SCOPES[tier])
+WEIGHT_OPTIONS = {'balanced': (1.0, 1.0), 'benign x10': (10.0, 1.0), 'attack x10': (1.0, 10.0)}
+DEFAULT_WEIGHTS = {'flood': 'benign x10', 'guess': 'balanced', 'stage': 'balanced'}   # before stage 2 has run
+
+
+def det_weights(out='outputs'):
+    """Weights chosen on the validation split by stage 2 (outputs/weights.json); defaults before that."""
+    import json, os
+    p = os.path.join(out, 'weights.json')
+    names = json.load(open(p)) if os.path.exists(p) else DEFAULT_WEIGHTS
+    return {t: (names[t],) + WEIGHT_OPTIONS[names[t]] for t in DETS}
+
+
+def pick(rows, recall_key, fpr_key, need_full_recall=False, tol=0.005):
+    """Selection rule used on the validation split.
+    need_full_recall: keep only rows whose recall equals the best recall (flood: no missed attack).
+    else: keep rows within `tol` of the best recall, then take the lowest false positive rate.
+    Ties (FPR within 0.0005) go to the earlier row, so list cheaper options first."""
+    best = max(r[recall_key] for r in rows)
+    ok = [r for r in rows if (r[recall_key] >= best - 1e-9 if need_full_recall else r[recall_key] >= best - tol)]
+    low = min(r[fpr_key] for r in ok)
+    return next(r for r in ok if r[fpr_key] <= low + 0.0005)
+
+
+def det_mask(D, det):
+    """Flows a detector is trained and scored on: all benign flows + the attack labels of its behavior."""
+    return np.isin(D.ys, DETECTORS[det])
 
 
 def class_weights(labels, benign_mult=1.0, attack_mult=1.0):
-    """'balanced' class weights, then scaled for the tier's cost of a false positive / false negative."""
+    """'balanced' class weights, then scaled for the detector's cost of a false positive / false negative."""
     lab, c = np.unique(labels, return_counts=True)
     w = {l: len(labels) / (len(lab) * n) for l, n in zip(lab, c)}
     return {l: v * (benign_mult if l == 'Benign' else attack_mult) for l, v in w.items()}

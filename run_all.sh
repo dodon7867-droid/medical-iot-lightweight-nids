@@ -3,7 +3,7 @@
 set -euo pipefail
 CSV=${1:-data/MedSec-25.csv}
 mkdir -p results outputs
-for s in s01_baselines s02_tier_models s03_feature_count s04_correlation_filter s05_final_models; do
+for s in s01_baselines s02_detector_weights s03_feature_count s04_backward_elimination s05_final_models; do
   echo "== $s"
   python3 src/$s.py "$CSV" | tee results/$s.log
 done

@@ -6,35 +6,62 @@
    유출 녹화          6993      25785   27.120419
 [SAVED] results/eda/eda1_relabel.png
 [EDA2] flows per label
-           label            label_ko tier  flows
-          Benign                  정상    -  43203
-  Reconnaissance                  정찰   T3 391612
-     MQTT attack 초기 침투 · MQTT 서비스 공격   T1  95498
-Server SSH guess   초기 침투 · 서버 SSH 대입   T2    346
- Device PW guess  초기 침투 · 기기 비밀번호 대입   T3   1794
-Lateral movement               내부 확산   T3   1046
-    Exfiltration                  유출   T3  18792
+           label               label_ko detector  flows
+          Benign                     정상        -  43203
+  Reconnaissance                     정찰    stage 391612
+     MQTT attack          서비스 폭주 (MQTT)    flood  95498
+Server SSH guess        로그인 대입 · 서버 SSH    guess    346
+ Device PW guess 로그인 대입 · 기기 Telnet·FTP    stage   1794
+Lateral movement                  내부 확산    stage   1046
+    Exfiltration                     유출    stage  18792
 [EDA2] largest/smallest = 391,612/346 = 1132x
 [SAVED] results/eda/eda2_classes.png
-[EDA3] window features by stage
-   feature stage  flows     p5     p25  median     p75     p95
-w60_dports    정상  43203    1.0     1.0     2.0     4.0    11.0
-w60_dports    정찰 391612 1301.0 10521.0 21370.0 22089.0 46616.0
-w60_dports 초기 침투  97638    2.0     2.0     3.0     3.0   665.0
-w60_dports 내부 확산   1046    3.0     4.0     5.0     6.0    15.0
-w60_dports    유출  18792    1.0     1.0     1.0     2.0     6.0
- w10_flows    정상  43203    2.0     7.0    38.0    52.0    73.0
- w10_flows    정찰 391612 1000.0 11300.0 13838.0 15372.0 17680.0
- w10_flows 초기 침투  97638  107.0   707.0   873.0   965.0  1068.0
- w10_flows 내부 확산   1046    2.0     4.0     5.0    14.0    38.0
- w10_flows    유출  18792   12.0    66.0    88.0    93.0   180.0
+[EDA3] window features by label
+   feature            label  flows     p5     p25  median     p75     p95
+w60_dports           Benign  43203    1.0     1.0     2.0     4.0    11.0
+w60_dports   Reconnaissance 391612 1301.0 10521.0 21370.0 22089.0 46616.0
+w60_dports      MQTT attack  95498    2.0     2.0     3.0     3.0   667.0
+w60_dports Server SSH guess    346    3.0     3.0     3.0    10.0    16.0
+w60_dports  Device PW guess   1794    1.0     3.0     3.0    17.0    20.0
+w60_dports Lateral movement   1046    3.0     4.0     5.0     6.0    15.0
+w60_dports     Exfiltration  18792    1.0     1.0     1.0     2.0     6.0
+ w10_flows           Benign  43203    2.0     7.0    38.0    52.0    73.0
+ w10_flows   Reconnaissance 391612 1000.0 11300.0 13838.0 15372.0 17680.0
+ w10_flows      MQTT attack  95498  119.0   721.0   878.0   967.0  1070.0
+ w10_flows Server SSH guess    346    2.0     4.0    18.0    20.0    22.0
+ w10_flows  Device PW guess   1794    3.0     4.0    14.0    18.0    22.0
+ w10_flows Lateral movement   1046    2.0     4.0     5.0    14.0    38.0
+ w10_flows     Exfiltration  18792   12.0    66.0    88.0    93.0   180.0
 [SAVED] results/eda/eda3_windows.png
 [EDA4] captures
-         capture               start  minutes  flows  train   test
-          Benign 2022-05-31 00:36:00      347  11282   7898   3384
-  Reconnaissance 2025-04-15 13:46:01       89 401199 280840 120359
-  Initial access 2025-04-17 15:13:20       47 101786  71251  30535
-    Exfiltration 2025-04-23 10:52:26     1486  25785  18051   7734
-Lateral movement 2025-04-24 15:23:35       49  12239   8569   3670
+         capture               start  minutes  flows  train  valid   test
+          Benign 2022-05-31 00:36:00      347  11282   6318   1580   3384
+  Reconnaissance 2025-04-15 13:46:01       89 401199 224672  56168 120359
+  Initial access 2025-04-17 15:13:20       47 101786  57001  14250  30535
+    Exfiltration 2025-04-23 10:52:26     1486  25785  14442   3609   7734
+Lateral movement 2025-04-24 15:23:35       49  12239   6856   1713   3670
 [SAVED] results/eda/eda4_timeline.png
-[SAVED] results/eda/eda5_columns.png
+[EDA5] destination service mix (row %)
+service           DNS (53)  웹 (80·443·8080·8443)  MQTT (1883·8883)  원격 로그인 (21·22·23)  기타 TCP  기타 UDP
+label                                                                                                
+Benign                76.7                  9.28              2.00               0.00    9.54    2.48
+Reconnaissance         0.0                  2.30              0.01               0.03   97.66    0.00
+MQTT attack            0.0                  0.00             86.68               0.00   13.32    0.00
+Server SSH guess       0.0                  0.00              0.00              67.05   32.95    0.00
+Device PW guess        0.0                  0.00              0.11              67.73   32.16    0.00
+Lateral movement       0.0                 32.98              2.29              23.14   41.40    0.19
+Exfiltration           0.0                  0.24              0.14              27.64   71.98    0.00
+[EDA5] benign remote-login flows = 0 of 43,203
+[SAVED] results/eda/eda5_services.png
+[EDA6] per-flow shape by label
+           label  tcp_flows  iat0_pct  dur_p5_us  dur_p25_us  dur_median_us  dur_p75_us  dur_p95_us
+          Benign      37676       2.8     4001.1   1553930.0      2025297.0   5488302.0 119028379.3
+  Reconnaissance     391606       1.2     2063.0      4622.0        10368.0     21663.2     64108.8
+     MQTT attack      95498      27.0       67.9      4452.0        20912.0   2262786.5  86180920.4
+Server SSH guess        346     100.0       25.2        41.0        10560.5   2736183.5   5473913.2
+ Device PW guess       1794     100.0       27.0        51.0         2676.5   2812602.2   3475258.0
+Lateral movement       1044       0.5       41.0      2102.5       461183.5    862861.0   5240650.5
+    Exfiltration      18792      11.1       40.0        54.0           67.0      2243.5     86608.4
+[SAVED] results/eda/eda6_shape.png
+[EDA7] within final 7: max|rho|=0.862 pairs>=0.9=0
+[SAVED] results/eda/eda7_corr.png

@@ -22,6 +22,11 @@ Check it:
 sha256sum data/MedSec-25.csv
 ```
 
+## Lab recordings
+
+Our lab recordings (runs A and B: pcap files, CICFlowMeter CSVs and time logs) are kept in the team
+Drive, not in this repository. If you copy them here, put them under `data/lab/` (ignored by git).
+
 ## Citation
 
 W. Almobaideen, M. Abdullah, U. Alam, S. B. Hussain, A. Bouharrat,

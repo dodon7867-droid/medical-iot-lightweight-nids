@@ -22,86 +22,95 @@ Exfiltration        6993         18792               0                 0        
 Initial access      4148             0           97638                 0               0
 Lateral movement   11193             0               0              1046               0
 Reconnaissance      9587             0               0                 0          391612
-[SPLIT] train 386609 test 165682
-[SPLIT] test per class {'Reconnaissance': 117483, 'Initial access': 29291, 'Benign': 12958, 'Exfiltration': 5637, 'Lateral movement': 313}
+[SPLIT] train 309289 valid 77320 test 165682 total 552291 overlap 0
 [FEAT] constant after cleaning 10 ['Fwd PSH Flags', 'Fwd URG Flags', 'Fwd Byts/b Avg', 'Fwd Pkts/b Avg', 'Fwd Blk Rate Avg', 'Bwd Byts/b Avg', 'Bwd Pkts/b Avg', 'Bwd Blk Rate Avg', 'Init Fwd Win Byts', 'Fwd Seg Size Min']
 [FEAT] identity removed ['Protocol', 'Init Bwd Win Byts'] -> FULL 65
 [FEAT] LIGHT 28 missing/const []
+[SPLIT] flows per label
+                   train  valid    test
+Reconnaissance    219303  54826  117483
+MQTT attack        53479  13370   28649
+Benign             24196   6049   12958
+Exfiltration       10525   2630    5637
+Device PW guess     1052    222     520
+Lateral movement     587    146     313
+Server SSH guess     147     77     122
+[SPLIT] small validation classes (scores will be noisy): {'Device PW guess': 222, 'Lateral movement': 146, 'Server SSH guess': 77}
 [LOAD] done 10s
 
-[RULE w60_flows>=500] binF1=0.9798 attack_recall=0.9604 benign_FPR=0.0006
-   recall Reconnaissance: 0.999
+[RULE w60_flows>=500] binF1=0.9876 attack_recall=0.9756 benign_FPR=0.0005
+   recall Reconnaissance: 1.000
    recall Initial access: 0.978
    recall Lateral movement: 0.000
-   recall Exfiltration: 0.117
+   recall Exfiltration: 0.508
 
-[B-ident  RF full+identity] n_feat=67 macroF1=0.828 unseen_macroF1=0.910 unseen_frac=0.307 fit=23s
-   Benign            P=0.985 R=0.993 F1=0.989 n=12958 | unseenF1=0.990 n_unseen=12743
-   Reconnaissance    P=0.999 R=0.980 F1=0.990 n=117483 | unseenF1=0.985 n_unseen=18433
-   Initial access    P=0.984 R=0.994 F1=0.989 n=29291 | unseenF1=0.988 n_unseen=19275
-   Lateral movement  P=0.110 R=0.738 F1=0.191 n=313 | unseenF1=0.783 n_unseen=284
-   Exfiltration      P=0.971 R=0.993 F1=0.982 n=5637 | unseenF1=0.803 n_unseen=205
-   benignFP_by_capture {'Benign': 0.0177, 'Reconnaissance': 0.0017, 'Initial access': 0.0, 'Lateral movement': 0.008, 'Exfiltration': 0.0019}
-   binary: attack_recall=0.9987 benign_FPR=0.0074 binF1=0.9990
-   pw-guess flows: detected=1.000 as_initial=1.000 n=642
-   top10 [('Bwd Header Len', 0.138), ('Bwd IAT Min', 0.058), ('Flow IAT Min', 0.047), ('Flow IAT Mean', 0.041), ('Flow Duration', 0.041), ('Init Bwd Win Byts', 0.039), ('Bwd Pkts/s', 0.036), ('Fwd IAT Min', 0.034), ('Bwd IAT Max', 0.032), ('Bwd IAT Mean', 0.031)]
+[B-ident  RF full+identity] n_feat=67 macroF1=0.927 unseen_macroF1=0.926 unseen_frac=0.301 fit=19s
+   Benign            P=0.990 R=0.993 F1=0.992 n=6049 | unseenF1=0.993 n_unseen=5950
+   Reconnaissance    P=1.000 R=0.998 F1=0.999 n=54826 | unseenF1=0.997 n_unseen=7739
+   Initial access    P=0.999 R=0.995 F1=0.997 n=13669 | unseenF1=0.999 n_unseen=9366
+   Lateral movement  P=0.552 R=0.842 F1=0.667 n=146 | unseenF1=0.858 n_unseen=140
+   Exfiltration      P=0.970 R=0.994 F1=0.981 n=2630 | unseenF1=0.785 n_unseen=66
+   benignFP_by_capture {'Benign': 0.0253, 'Reconnaissance': 0.0, 'Initial access': 0.0, 'Lateral movement': 0.0013, 'Exfiltration': 0.0}
+   binary: attack_recall=0.9992 benign_FPR=0.0069 binF1=0.9993
+   pw-guess flows: detected=1.000 as_initial=1.000 n=299
+   top10 [('Bwd Header Len', 0.136), ('Bwd IAT Min', 0.048), ('Flow IAT Min', 0.046), ('Flow IAT Mean', 0.043), ('Flow Duration', 0.042), ('Bwd Pkts/s', 0.037), ('Init Bwd Win Byts', 0.036), ('Flow IAT Max', 0.034), ('Fwd IAT Min', 0.034), ('Bwd IAT Mean', 0.032)]
 
-[B        RF full] n_feat=65 macroF1=0.813 unseen_macroF1=0.894 unseen_frac=0.307 fit=23s
-   Benign            P=0.982 R=0.989 F1=0.985 n=12958 | unseenF1=0.988 n_unseen=12722
-   Reconnaissance    P=0.999 R=0.971 F1=0.985 n=117483 | unseenF1=0.982 n_unseen=18368
-   Initial access    P=0.983 R=0.993 F1=0.988 n=29291 | unseenF1=0.986 n_unseen=19252
-   Lateral movement  P=0.073 R=0.722 F1=0.133 n=313 | unseenF1=0.722 n_unseen=274
-   Exfiltration      P=0.959 R=0.992 F1=0.975 n=5637 | unseenF1=0.793 n_unseen=205
-   benignFP_by_capture {'Benign': 0.0316, 'Reconnaissance': 0.0017, 'Initial access': 0.0016, 'Lateral movement': 0.008, 'Exfiltration': 0.0019}
-   binary: attack_recall=0.9985 benign_FPR=0.0112 binF1=0.9988
-   pw-guess flows: detected=1.000 as_initial=0.998 n=642
-   top10 [('Bwd Header Len', 0.143), ('Bwd IAT Min', 0.052), ('Flow IAT Mean', 0.048), ('Fwd IAT Min', 0.043), ('Flow IAT Min', 0.042), ('Flow Pkts/s', 0.039), ('Bwd Pkts/s', 0.036), ('Bwd IAT Max', 0.036), ('Flow Duration', 0.034), ('Flow IAT Max', 0.032)]
+[B        RF full] n_feat=65 macroF1=0.912 unseen_macroF1=0.920 unseen_frac=0.300 fit=19s
+   Benign            P=0.991 R=0.989 F1=0.990 n=6049 | unseenF1=0.992 n_unseen=5941
+   Reconnaissance    P=1.000 R=0.997 F1=0.998 n=54826 | unseenF1=0.996 n_unseen=7735
+   Initial access    P=0.999 R=0.995 F1=0.997 n=13669 | unseenF1=0.999 n_unseen=9348
+   Lateral movement  P=0.450 R=0.890 F1=0.598 n=146 | unseenF1=0.857 n_unseen=136
+   Exfiltration      P=0.965 R=0.994 F1=0.979 n=2630 | unseenF1=0.757 n_unseen=65
+   benignFP_by_capture {'Benign': 0.0411, 'Reconnaissance': 0.0, 'Initial access': 0.0, 'Lateral movement': 0.0013, 'Exfiltration': 0.0}
+   binary: attack_recall=0.9992 benign_FPR=0.0111 binF1=0.9991
+   pw-guess flows: detected=1.000 as_initial=1.000 n=299
+   top10 [('Bwd Header Len', 0.137), ('Bwd IAT Min', 0.053), ('Flow IAT Mean', 0.047), ('Flow IAT Min', 0.045), ('Bwd Pkts/s', 0.043), ('Fwd IAT Min', 0.04), ('Flow Duration', 0.037), ('Flow Pkts/s', 0.037), ('Fwd IAT Mean', 0.033), ('Bwd IAT Mean', 0.031)]
 
-[B+W      RF full+window] n_feat=69 macroF1=0.972 unseen_macroF1=0.972 unseen_frac=0.999 fit=20s
-   Benign            P=0.998 R=0.996 F1=0.997 n=12958 | unseenF1=0.997 n_unseen=12954
-   Reconnaissance    P=1.000 R=0.996 F1=0.998 n=117483 | unseenF1=0.998 n_unseen=117469
-   Initial access    P=0.986 R=1.000 F1=0.993 n=29291 | unseenF1=0.993 n_unseen=29234
-   Lateral movement  P=0.819 R=0.939 F1=0.875 n=313 | unseenF1=0.875 n_unseen=313
-   Exfiltration      P=0.999 R=0.998 F1=0.998 n=5637 | unseenF1=0.998 n_unseen=5620
-   benignFP_by_capture {'Benign': 0.0098, 'Reconnaissance': 0.0028, 'Initial access': 0.0, 'Lateral movement': 0.0036, 'Exfiltration': 0.0024}
-   binary: attack_recall=0.9998 benign_FPR=0.0045 binF1=0.9997
-   pw-guess flows: detected=1.000 as_initial=1.000 n=642
-   top10 [('w10_flows', 0.137), ('w60_flows', 0.128), ('w60_dports', 0.109), ('w60_dsts', 0.048), ('Bwd Header Len', 0.037), ('Bwd IAT Min', 0.031), ('Fwd IAT Mean', 0.029), ('Fwd IAT Min', 0.027), ('Flow Pkts/s', 0.025), ('Flow IAT Min', 0.025)]
+[B+W      RF full+window] n_feat=69 macroF1=0.993 unseen_macroF1=0.993 unseen_frac=0.997 fit=17s
+   Benign            P=0.999 R=0.999 F1=0.999 n=6049 | unseenF1=0.999 n_unseen=6049
+   Reconnaissance    P=1.000 R=1.000 F1=1.000 n=54826 | unseenF1=1.000 n_unseen=54825
+   Initial access    P=1.000 R=1.000 F1=1.000 n=13669 | unseenF1=1.000 n_unseen=13653
+   Lateral movement  P=0.986 R=0.952 F1=0.969 n=146 | unseenF1=0.969 n_unseen=146
+   Exfiltration      P=0.999 R=1.000 F1=0.999 n=2630 | unseenF1=0.999 n_unseen=2423
+   benignFP_by_capture {'Benign': 0.0019, 'Reconnaissance': 0.0, 'Initial access': 0.0, 'Lateral movement': 0.0013, 'Exfiltration': 0.0}
+   binary: attack_recall=0.9999 benign_FPR=0.0008 binF1=0.9999
+   pw-guess flows: detected=1.000 as_initial=1.000 n=299
+   top10 [('w10_flows', 0.15), ('w60_flows', 0.133), ('w60_dports', 0.103), ('w60_dsts', 0.055), ('Bwd IAT Min', 0.034), ('Bwd Header Len', 0.034), ('Fwd IAT Min', 0.029), ('Flow IAT Mean', 0.028), ('Flow Duration', 0.027), ('Fwd IAT Mean', 0.026)]
 
-[A        DT light] n_feat=28 macroF1=0.787 unseen_macroF1=0.704 unseen_frac=0.307 fit=4s
-   Benign            P=0.960 R=0.974 F1=0.967 n=12958 | unseenF1=0.969 n_unseen=12722
-   Reconnaissance    P=1.000 R=0.930 F1=0.963 n=117483 | unseenF1=0.913 n_unseen=18368
-   Initial access    P=0.976 R=0.985 F1=0.981 n=29291 | unseenF1=0.976 n_unseen=19252
-   Lateral movement  P=0.031 R=0.786 F1=0.060 n=313 | unseenF1=0.159 n_unseen=274
-   Exfiltration      P=0.946 R=0.986 F1=0.965 n=5637 | unseenF1=0.502 n_unseen=205
-   benignFP_by_capture {'Benign': 0.0884, 'Reconnaissance': 0.0052, 'Initial access': 0.004, 'Lateral movement': 0.0039, 'Exfiltration': 0.0033}
-   binary: attack_recall=0.9965 benign_FPR=0.0262 binF1=0.9972
-   pw-guess flows: detected=1.000 as_initial=0.998 n=642
-   tree nodes=527 depth=10 leaves=264 used=26
-   top10 [('Bwd IAT Min', 0.24), ('Bwd Header Len', 0.202), ('Fwd IAT Min', 0.178), ('Flow IAT Min', 0.127), ('Pkt Len Max', 0.047), ('FIN Flag Cnt', 0.043), ('Fwd Header Len', 0.025), ('Fwd Pkt Len Max', 0.023), ('Flow Duration', 0.022), ('RST Flag Cnt', 0.02)]
+[A        DT light] n_feat=28 macroF1=0.852 unseen_macroF1=0.783 unseen_frac=0.300 fit=3s
+   Benign            P=0.986 R=0.987 F1=0.987 n=6049 | unseenF1=0.989 n_unseen=5941
+   Reconnaissance    P=1.000 R=0.993 F1=0.996 n=54826 | unseenF1=0.991 n_unseen=7735
+   Initial access    P=0.996 R=0.980 F1=0.988 n=13669 | unseenF1=0.986 n_unseen=9348
+   Lateral movement  P=0.208 R=0.849 F1=0.335 n=146 | unseenF1=0.580 n_unseen=136
+   Exfiltration      P=0.925 R=0.986 F1=0.955 n=2630 | unseenF1=0.366 n_unseen=65
+   benignFP_by_capture {'Benign': 0.0462, 'Reconnaissance': 0.0, 'Initial access': 0.0, 'Lateral movement': 0.0026, 'Exfiltration': 0.0}
+   binary: attack_recall=0.9988 benign_FPR=0.0127 binF1=0.9989
+   pw-guess flows: detected=1.000 as_initial=1.000 n=299
+   tree nodes=567 depth=10 leaves=284 used=26
+   top10 [('Bwd IAT Min', 0.261), ('Bwd Header Len', 0.189), ('Fwd IAT Min', 0.182), ('Flow IAT Min', 0.143), ('FIN Flag Cnt', 0.049), ('Fwd Header Len', 0.039), ('SYN Flag Cnt', 0.028), ('Tot Fwd Pkts', 0.015), ('RST Flag Cnt', 0.014), ('Flow Duration', 0.013)]
 
-[A+W      DT light+window] n_feat=32 macroF1=0.924 unseen_macroF1=0.924 unseen_frac=0.999 fit=5s
-   Benign            P=0.995 R=0.982 F1=0.988 n=12958 | unseenF1=0.988 n_unseen=12954
-   Reconnaissance    P=1.000 R=0.978 F1=0.989 n=117483 | unseenF1=0.989 n_unseen=117469
-   Initial access    P=0.921 R=1.000 F1=0.959 n=29291 | unseenF1=0.959 n_unseen=29234
-   Lateral movement  P=0.578 R=0.859 F1=0.692 n=313 | unseenF1=0.692 n_unseen=313
-   Exfiltration      P=0.986 R=0.998 F1=0.992 n=5637 | unseenF1=0.992 n_unseen=5620
-   benignFP_by_capture {'Benign': 0.0585, 'Reconnaissance': 0.0031, 'Initial access': 0.0, 'Lateral movement': 0.0083, 'Exfiltration': 0.0}
-   binary: attack_recall=0.9996 benign_FPR=0.0181 binF1=0.9990
-   pw-guess flows: detected=0.998 as_initial=0.994 n=642
-   tree nodes=225 depth=10 leaves=113 used=23
-   top10 [('w10_flows', 0.464), ('Fwd IAT Min', 0.177), ('w60_flows', 0.174), ('w60_dports', 0.084), ('Flow IAT Min', 0.025), ('Pkt Len Mean', 0.016), ('w60_dsts', 0.015), ('Flow IAT Mean', 0.013), ('Flow Duration', 0.008), ('SYN Flag Cnt', 0.007)]
+[A+W      DT light+window] n_feat=32 macroF1=0.829 unseen_macroF1=0.827 unseen_frac=0.997 fit=3s
+   Benign            P=0.997 R=0.952 F1=0.974 n=6049 | unseenF1=0.974 n_unseen=6049
+   Reconnaissance    P=1.000 R=1.000 F1=1.000 n=54826 | unseenF1=1.000 n_unseen=54825
+   Initial access    P=1.000 R=1.000 F1=1.000 n=13669 | unseenF1=1.000 n_unseen=13653
+   Lateral movement  P=0.158 R=0.959 F1=0.271 n=146 | unseenF1=0.271 n_unseen=146
+   Exfiltration      P=0.993 R=0.821 F1=0.899 n=2630 | unseenF1=0.889 n_unseen=2423
+   benignFP_by_capture {'Benign': 0.1684, 'Reconnaissance': 0.006, 'Initial access': 0.0, 'Lateral movement': 0.0096, 'Exfiltration': 0.0041}
+   binary: attack_recall=0.9998 benign_FPR=0.0484 binF1=0.9978
+   pw-guess flows: detected=1.000 as_initial=1.000 n=299
+   tree nodes=235 depth=10 leaves=118 used=27
+   top10 [('w10_flows', 0.46), ('Fwd IAT Min', 0.181), ('w60_flows', 0.173), ('w60_dports', 0.086), ('Flow IAT Min', 0.025), ('w60_dsts', 0.016), ('Fwd Pkt Len Mean', 0.015), ('Flow IAT Mean', 0.009), ('Flow Duration', 0.008), ('SYN Flag Cnt', 0.007)]
 
-[A+W d6   DT light+window depth6] n_feat=32 macroF1=0.822 unseen_macroF1=0.824 unseen_frac=0.999 fit=4s
-   Benign            P=0.994 R=0.915 F1=0.953 n=12958 | unseenF1=0.953 n_unseen=12954
-   Reconnaissance    P=1.000 R=0.971 F1=0.985 n=117483 | unseenF1=0.985 n_unseen=117469
-   Initial access    P=0.902 R=0.978 F1=0.938 n=29291 | unseenF1=0.939 n_unseen=29234
-   Lateral movement  P=0.182 R=0.904 F1=0.303 n=313 | unseenF1=0.313 n_unseen=313
-   Exfiltration      P=0.880 R=0.990 F1=0.932 n=5637 | unseenF1=0.932 n_unseen=5620
-   benignFP_by_capture {'Benign': 0.2843, 'Reconnaissance': 0.016, 'Initial access': 0.004, 'Lateral movement': 0.0197, 'Exfiltration': 0.0119}
-   binary: attack_recall=0.9995 benign_FPR=0.0852 binF1=0.9962
-   pw-guess flows: detected=0.998 as_initial=0.000 n=642
-   tree nodes=59 depth=6 leaves=30 used=15
-   top10 [('w10_flows', 0.497), ('Fwd IAT Min', 0.19), ('w60_flows', 0.182), ('w60_dports', 0.074), ('Flow IAT Min', 0.021), ('Pkt Len Mean', 0.017), ('Flow IAT Mean', 0.014), ('w60_dsts', 0.003), ('Flow Pkts/s', 0.001), ('FIN Flag Cnt', 0.0)]
-[ALERT A+W] false alerts=20 over 2.42 test-benign hours (8.26/h)
-[ALERT B+W] false alerts=10 over 2.42 test-benign hours (4.13/h)
+[A+W d6   DT light+window depth6] n_feat=32 macroF1=0.823 unseen_macroF1=0.823 unseen_frac=0.997 fit=3s
+   Benign            P=0.997 R=0.873 F1=0.931 n=6049 | unseenF1=0.931 n_unseen=6049
+   Reconnaissance    P=1.000 R=0.993 F1=0.997 n=54826 | unseenF1=0.997 n_unseen=54825
+   Initial access    P=0.973 R=0.978 F1=0.976 n=13669 | unseenF1=0.976 n_unseen=13653
+   Lateral movement  P=0.152 R=0.979 F1=0.263 n=146 | unseenF1=0.263 n_unseen=146
+   Exfiltration      P=0.907 R=0.994 F1=0.948 n=2630 | unseenF1=0.947 n_unseen=2423
+   benignFP_by_capture {'Benign': 0.4614, 'Reconnaissance': 0.0119, 'Initial access': 0.0017, 'Lateral movement': 0.0108, 'Exfiltration': 0.0061}
+   binary: attack_recall=0.9997 benign_FPR=0.1271 binF1=0.9945
+   pw-guess flows: detected=1.000 as_initial=0.000 n=299
+   tree nodes=59 depth=6 leaves=30 used=14
+   top10 [('w10_flows', 0.498), ('Fwd IAT Min', 0.195), ('w60_flows', 0.181), ('w60_dports', 0.088), ('Flow IAT Min', 0.021), ('Flow IAT Mean', 0.01), ('w60_dsts', 0.005), ('Flow Duration', 0.001), ('FIN Flag Cnt', 0.0), ('Bwd Header Len', 0.0)]
+[ALERT A+W] false alerts=10 over 1.01 test-benign hours (9.88/h)
+[ALERT B+W] false alerts=0 over 1.01 test-benign hours (0.00/h)

@@ -1,30 +1,25 @@
 {
  "n_rows": 20000,
- "n_features": 12,
+ "n_features": 7,
  "features": [
-  "w60_dports",
-  "w10_flows",
+  "Flow Pkts/s",
   "Flow IAT Min",
   "Fwd IAT Min",
-  "Pkt Len Mean",
   "Pkt Len Max",
-  "Flow Duration",
-  "Flow IAT Mean",
   "SYN Flag Cnt",
-  "Flow Pkts/s",
-  "Fwd Pkt Len Max",
-  "Fwd Pkt Len Mean"
+  "w60_flows",
+  "w60_dports"
  ],
  "classes": {
-  "T1": [
+  "flood": [
    "Benign",
    "MQTT attack"
   ],
-  "T2": [
+  "guess": [
    "Benign",
    "Server SSH guess"
   ],
-  "T3": [
+  "stage": [
    "Benign",
    "Device PW guess",
    "Exfiltration",

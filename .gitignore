@@ -2,6 +2,11 @@
 data/*.csv
 data/*.zip
 
+# lab recordings (pcap and flow CSV) stay in the team Drive, never in the repo
+*.pcap
+*.pcapng
+data/lab/
+
 # generated
 outputs/
 c/X.bin

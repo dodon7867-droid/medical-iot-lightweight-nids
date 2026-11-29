@@ -1,19 +1,19 @@
-[T1] nodes=65 classes=['Benign', 'MQTT attack'] -> c/models/k12_T1.h
-[T2] nodes=27 classes=['Benign', 'Server SSH guess'] -> c/models/k12_T2.h
-[T3] nodes=173 classes=['Benign', 'Device PW guess', 'Exfiltration', 'Lateral movement', 'Reconnaissance'] -> c/models/k12_T3.h
+[flood] nodes=105 splits=52 classes=['Benign', 'MQTT attack'] -> c/models/tree_flood.h
+[guess] nodes=21 splits=10 classes=['Benign', 'Server SSH guess'] -> c/models/tree_guess.h
+[stage] nodes=293 splits=146 classes=['Benign', 'Device PW guess', 'Exfiltration', 'Lateral movement', 'Reconnaissance'] -> c/models/tree_stage.h
 make: Entering directory '/home/claude/repo/medical-iot-lightweight-nids/c'
-cc -O2 -I/usr/local/lib/python3.13/site-packages/emlearn -DTIER=T1 -include models/k12_T1.h check.c -o check_T1
-cc -O2 -I/usr/local/lib/python3.13/site-packages/emlearn -DTIER=T2 -include models/k12_T2.h check.c -o check_T2
-cc -O2 -I/usr/local/lib/python3.13/site-packages/emlearn -DTIER=T3 -include models/k12_T3.h check.c -o check_T3
-T1: agree 19999/20000 (100.00%)  ns_per_flow 2.0  (checksum 3493600)
-T2: agree 20000/20000 (100.00%)  ns_per_flow 1.4  (checksum 95000)
-T3: agree 20000/20000 (100.00%)  ns_per_flow 9.5  (checksum 14064600)
-cc -Os -c -I/usr/local/lib/python3.13/site-packages/emlearn -DTIER=T1 -include models/k12_T1.h model_only.c -o size_T1.o
-cc -Os -c -I/usr/local/lib/python3.13/site-packages/emlearn -DTIER=T2 -include models/k12_T2.h model_only.c -o size_T2.o
-cc -Os -c -I/usr/local/lib/python3.13/site-packages/emlearn -DTIER=T3 -include models/k12_T3.h model_only.c -o size_T3.o
-size size_T1.o size_T2.o size_T3.o
+cc -O2 -I/usr/local/lib/python3.13/site-packages/emlearn -DDET=flood -include models/nf.h -include models/tree_flood.h check.c -o check_flood
+cc -O2 -I/usr/local/lib/python3.13/site-packages/emlearn -DDET=guess -include models/nf.h -include models/tree_guess.h check.c -o check_guess
+cc -O2 -I/usr/local/lib/python3.13/site-packages/emlearn -DDET=stage -include models/nf.h -include models/tree_stage.h check.c -o check_stage
+flood: agree 20000/20000 (100.00%)  ns_per_flow 2.3  (checksum 3675600)
+guess: agree 20000/20000 (100.00%)  ns_per_flow 1.3  (checksum 99000)
+stage: agree 20000/20000 (100.00%)  ns_per_flow 7.7  (checksum 13538200)
+cc -Os -c -I/usr/local/lib/python3.13/site-packages/emlearn -DDET=flood -include models/nf.h -include models/tree_flood.h model_only.c -o size_flood.o
+cc -Os -c -I/usr/local/lib/python3.13/site-packages/emlearn -DDET=guess -include models/nf.h -include models/tree_guess.h model_only.c -o size_guess.o
+cc -Os -c -I/usr/local/lib/python3.13/site-packages/emlearn -DDET=stage -include models/nf.h -include models/tree_stage.h model_only.c -o size_stage.o
+size size_flood.o size_guess.o size_stage.o
    text	   data	    bss	    dec	    hex	filename
-    809	      0	      0	    809	    329	size_T1.o
-    412	      0	      0	    412	    19c	size_T2.o
-   1588	      0	      0	   1588	    634	size_T3.o
+    904	      0	      0	    904	    388	size_flood.o
+    448	      0	      0	    448	    1c0	size_guess.o
+   2315	      0	      0	   2315	    90b	size_stage.o
 make: Leaving directory '/home/claude/repo/medical-iot-lightweight-nids/c'

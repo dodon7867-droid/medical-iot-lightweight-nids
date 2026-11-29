@@ -1,7 +1,8 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
 A network intrusion detection system small enough to run on a clinic's router
-(OpenWrt, 1 vCPU, 128 MB RAM). Three decision trees, one per device tier, about 2.8 KB of C code in total.
+(OpenWrt, 1 vCPU, 128 MB RAM). Three small decision trees, named by behavior, check every flow
+(about 3.7 KB of C code in total); the device tier only decides the response.
 
 - **Problem:** CCTV and IP cameras in small clinics leak video because of weak or default passwords.
   Small clinics have no security staff and cannot install agents on medical devices.
@@ -10,29 +11,45 @@ A network intrusion detection system small enough to run on a clinic's router
   life-support device is more dangerous than the attack itself.
 - **Data:** [MedSec-25](data/README.md), relabeled at flow level.
 
-## Device tiers (= scenarios)
+## Detection by behavior, response by device tier
 
-| Tier | Devices | Attack in MedSec-25 | Response |
-|---|---|---|---|
-| T1 | Life-support / patient monitoring | MQTT service attacks | Alert only, never auto-block |
-| T2 | Clinical support servers | Server SSH brute force | Alert, block external sources only when confident |
-| T3 | CCTV / IP cameras | Recon → device password guessing → lateral movement → exfiltration | Auto-block external sources |
+Detection does not depend on the device. Every flow goes through the same three trees:
 
-The presentation demo covers the T3 (CCTV) scenario.
+| Detector (code name) | Behavior | MedSec-25 labels it learns |
+|---|---|---|
+| `flood` | Service flood | MQTT attack |
+| `guess` | Login guessing | Server SSH guess |
+| `stage` | Attack stages | Reconnaissance, Device PW guess, Lateral movement, Exfiltration |
+
+In MedSec-25 each behavior happened to hit one kind of device (the flood hit the MQTT broker, SSH
+guessing hit one server), which is why the labels look device-specific; the trees are not. Password
+guessing is also checked by a count rule on the router (same source → same device's login port,
+about 10 per minute), and the model's guessing verdict only raises an alert (see SHAP below).
+
+The device tier is a table the clinic fills in by IP. It decides only what happens after a detection:
+
+| Tier | Devices | Response |
+|---|---|---|
+| 1 | Life-support / patient monitoring | Alert only, never auto-block |
+| 2 | Clinical support servers | Alert; block external sources only when confident |
+| 3 | CCTV / IP cameras | Auto-block external sources; quarantine a camera that spreads inside |
+
+So the same login guessing is blocked when it targets a camera and only alerted when it targets
+a patient monitor. The presentation demo covers the CCTV scenario.
 
 ## Repository layout
 
 ```
 src/common.py               data pipeline shared by every stage (relabel, windows, split)
 src/s01_baselines.py        rule vs Random Forest vs tree, 5 classes; capture-trace check
-src/s02_tier_models.py      one tree per tier; cost weights; probability thresholds
-src/s03_feature_count.py    many features vs few features (69 → 32 → top-k)
-src/s04_correlation_filter.py  Spearman correlation filter vs tree importance (CCTV tree)
-src/s05_final_models.py     final 12 shared features, saves the three tier trees
+src/s02_detector_weights.py one tree per detector; cost weights; probability thresholds
+src/s03_feature_count.py    many features vs few: Random Forest and tree on 69 features vs tree on 32 candidates
+src/s04_backward_elimination.py  backward elimination 32 → 1 scored on all three detectors, weight re-check, curve
+src/s05_final_models.py     SHAP check (validation), refit, scores the test split once, saves the trees
 src/s06_export_c.py         export trees to C (emlearn, float)
 src/s07_eda.py              EDA figures (PNG + the plotted numbers as CSV) into results/eda/
 c/                          C check harness (agreement, latency, code size) and exported trees
-results/                    logs of our run
+results/                    logs of our run; results/selection/ (elimination path + curve), results/shap/
 data/README.md              where to download the dataset
 run_all.sh                  runs everything in order
 ```
@@ -45,26 +62,29 @@ a C compiler and `make`. On Windows, use WSL2 with Ubuntu 24.04.
 ```bash
 pip install -r requirements.txt
 # download MedSec-25.csv into data/ (see data/README.md)
-./run_all.sh            # about 10 minutes on a laptop; logs go to results/
+./run_all.sh            # about 25 minutes on a 2-core laptop (stage 4 alone about 10); logs go to results/
 ```
 
 Each stage can also run alone, e.g. `python3 src/s05_final_models.py data/MedSec-25.csv`.
-Stage 6 needs stage 5's output, and `make -C c check size` needs a C compiler.
+Stage 5 needs stage 4's `outputs/selection.json`, stage 6 needs stage 5's output, and `make -C c check size` needs a C compiler.
+`python3 src/s04_backward_elimination.py data/MedSec-25.csv --plot-only` redraws the curve without searching again.
 On Python 3.12, emlearn needs `setuptools` (it imports `distutils`); it is in `requirements.txt`.
 Keep the clone inside the WSL home folder, not under `/mnt/c`: Windows file times confuse `make`
 (if you see clock-skew warnings, run `make -B -C c check size`).
 
 ## EDA figures
 
-`python3 src/s07_eda.py data/MedSec-25.csv` draws five figures into `results/eda/`, each with a CSV of the plotted numbers:
+`python3 src/s07_eda.py data/MedSec-25.csv` draws seven figures into `results/eda/`, each with a CSV of the plotted numbers:
 
-| File | What it shows |
-|---|---|
-| `eda1_relabel` | share of benign flows inside each attack capture (lateral movement capture: 91.5%), the reason we relabel per flow |
-| `eda2_classes` | flows per label after relabel, log axis, colored by device tier (largest/smallest = 1,132×) |
-| `eda3_windows` | `w60_dports` and `w10_flows` by stage (box 25–75%, whiskers 5–95%, log axis) |
-| `eda4_timeline` | flows per minute in each capture, train (first 70%) vs test (last 30%); the benign capture is from 2022, the attack captures from 2025 |
-| `eda5_columns` | how 84 CSV columns become the final 12 features |
+| File | Used for | What it shows |
+|---|---|---|
+| `eda1_relabel` | preprocessing | share of benign flows inside each attack capture (lateral movement capture: 91.5%) → we relabel per flow |
+| `eda2_classes` | preprocessing | flows per label after relabel, log axis (largest/smallest = 1,132×) → class weights |
+| `eda4_timeline` | preprocessing | flows per minute in each capture, train (first 56%) / validation (next 14%) / test (last 30%); the benign capture is from 2022, the attack captures from 2025 → chronological split inside each capture |
+| `eda3_windows` | feature selection | `w60_dports` and `w10_flows` by label (box 25–75%, whiskers 5–95%, log axis): reconnaissance and the MQTT service attack stand far from benign; password guessing and lateral movement overlap with it → two source time-window features added |
+| `eda7_corr` | feature selection | Spearman \|rho\| among the 32 candidate features (same 100k training sample as stage 4); 26 candidate pairs have \|rho\| >= 0.9, and backward elimination kept no such pair together (final 7: max 0.86), because removing one twin costs nothing on the validation split |
+| `eda5_services` | notable trait | destination service mix per label (row %): benign is 77% DNS and has no remote-login (21/22/23) flow at all → false alarms on normal remote logins are measured in the lab network |
+| `eda6_shape` | notable trait | two per-flow CICFlowMeter features by label: share of TCP flows with `Flow IAT Min` = 0 (100% for both password-guessing labels, 2.8% for benign) and `Flow Duration` (benign median 2.0 s, attacks mostly much shorter) |
 
 ## Preprocessing
 
@@ -80,48 +100,106 @@ normal background traffic). We relabel each **flow**:
 Then: drop Protocol 0 flows, add four causal source time-window features
 (`w10_flows`, `w60_flows`, `w60_dports`, `w60_dsts`), drop flows with negative time values
 from training and evaluation, remove identifiers (IPs, ports, flow ID, timestamp), constants and
-identity columns (`Protocol`, `Init Bwd Win Byts`), and split chronologically 70/30 inside each
-(capture × label × attack source). "Initial access" is split by target into
+identity columns (`Protocol`, `Init Bwd Win Byts`), and split chronologically 56/14/30
+(train / validation / test) inside each (capture × label × attack source). Everything before the split
+is either a fixed rule or computed from the past only (the windows), so the split can come after it;
+everything chosen by looking at scores comes after the split. Weights and the feature
+set are chosen on the validation split (weights in stage 2, features in stage 4); the test split is scored once, at the end of stage 5. "Initial access" is split by target into
 MQTT attack, Server SSH guess and Device PW guess.
 
-## Results (test split)
+## Feature selection: backward elimination (validation split)
 
-Final models, 12 shared features (from `results/s05_final_models.log`):
+Our course (lecture 7) treats feature selection as a search: a state is a feature set, an operator adds or
+removes one feature, and the score is the tuning-set accuracy of a fixed learning method. We use
+**backward elimination** because it keeps features that only help together with others (lecture p. 24);
+our candidates combine what a source did in the last minute (windows) with the shape of one connection
+(flow), so such pairs are likely.
 
-| Tier | Nodes | Macro-F1 | Attack recall | Benign FPR |
+- Learning method: the three detector trees (depth 10, at least 5 flows per leaf) with the weights chosen in
+  stage 2 on all 32 candidates, the start state of the search.
+- Score: refit the flood, guess and stage trees on the train split without one feature, score them on the
+  validation split. The three trees share one feature vector, because the router computes it once per flow.
+- Acceptable set: against the 32-feature start, flood recall does not drop; guess and stage recall drop by at most 0.5 %p.
+- Each step removes the feature whose acceptable removal gives the lowest benign false positive rate of
+  the three trees together (a benign flow counts once if any tree flags it). The path runs down to one
+  feature to draw the curve.
+- Final set: the smallest acceptable set within 0.05 %p of the lowest acceptable FPR. The weights are then
+  checked again with the final features (stage 2 rule); they did not change, so one round was enough.
+
+![Backward elimination curve](results/selection/backward_curve.png)
+
+Result: **7 features**: `Flow Pkts/s`, `Flow IAT Min`, `Fwd IAT Min`, `Pkt Len Max`, `SYN Flag Cnt`,
+`w60_flows`, `w60_dports`. The validation FPR of the three trees together fell from 0.43% (32 features)
+to 0.10%. The first features removed were `Flow Duration`, `Flow IAT Mean` and `Flow IAT Max`:
+`Flow Duration` was the top feature of a tree importance ranking, yet removing it helped most on held-out
+data. Full path: `results/selection/backward_path_round1.csv`.
+
+SHAP check (TreeSHAP on validation flows, trees fit on the train split; diagnostic only, it does not
+change the selection, because stage 4 already tried removing every feature). Share of mean |SHAP|
+(`results/shap/`):
+
+- flood: `w60_flows` 85%, i.e. how many flows the source opened in the last minute.
+- guess: `Flow IAT Min` 54% + `Fwd IAT Min` 42%, the zero-interval shortcut seen in
+  EDA figure 6. MedSec-25 cannot show whether real logins look the same, so password guessing is handled
+  by a count rule on the router, and the lab recordings test the model.
+- stage: `Fwd IAT Min` 36%, `w60_flows` 18%, `Flow Pkts/s` 15%; on device password guessing flows the
+  two IAT-min features carry 60%.
+
+## Results (test split, scored once)
+
+Refit on train + validation with the 7 features and weights flood balanced, guess balanced, stage benign ×10
+(`results/s05_final_models.log`):
+
+| Detector | Nodes | Macro-F1 | Attack recall | Benign FPR |
 |---|---|---|---|---|
-| T1 | 65 | 0.999 | 100% | 0.17% |
-| T2 | 27 | 0.996 | 100% | 0.02% |
-| T3 | 173 | 0.918 | 99.77% | 1.46% |
+| flood | 105 | 0.995 | 100% | 1.40% |
+| guess | 21 | 0.998 | 100% | 0.01% |
+| stage | 293 | 0.957 | 99.78% | 0.59% |
 
-All three together: benign FPR 1.61%, 14 false alerts over about 2.4 hours of benign test traffic.
-C export: all 60,000 test predictions match scikit-learn; code size 2,777 bytes (809 + 412 + 1,556) (see `results/s06_export_c.log`).
+stage per-class F1: reconnaissance 0.998, device password guessing 0.998, exfiltration 0.986, lateral movement 0.819.
+
+All three trees on every flow (as on the router): benign FPR 1.94%, 11 false alerts over about 2.4 hours
+of benign test traffic (without the guess tree: the same). 172 of the 252 false positive flows are one host's DNS burst
+(192.168.1.107 → port 53) late in the reconnaissance capture, which the validation split does not contain.
+Without it the FPR is 0.78% (80 of 10,297 flows), well above the 0.10% seen on the validation split:
+the validation split has only 6,049 benign flows and backward elimination compares 528 feature sets on
+it, so the search partly fits its noise. We report the test as is and do not re-tune on it; false alerts
+go to the false-alarm reduction step (WBS 7), and WBS 10 adds lab recording A to the validation data.
+C export: all 60,000 sample predictions (20,000 × 3 trees) match scikit-learn; code size 3,667 bytes
+(904 + 448 + 2,315) (see `results/s06_export_c.log`).
 emlearn writes each split as `x < threshold` while scikit-learn uses `x <= threshold`; many of our thresholds are whole numbers (flow counts), so `s06_export_c.py` rewrites the comparison to `<=`.
 
-Many vs few features (union benign FPR of the three tiers, `results/s03`–`s05` logs):
+Many vs few features (validation split, benign FPR when the three detector trees run on every flow;
+`results/s03` and `s04` logs):
 
 | Feature set | Union FPR |
 |---|---|
-| Random Forest, all 65 + 4 | 0.39% |
-| Tree, all 65 + 4 | 3.40% |
-| Tree, 32 candidates | 2.73% |
-| Tree, top 12 by RF ranking | 7.28% |
-| **Tree, top 12 by CCTV-tree importance (final)** | **1.61%** |
-
-Removing correlated features first (Spearman |rho| ≥ 0.9) raised the CCTV tree's FPR from 1.46% to 2.70%,
-so correlation is reported as a reference and not used as a filter.
+| Random Forest, all 65 + 4 | 0.03% |
+| Tree, all 65 + 4 | 0.17% |
+| Tree, 32 candidates (start of backward elimination) | 0.43% |
+| **Tree, 7 by backward elimination (final; chosen on this split, so optimistic)** | **0.10%** |
 
 ## Known limitations
 
 - MedSec-25 has no benign SSH, FTP or Telnet traffic, so false positives on legitimate remote
   administration are not measured here; we test them in our own lab.
+- Password-guess detection leans on the zero-interval shortcut (SHAP above); the router uses a count
+  rule for password guessing, and the model's guess verdict only raises an alert.
 - MedSec-25 has no DoS/DDoS traffic.
-- The T2 test set has only 122 attack flows, so its scores may be optimistic.
+- The guess tree's test set has only 122 attack flows (validation 77), so its scores may be optimistic.
+- Each behavior hit one kind of device in MedSec-25, so whether a tree catches the same behavior on another
+  device (for example login guessing against the patient monitor) is tested only in our lab.
+- The validation split (14%) has 6,049 benign flows: settings chosen on it look better than they are
+  (validation 0.10% vs test 0.78% without the DNS burst), and it can miss rare benign events such as the DNS burst.
+- Earlier versions of this pipeline also scored the MedSec-25 test split (the first version chose its
+  settings on it), so treat MedSec-25 test numbers as slightly optimistic. Lab recording B is the untouched test.
 - False alerts are still far above our target of one per day.
 - The router deployment (flow extraction on OpenWrt and nftables blocking) is in progress.
 
 ## References
 
 - Dataset: Almobaideen et al., "MedSec-25: Creating an IoMT Dataset for a Healthcare IoT Environment," BCCA 2025, doi:10.1109/BCCA66705.2025.11229535
+- Feature selection as a search (forward selection, backward elimination): course lecture 7, after Y. Liang, CS760 lecture 25, https://pages.cs.wisc.edu/~yliang/cs760_fall18/slides/lecture25-feature-selection.pdf
+- SHAP: S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," NeurIPS 2017; TreeSHAP: Lundberg et al., Nature Machine Intelligence 2, 2020
 - emlearn: https://github.com/emlearn/emlearn
 - CICFlowMeter: https://github.com/ahlashkari/CICFlowMeter

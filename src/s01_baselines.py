@@ -3,6 +3,7 @@
 Shows (a) that identity columns inflate scores, (b) what the source time-window features add,
 (c) per-capture benign false positives (does the model learn the capture instead of the attack?),
 (d) operator-level false alerts.
+Fit on the train split, scored on the VALIDATION split (the test split is only used in stage 5).
 
 Usage: python src/s01_baselines.py data/MedSec-25.csv [--out outputs]
 """
@@ -17,7 +18,7 @@ from common import load, log, CLASSES, count_alerts
 ap = argparse.ArgumentParser(); ap.add_argument('csv'); ap.add_argument('--out', default='outputs')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 D = load(a.csv)
-d, y, cap, att, tr, te = D.d, D.y, D.cap, D.att, D.tr, D.te
+d, y, cap, att, tr, te = D.d, D.y, D.cap, D.att, D.tr, D.va   # te = validation split here
 FULL, IDENT, LIGHT, WIN, prep = D.FULL, D.IDENT, D.LIGHT, D.WIN, D.prep
 
 
@@ -70,5 +71,5 @@ bt = d[te & (y == 'Benign')].groupby('cap').ts.agg(['min', 'max'])
 hrs = float(((bt['max'] - bt['min']).dt.total_seconds() / 3600).sum())
 for name, pr in [('A+W', prAW), ('B+W', prBW)]:
     n = count_alerts(D, te, pr)
-    log(f'[ALERT {name}] false alerts={n} over {hrs:.2f} test-benign hours ({n / max(hrs, 1e-9):.2f}/h)')
+    log(f'[ALERT {name}] false alerts={n} over {hrs:.2f} validation-benign hours ({n / max(hrs, 1e-9):.2f}/h)')
 joblib.dump({'model': mAW, 'features': LIGHT + WIN, 'classes': list(mAW.classes_)}, os.path.join(a.out, 'tree_5class.joblib'))

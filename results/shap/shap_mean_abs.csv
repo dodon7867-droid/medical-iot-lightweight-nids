@@ -1,0 +1,22 @@
+detector,feature,mean_abs_shap,share
+flood,Flow Pkts/s,0.041523,0.0787
+flood,Flow IAT Min,0.00465,0.0088
+flood,Fwd IAT Min,0.008755,0.0166
+flood,Pkt Len Max,0.009563,0.0181
+flood,SYN Flag Cnt,0.0,0.0
+flood,w60_flows,0.449128,0.8513
+flood,w60_dports,0.013956,0.0265
+guess,Flow Pkts/s,0.000111,0.0002
+guess,Flow IAT Min,0.281577,0.5402
+guess,Fwd IAT Min,0.219784,0.4216
+guess,Pkt Len Max,0.010852,0.0208
+guess,SYN Flag Cnt,0.0,0.0
+guess,w60_flows,0.004338,0.0083
+guess,w60_dports,0.00459,0.0088
+stage,Flow Pkts/s,0.097268,0.1511
+stage,Flow IAT Min,0.057599,0.0895
+stage,Fwd IAT Min,0.23136,0.3594
+stage,Pkt Len Max,0.044301,0.0688
+stage,SYN Flag Cnt,0.036355,0.0565
+stage,w60_flows,0.118324,0.1838
+stage,w60_dports,0.058592,0.091
