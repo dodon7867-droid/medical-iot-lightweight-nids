@@ -18,7 +18,6 @@
 #define MAX_ACTIVE_FLOWS 4096
 #define FLOW_TIMEOUT_US INT64_C(120000000)
 #define SECOND_US INT64_C(1000000)
-#define LIVE_IDLE_US INT64_C(5000000)
 #define LIVE_START_CAP 16384
 #define LIVE_SUMMARY_CAP 16384
 #define MULTI_MAX_INTERFACES 8
@@ -47,6 +46,8 @@ typedef struct {
 typedef struct {
     int active;
     int window_ready;
+    int forward_fin_seen;
+    size_t event_slot;
     Endpoint src, dst;
     uint8_t protocol;
     int64_t first_ts, last_ts, iat_min, iat_max;
@@ -65,6 +66,7 @@ typedef struct {
     int64_t second;
     uint32_t src, dst;
     uint16_t port;
+    int status; /* 0 unresolved, 1 included, -1 excluded */
 } StartEvent;
 
 typedef struct {
@@ -76,6 +78,8 @@ typedef struct {
 static int live_mode;
 static volatile sig_atomic_t live_stop;
 static int64_t live_second = -1;
+static int64_t window_second = -1;
+static int64_t finalized_second = -1;
 static StartEvent history[LIVE_START_CAP];
 static size_t history_head, history_count;
 static Flow pending[MAX_ACTIVE_FLOWS];
@@ -87,14 +91,15 @@ static uint32_t seen_dsts[LIVE_START_CAP];
 static void output_flow(const Flow *f);
 static int compare_u32(const void *a, const void *b);
 
-static int register_start(const Flow *f)
+static int register_start(Flow *f)
 {
     if (history_count == LIVE_START_CAP)
         return 0;
     size_t pos = (history_head + history_count) % LIVE_START_CAP;
     history[pos] = (StartEvent){
-        f->first_ts / SECOND_US, f->src.ip, f->dst.ip, f->dst.port
+        f->first_ts / SECOND_US, f->src.ip, f->dst.ip, f->dst.port, 0
     };
+    f->event_slot = pos;
     history_count++;
     return 1;
 }
@@ -114,10 +119,11 @@ static WindowSummary *summarize_source(uint32_t src)
     size_t dst_count = 0;
     for (size_t i = 0; i < history_count; ++i) {
         const StartEvent *e = &history[(history_head + i) % LIVE_START_CAP];
-        if (e->src != src || e->second <= live_second - 60 || e->second > live_second)
+        if (e->status != 1 || e->src != src ||
+            e->second <= window_second - 60 || e->second > window_second)
             continue;
         s->flows60++;
-        if (e->second > live_second - 10) s->flows10++;
+        if (e->second > window_second - 10) s->flows10++;
         if (!seen_ports[e->port]) {
             seen_ports[e->port] = 1;
             s->ports60++;
@@ -146,29 +152,52 @@ static void emit_live(const Flow *f)
     live_emitted++;
 }
 
-static void finalize_live_second(void)
+/* A start can contribute only after the flow qualifies for CSV output.
+ * Delay a window until all earlier starts and its own second are settled. */
+static int finalize_ready_windows(int end_of_input)
 {
-    if (live_second < 0) return;
-    memset(summary_cache, 0, sizeof(summary_cache));
-    for (size_t i = 0; i < MAX_ACTIVE_FLOWS; ++i)
-        if (active[i].active && !active[i].window_ready)
-            set_live_windows(&active[i]);
-    for (size_t i = 0; i < pending_count; ++i) {
-        set_live_windows(&pending[i]);
-        emit_live(&pending[i]);
+    if (live_second < 0) return 1;
+    int64_t ready_through = end_of_input ? live_second : live_second - 1;
+    for (size_t i = 0; i < history_count; ++i) {
+        const StartEvent *e = &history[(history_head + i) % LIVE_START_CAP];
+        if (e->status == 0 && e->second <= ready_through) {
+            ready_through = e->second - 1;
+            break;
+        }
     }
-    pending_count = 0;
-}
+    if (ready_through <= finalized_second) return 1;
 
-static void advance_live_second(int64_t second)
-{
-    if (second <= live_second) return;
-    finalize_live_second();
-    live_second = second;
-    while (history_count && history[history_head].second <= second - 60) {
+    for (size_t i = 0; i < history_count; ++i) {
+        const StartEvent *e = &history[(history_head + i) % LIVE_START_CAP];
+        if (e->second > ready_through) break;
+        if (e->second <= finalized_second) continue;
+        window_second = e->second;
+        memset(summary_cache, 0, sizeof(summary_cache));
+        for (size_t j = 0; j < MAX_ACTIVE_FLOWS; ++j) {
+            Flow *f = &active[j];
+            if (f->active && !f->window_ready && f->first_ts / SECOND_US == window_second)
+                set_live_windows(f);
+        }
+        size_t kept = 0;
+        for (size_t j = 0; j < pending_count; ++j) {
+            Flow *f = &pending[j];
+            if (f->first_ts / SECOND_US == window_second) {
+                set_live_windows(f);
+                emit_live(f);
+            } else {
+                if (kept != j) pending[kept] = *f;
+                kept++;
+            }
+        }
+        pending_count = kept;
+        finalized_second = window_second;
+    }
+    finalized_second = ready_through;
+    while (history_count && history[history_head].second <= ready_through - 60) {
         history_head = (history_head + 1) % LIVE_START_CAP;
         history_count--;
     }
+    return !ferror(stdout);
 }
 
 static uint16_t be16(const unsigned char *p)
@@ -260,6 +289,42 @@ static Flow *find_flow(const Packet *p)
     return NULL;
 }
 
+typedef struct {
+    Endpoint src, dst;
+    int64_t first_ts;
+    uint8_t protocol;
+    int used;
+} TimeoutDirection;
+
+static TimeoutDirection timeout_dirs[MAX_ACTIVE_FLOWS];
+static size_t direction_evictions;
+
+static void remember_timeout_direction(const Flow *f)
+{
+    size_t slot = 0;
+    for (size_t i = 0; i < MAX_ACTIVE_FLOWS; ++i) {
+        if (!timeout_dirs[i].used) { slot = i; break; }
+        if (timeout_dirs[i].first_ts < timeout_dirs[slot].first_ts) slot = i;
+    }
+    if (timeout_dirs[slot].used) direction_evictions++;
+    timeout_dirs[slot] = (TimeoutDirection){ f->src, f->dst, f->first_ts, f->protocol, 1 };
+}
+
+static void recover_timeout_direction(const Packet *p, Endpoint *src, Endpoint *dst)
+{
+    for (size_t i = 0; i < MAX_ACTIVE_FLOWS; ++i) {
+        TimeoutDirection *d = &timeout_dirs[i];
+        if (!d->used || d->protocol != p->protocol) continue;
+        if ((same_endpoint(d->src, p->src) && same_endpoint(d->dst, p->dst)) ||
+            (same_endpoint(d->src, p->dst) && same_endpoint(d->dst, p->src))) {
+            *src = d->src;
+            *dst = d->dst;
+            d->used = 0;
+            return;
+        }
+    }
+}
+
 static void init_flow(Flow *f, Endpoint src, Endpoint dst, const Packet *p)
 {
     memset(f, 0, sizeof(*f));
@@ -314,6 +379,7 @@ static int finish_flow(Flow *f)
 {
     if (f->fwd.packets + f->bwd.packets < 2) {
         single_packet_count++;
+        if (live_mode) history[f->event_slot].status = -1;
         f->active = 0;
         return 1;
     }
@@ -358,16 +424,31 @@ static int add_packet(const Packet *p)
             }
         }
         if (!f) return 0;
-        init_flow(f, p->src, p->dst, p);
+        Endpoint src = p->src, dst = p->dst;
+        if (live_mode) recover_timeout_direction(p, &src, &dst);
+        init_flow(f, src, dst, p);
         started = 1;
     }
     if (started && live_mode && !register_start(f)) return 0;
     int is_fwd = forward(f, p);
-    update_flow(f, p, is_fwd);
-    /* Provisional reference-compatibility policy from the verified PCAP. */
-    if (!started && p->protocol == 6 &&
-        ((p->flags & 0x04) || ((p->flags & 0x01) && !is_fwd)))
-        return finish_flow(f);
+    /* Match the pinned reference's handling of repeated forward FIN packets
+     * and retain full endpoint direction for same-address connections. */
+    if (!started && p->protocol == 6 && (p->flags & 0x01) && is_fwd) {
+        if (f->forward_fin_seen) return 1;
+        f->forward_fin_seen = 1;
+    }
+    /* BasicFlow.firstPacket() initializes forward statistics before the
+     * timeout constructor restores the previous endpoint orientation. */
+    update_flow(f, p, started ? 1 : is_fwd);
+    if (live_mode && f->fwd.packets + f->bwd.packets == 2)
+        history[f->event_slot].status = 1;
+    if (!started && p->protocol == 6) {
+        if (p->flags & 0x01) {
+            if (!is_fwd) return finish_flow(f);
+        } else if (p->flags & 0x04) {
+            return finish_flow(f);
+        }
+    }
     return 1;
 }
 
@@ -504,16 +585,25 @@ static void request_stop(int signum)
     live_stop = 1;
 }
 
-static int expire_live_flows(int64_t watermark)
+static int advance_live_clock(int64_t watermark)
 {
+    int64_t second = watermark / SECOND_US;
+    if (second <= live_second) return 1;
+    live_second = second;
     for (size_t i = 0; i < MAX_ACTIVE_FLOWS; ++i) {
         Flow *f = &active[i];
-        if (!f->active) continue;
-        if (watermark - f->last_ts >= LIVE_IDLE_US ||
-            watermark - f->first_ts > FLOW_TIMEOUT_US)
-            if (!finish_flow(f)) return 0;
+        if (!f->active || watermark - f->first_ts <= FLOW_TIMEOUT_US) continue;
+        remember_timeout_direction(f);
+        if (!finish_flow(f)) return 0;
     }
-    return 1;
+    return finalize_ready_windows(0);
+}
+
+static int finish_live_input(void)
+{
+    for (size_t i = 0; i < MAX_ACTIVE_FLOWS; ++i)
+        if (active[i].active && !finish_flow(&active[i])) return 0;
+    return finalize_ready_windows(1) && pending_count == 0;
 }
 
 static int run_live(const char *iface, const char *audit_path)
@@ -554,7 +644,7 @@ static int run_live(const char *iface, const char *audit_path)
     signal(SIGTERM, request_stop);
     setvbuf(stdout, NULL, _IOLBF, 0);
     output_header();
-    fprintf(stderr, "Live: %s (non-promiscuous, 5s idle timeout). Ctrl+C stops capture.\n", iface);
+    fprintf(stderr, "Live: %s (non-promiscuous, 120s maximum flow duration). Ctrl+C stops capture.\n", iface);
     int fd = pcap_get_selectable_fd(handle);
     size_t parsed = 0, skipped = 0, late = 0;
     int64_t previous = INT64_MIN;
@@ -574,8 +664,7 @@ static int run_live(const char *iface, const char *audit_path)
             if (!parse_packet(h, data, &p)) { skipped++; continue; }
             if (p.ts < previous || p.ts / SECOND_US < live_second) { late++; continue; }
             previous = p.ts;
-            advance_live_second(p.ts / SECOND_US);
-            if (!add_packet(&p)) { fprintf(stderr, "Live state capacity reached.\n"); success = 0; break; }
+            if (!advance_live_clock(p.ts) || !add_packet(&p)) { fprintf(stderr, "Live state capacity reached.\n"); success = 0; break; }
             parsed++;
             if (audit) {
                 /* Preserve the original captured bytes and timestamps used by the parser. */
@@ -591,20 +680,17 @@ static int run_live(const char *iface, const char *audit_path)
             struct timeval tv;
             if (gettimeofday(&tv, NULL) != 0) { perror("gettimeofday"); success = 0; break; }
             int64_t watermark = (int64_t)tv.tv_sec * SECOND_US + tv.tv_usec - SECOND_US;
-            advance_live_second(watermark / SECOND_US);
-            success = expire_live_flows(watermark);
+            if (watermark > previous) previous = watermark;
+            success = advance_live_clock(watermark);
         }
         if (ferror(stdout)) success = 0;
     }
-    if (success) {
-        finalize_live_second();
-        for (size_t i = 0; i < MAX_ACTIVE_FLOWS && success; ++i)
-            if (active[i].active) success = finish_flow(&active[i]);
-    }
+    if (success) success = finish_live_input();
     struct pcap_stat stats;
     if (pcap_stats(handle, &stats) == 0)
         fprintf(stderr, "Capture stats: recv=%u drop=%u ifdrop=%u\n",
                 stats.ps_recv, stats.ps_drop, stats.ps_ifdrop);
+    fprintf(stderr, "Timeout direction evictions: %zu\n", direction_evictions);
     fprintf(stderr, "Live parsed=%zu skipped=%zu late=%zu emitted=%zu single_packet_excluded=%zu\n",
             parsed, skipped, late, live_emitted, single_packet_count);
     if (audit) {
@@ -684,8 +770,7 @@ static int process_multi_queue(int64_t watermark, int64_t *previous,
             continue;
         }
         *previous = p->ts;
-        advance_live_second(p->ts / SECOND_US);
-        if (!add_packet(p)) {
+        if (!advance_live_clock(p->ts) || !add_packet(p)) {
             fprintf(stderr, "Live state capacity reached.\n");
             return 0;
         }
@@ -875,20 +960,16 @@ static int run_multi(int count, char **ifaces, const char *audit_path)
             if (success) {
                 /* A flushed watermark also closes the time interval for late arrivals. */
                 if (watermark > previous) previous = watermark;
-                advance_live_second(watermark / SECOND_US);
-                success = expire_live_flows(watermark);
+                success = advance_live_clock(watermark);
             }
         }
         if (ferror(stdout)) success = 0;
     }
     if (success) {
         success = process_multi_queue(INT64_MAX, &previous, audit, &parsed, &late);
-        if (success) {
-            finalize_live_second();
-            for (size_t i = 0; i < MAX_ACTIVE_FLOWS && success; ++i)
-                if (active[i].active) success = finish_flow(&active[i]);
-        }
+        if (success) success = finish_live_input();
     }
+    fprintf(stderr, "Timeout direction evictions: %zu\n", direction_evictions);
     fprintf(stderr, "Multi parsed=%zu skipped=%zu late=%zu emitted=%zu single_packet_excluded=%zu queue_peak=%zu/%d\n",
             parsed, skipped, late, live_emitted, single_packet_count, multi_peak, MULTI_QUEUE_CAP);
 cleanup:
@@ -914,8 +995,49 @@ cleanup:
     return success && !ferror(stdout) ? 0 : 1;
 }
 
+static int run_replay(const char *path)
+{
+    char err[PCAP_ERRBUF_SIZE];
+    pcap_t *handle = pcap_open_offline(path, err);
+    if (!handle) { fprintf(stderr, "%s\n", err); return 1; }
+    if (pcap_datalink(handle) != DLT_EN10MB) {
+        fprintf(stderr, "Replay requires Ethernet (DLT_EN10MB).\n");
+        pcap_close(handle);
+        return 1;
+    }
+    live_mode = 1;
+    output_header();
+    size_t parsed = 0, skipped = 0;
+    int64_t previous = INT64_MIN;
+    int rc, success = 1;
+    struct pcap_pkthdr *h;
+    const unsigned char *data;
+    while ((rc = pcap_next_ex(handle, &h, &data)) == 1) {
+        Packet p;
+        if (!parse_packet(h, data, &p)) { skipped++; continue; }
+        if (p.ts < previous || !advance_live_clock(p.ts) || !add_packet(&p)) {
+            fprintf(stderr, "Replay failed: timestamp order or flow capacity.\n");
+            success = 0;
+            break;
+        }
+        previous = p.ts;
+        parsed++;
+    }
+    if (rc != PCAP_ERROR_BREAK && success) {
+        fprintf(stderr, "Replay read error: %s\n", pcap_geterr(handle));
+        success = 0;
+    }
+    if (success) success = finish_live_input();
+    fprintf(stderr, "Replay parsed=%zu skipped=%zu emitted=%zu single_packet_excluded=%zu direction_evictions=%zu\n",
+            parsed, skipped, live_emitted, single_packet_count, direction_evictions);
+    pcap_close(handle);
+    return success && !ferror(stdout) ? 0 : 1;
+}
+
 int main(int argc, char **argv)
 {
+    if (argc == 3 && strcmp(argv[1], "--replay") == 0)
+        return run_replay(argv[2]);
     if (argc >= 2 && strcmp(argv[1], "--live-multi") == 0) {
         int end = argc;
         const char *audit_path = NULL;
@@ -950,7 +1072,7 @@ int main(int argc, char **argv)
         return 1;
     }
     if (argc != 2) {
-        fprintf(stderr, "Usage: %s <ethernet-ipv4.pcap> | --live <interface> [--audit-pcap <path>]\n", argv[0]);
+        fprintf(stderr, "Usage: %s <ethernet-ipv4.pcap> | --replay <pcap> | --live <interface> [--audit-pcap <path>]\n", argv[0]);
         return 1;
     }
     char err[PCAP_ERRBUF_SIZE];

@@ -137,6 +137,11 @@ def main():
     print(f"Our flows: {len(ours)}")
     print(f"Reference flows: {len(reference)}")
     print(f"Matched flows: {len(matched)}")
+    print(f"Unmatched ours: {len(ours) - len(matched)}")
+    print(f"Unmatched reference: {len(reference) - len(matched)}")
+    if not matched:
+        print("Flow matching: FAIL (no comparable rows; feature comparison not evaluated)")
+        sys.exit(1)
 
     failed = 0
 

@@ -13,6 +13,8 @@
 | `to_model_input.py` | `c/meta.json` 순서로 CSV를 little-endian float32 바이너리로 변환 |
 | `model_input_check.c` | 세 C 트리의 오프라인 입력 검증용 프로그램 |
 | `VALIDATION.md` | 정의 조사표, 검증 결과, 후속 작업 |
+| `regression_check.py` | 정상 합성 PCAP을 생성하여 경계 조건과 오프라인/재생을 자동 대조 |
+| `diagnose_matching.py` | 동일 5-tuple의 참조 시각 오프셋과 매칭률 진단 |
 
 ## 1. 호스트 빌드
 
@@ -70,6 +72,15 @@ ssh -p 2222 root@127.0.0.1
 
 호스트에서 실행할 때는 1절의 호스트 컴파일 바이너리를 사용합니다. Ethernet(DLT_EN10MB) 캡처의 IPv4 TCP/UDP가 지원됩니다. 순서가 역전된 타임스탬프는 확인이 필요합니다.
 
+### 실시간 처리 로직의 오프라인 재생
+
+```bash
+./deploy/extractor/flow_extractor --replay input.pcap > replay.csv
+python3 deploy/extractor/regression_check.py deploy/extractor/flow_extractor /tmp/medsec_boundary
+```
+
+PCAP 재생은 실시간의 제한된 상태 테이블·시간창 확정 규칙을 패킷의 캡처 시각으로 실행합니다. 정상 합성 PCAP의 출력은 일반 오프라인 모드와 동일해야 합니다. 패킷을 네트워크에 송신하지 않습니다.
+
 ### OpenWrt 실시간 수집
 
 공유기 콘솔에서 실행합니다. 병원망 키트의 인터페이스 이름은 `ip -f inet addr show`로 확인합니다. 예시에서는 관리용 eth5를 제외한 다섯 구역을 수집합니다. 출력과 오류 로그를 구분하며 Ctrl+C로 종료합니다.
@@ -80,7 +91,7 @@ chmod +x /tmp/flow_extractor_openwrt
   > /tmp/flows.csv 2> /tmp/flows.log
 ```
 
-실시간 단일 인터페이스 시험은 `--live eth2`를 사용합니다. 단일 모드는 해당 링크의 양방향을 관측하고, 다중 모드는 인터페이스별 수신 방향만 사용합니다. `drop`, `late`, `skipped`, `queue_peak`, `emitted`를 확인합니다. `/tmp`는 휘발성 공간이므로 결과를 호스트로 옮깁니다. 수집 CSV에는 IP/포트 키가 있으므로 실습망 외의 원본 로그를 공개 저장소에 넣지 않습니다.
+실시간 단일 인터페이스 시험은 `--live eth2`를 사용합니다. 단일 모드는 해당 링크의 양방향을 관측하고, 다중 모드는 인터페이스별 수신 방향만 사용합니다. `drop`, `late`, `skipped`, `queue_peak`, `emitted`, `Timeout direction evictions`를 확인합니다. 120초 최대 지속시간과 FIN/RST 종료 기준을 적용합니다. 시간창은 출력 자격이 확정된 Flow만 계산하며, 같은 초와 이전 창의 시작 기록이 확정될 때까지 일부 출력이 지연될 수 있습니다. 최대 지속시간 정책 및 종료 시 남은 결과의 flush를 모니터링하고, WBS 9 통합 시 출력 지연을 고려합니다. `/tmp`는 휘발성 공간이므로 결과를 호스트로 옮깁니다. 수집 CSV에는 IP/포트 키가 있으므로 실습망 외의 원본 로그를 공개 저장소에 넣지 않습니다.
 
 ### 동일 입력 검증
 
@@ -108,6 +119,8 @@ diff -u <(LC_ALL=C sort live.csv) <(LC_ALL=C sort offline.csv)
 sudo apt install openjdk-8-jdk maven git
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PATH="$JAVA_HOME/bin:$PATH"
+export TZ=UTC
+export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Duser.timezone=UTC"
 git clone https://github.com/ahlashkari/CICFlowMeter.git
 cd CICFlowMeter
 git checkout 98a5ebad0df579cc8b43eedd3421b3ae87699901
@@ -122,7 +135,7 @@ mkdir -p /absolute/path/to/output
 ./cfm /absolute/path/to/input.pcap /absolute/path/to/output
 ```
 
-저장소 루트에서 동일 PCAP을 추출기에 넣은 CSV와 CICFlowMeter 결과를 비교합니다. 타임존은 동일 환경으로 맞춥니다. 참조 CSV의 Timestamp는 초 단위이므로 5-tuple과 초 단위 시작 시각으로 그룹화하고, 중복 그룹은 발생 순서로 대응합니다. 모든 flow 수가 일치해야 하며 정수형 값은 정확히, 연속형은 상대·절대 허용오차 `1e-6`로 비교합니다. 시간창은 Python 참고 구현으로 대조합니다.
+저장소 루트에서 동일 PCAP을 추출기에 넣은 CSV와 CICFlowMeter 결과를 비교합니다. Java와 Python의 타임존은 UTC로 동일하게 맞추고 참조 CSV를 새로 생성합니다. 과거 CSV와 매칭되지 않을 경우 `diagnose_matching.py`로 시간대와 키 차이를 확인합니다. 참조 CSV의 Timestamp는 초 단위이므로 5-tuple과 초 단위 시작 시각으로 그룹화하고, 중복 그룹은 발생 순서로 대응합니다. 모든 flow 수가 일치해야 하며 정수형 값은 정확히, 연속형은 상대·절대 허용오차 `1e-6`로 비교합니다. 시간창은 Python 참고 구현으로 대조합니다.
 
 ```bash
 python3 deploy/extractor/compare_features.py flows.csv input.pcap_Flow.csv
@@ -142,4 +155,4 @@ gcc -O2 -I c/models deploy/extractor/model_input_check.c -o /tmp/model_input_che
 
 ## 6. 검증 상태 및 제약
 
-최종 코드의 기능 시험은 완료했습니다. WBS 6번에서 전달할 최종 PCAP의 CICFlowMeter 대조, 5분 메모리 시계열 증적, 실제 트래픽이 없었던 두 구간의 수집 확인은 남았습니다. E6의 전달 지연·처리량 및 높은 부하 시험은 통합 시험과 연계합니다. 자세한 수치, 피처 정의와 남은 항목은 [VALIDATION.md](VALIDATION.md)를 참조합니다.
+수정본의 경계 조건, 정상 병원망 PCAP, OpenWrt 동일 입력과 301초 정상 부하의 실시간 안정성을 확인했습니다. 30개 메모리·CPU 시계열을 확보했습니다. 다섯 구간의 정상 통신 수집과 동일 입력 대조도 확인했습니다. WBS 6번에서 전달할 최종 PCAP의 CICFlowMeter 대조는 남았습니다. E6의 전달 지연·처리량 및 높은 부하 시험은 통합 시험과 연계합니다. 자세한 수치, 피처 정의와 남은 항목은 [VALIDATION.md](VALIDATION.md)를 참조합니다.
