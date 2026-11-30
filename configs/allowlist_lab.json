@@ -1,0 +1,9 @@
+{
+ "about": "WBS 7 allowlist for the lab, written from device roles before recording A. Check each rule on recording A (WBS 7). A listed flow is never alerted, so keep it narrow: no DNS (tunnelling), nothing from outside, no login ports.",
+ "rules": [
+  {"src": "10.0.40.10", "dst": "10.0.10.33", "dport": 1883, "proto": 6,
+   "note": "admin PC subscribes to the patient monitor's MQTT signal (the monitor publishes to itself)"},
+  {"src": "10.0.40.10", "dst": "10.0.30.21", "dport": 80, "proto": 6,
+   "note": "admin PC pulls the camera's video file over HTTP every 5 s (WBS 4 lab build)"}
+ ]
+}

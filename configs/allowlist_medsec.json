@@ -1,0 +1,9 @@
+{
+ "about": "WBS 7 allowlist for MedSec-25, written from device roles (dataset description), not from false positives. A listed flow is never alerted, so keep it narrow.",
+ "rules": [
+  {"src": ["192.168.1.102", "192.168.1.103"], "dst": "192.168.1.101", "dport": 1883, "proto": 6,
+   "note": "sensor devices publish to the MQTT broker"},
+  {"src": "192.168.1.104", "dst": "192.168.1.101", "dport": 1883, "proto": 6,
+   "note": "dashboard subscribes to the MQTT broker"}
+ ]
+}

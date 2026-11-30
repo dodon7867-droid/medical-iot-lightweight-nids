@@ -48,6 +48,10 @@ src/s04_backward_elimination.py  backward elimination 32 → 1 scored on all thr
 src/s05_final_models.py     SHAP check (validation), refit, scores the test split once, saves the trees
 src/s06_export_c.py         export trees to C (emlearn, float)
 src/s07_eda.py              EDA figures (PNG + the plotted numbers as CSV) into results/eda/
+src/s08_alert_filters.py    WBS 7: fewer false alerts at the alert stage (allowlist, streak, grouping)
+src/alerts.py               the three alert filters and their scoring (used by s08)
+src/lab.py                  lab recordings (CICFlowMeter CSVs + time log) -> labelled flows (WBS 7, 10)
+configs/allowlist_*.json    allowlists written from device roles (MedSec-25, lab)
 c/                          C check harness (agreement, latency, code size) and exported trees
 results/                    logs of our run; results/selection/ (elimination path + curve), results/shap/
 data/README.md              where to download the dataset
@@ -178,6 +182,44 @@ Many vs few features (validation split, benign FPR when the three detector trees
 | Tree, all 65 + 4 | 0.17% |
 | Tree, 32 candidates (start of backward elimination) | 0.43% |
 | **Tree, 7 by backward elimination (final; chosen on this split, so optimistic)** | **0.10%** |
+
+## False alerts at the alert stage (WBS 7)
+
+The trees judge single flows; the operator gets alerts. `src/alerts.py` turns flagged flows into alerts with
+three filters, none of which touches the model or the split:
+
+1. **allowlist** (`configs/allowlist_*.json`): internal services written down by device role before looking at
+   any false positives, e.g. sensors → MQTT broker. Kept narrow on purpose: no DNS (tunnelling), nothing from
+   outside, no login ports. A listed flow is never alerted.
+2. **streak k**: a flagged flow counts only as the k-th (or later) flagged flow in a row from its source;
+   a benign verdict from that source resets the streak.
+3. **group N, M**: one alert when a source has at least M counted flows of one behavior within N minutes,
+   then N minutes quiet for that source and behavior (a new behavior alerts at once).
+
+`s08_alert_filters.py` tries 160 settings (N 1–30 min, M 1–10, k 1–5, allowlist off/on) and picks one with a
+rule fixed in advance: catch every attack session that no filtering catches, each at most 60 s later; then the
+fewest false alerts, the smallest worst-case delay, the fewest filters.
+
+**Where the settings are chosen.** With the stage 5 trees the MedSec-25 validation split has 6 false alerts
+without filtering and 0 with almost any filter, so it cannot rank the filters. The settings are chosen on the
+last 30% of lab recording A (WBS 6), and recording B and the MedSec-25 test split are never used to choose.
+
+```bash
+python3 src/s08_alert_filters.py medsec data/MedSec-25.csv          # attack side on validation + code check
+python3 src/s08_alert_filters.py lab --flows <run_A CSV folder> --timelog <timelog.csv> --run A
+# -> results/alerts/grid_lab_A_tail30.csv, outputs/alert_config.json (settings for the response module, WBS 8)
+```
+
+MedSec-25 validation (`results/s08_alert_filters.log`): no filtering gives 6 false alerts in 1.0 benign hour
+and catches all 8 attack sessions; streak k = 2 alone removes all 6 and still catches all 8 (worst delay 33 s).
+The current rule (N = 10, M = 3 per source and behavior) also removes them but misses a 5-flow exfiltration
+session. The code check reproduces stage 5's test count (11 alerts with N = 10, M = 3 per source).
+
+`lab.py` reads one recording: flow CSVs named after the zone pcap (the WBS 3 extractor's output in
+`deploy/extractor`, preferred, or Java CICFlowMeter's) (`admin`, `wan`, `cctv`, `clinic`,
+`monitor`), keeps each flow from the zone it started in, computes the same source windows, labels flows from the
+time log (stage rows: time span ± 2 s and both ends; normal rows give the memo), and splits each (label, memo)
+70/30 in time order.
 
 ## Known limitations
 
