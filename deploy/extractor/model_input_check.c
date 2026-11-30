@@ -2,9 +2,10 @@
 #include <stdint.h>
 #include <inttypes.h>
 
-#include "k12_T1.h"
-#include "k12_T2.h"
-#include "k12_T3.h"
+#include "nf.h"
+#include "tree_flood.h"
+#include "tree_guess.h"
+#include "tree_stage.h"
 
 int main(int argc, char **argv)
 {
@@ -15,10 +16,10 @@ int main(int argc, char **argv)
     if (!f)
         return 1;
 
-    float x[12];
+    float x[NF];
     size_t row = 0, bytes;
 
-    puts("Row,T1,T2,T3");
+    puts("Row,flood,guess,stage");
 
     while ((bytes = fread(x, 1, sizeof(x), f)) > 0) {
         if (bytes != sizeof(x)) {
@@ -28,9 +29,9 @@ int main(int argc, char **argv)
 
         printf("%zu,%" PRId32 ",%" PRId32 ",%" PRId32 "\n",
                ++row,
-               k12_T1_predict(x, 12),
-               k12_T2_predict(x, 12),
-               k12_T3_predict(x, 12));
+               tree_flood_predict(x, NF),
+               tree_guess_predict(x, NF),
+               tree_stage_predict(x, NF));
     }
 
     int failed = ferror(f);

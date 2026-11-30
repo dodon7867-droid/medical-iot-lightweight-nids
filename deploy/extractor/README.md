@@ -143,15 +143,15 @@ python3 deploy/extractor/compare_features.py flows.csv input.pcap_Flow.csv
 
 ## 5. 모델 입력 및 검증용 추론
 
-CSV 38개 컬럼 중 6개 식별 메타데이터와 32개 후보 피처가 들어 있습니다. `c/meta.json`의 피처 순서로 읽고, 음수 시간 행 제외 및 비유한 값 `-1` 치환을 `src/common.py`의 학습 전처리와 맞춥니다. 바이너리의 각 행은 현재 모델 기준 little-endian float32 12개(48바이트)입니다.
+CSV 38개 컬럼 중 6개 식별 메타데이터와 32개 후보 피처가 들어 있습니다. `c/meta.json`의 피처 순서로 읽고, 음수 시간 행 제외 및 비유한 값 `-1` 치환을 `src/common.py`의 학습 전처리와 맞춥니다. 바이너리의 각 행은 현재 모델 기준 little-endian float32 7개(28바이트)입니다(`c/meta.json`의 피처 수).
 
 ```bash
-python3 deploy/extractor/to_model_input.py flows.csv c/meta.json input12.csv input12.bin
+python3 deploy/extractor/to_model_input.py flows.csv c/meta.json input7.csv input7.bin
 gcc -O2 -I c/models deploy/extractor/model_input_check.c -o /tmp/model_input_check
-/tmp/model_input_check input12.bin > predictions.csv
+/tmp/model_input_check input7.bin > predictions.csv
 ```
 
-위 C 프로그램은 세 모델의 오프라인 입력·ABI 확인용입니다. `c/meta.json`의 클래스 목록으로 반환 클래스 번호를 해석할 수 있습니다. 모델의 입력 피처 수가 변경되면 검증 프로그램의 배열 크기를 함께 갱신합니다. 실제 등급별 실시간 모델 선택 및 판정 전달은 WBS 9번에서 수행합니다.
+위 C 프로그램은 세 모델의 오프라인 입력·ABI 확인용입니다. `c/meta.json`의 클래스 목록으로 반환 클래스 번호를 해석할 수 있습니다. 모델의 입력 피처 수가 변경되면 검증 프로그램의 배열 크기를 함께 갱신합니다. 세 트리를 모든 flow에 돌려 행동 이름을 대응 모듈에 넘기는 실시간 연결은 WBS 9번에서 수행합니다.
 
 ## 6. 검증 상태 및 제약
 
