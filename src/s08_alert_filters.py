@@ -121,7 +121,7 @@ def medsec(a):
 
 def lab(a):
     from lab import load_lab
-    d = load_lab(a.flows, a.timelog, a.run, tz=a.tz, margin=a.margin)
+    d = load_lab(a.flows, a.timelog, a.run, tz=a.tz, margin=a.margin, clock_offset=a.clock_offset)
     fin = pickle.load(open(os.path.join(a.out, a.model), 'rb'))
     feats = fin['features']
     X = d[feats].to_numpy(dtype='float64'); X[~np.isfinite(X)] = -1
@@ -160,6 +160,8 @@ m = sub.add_parser('medsec'); m.add_argument('csv')
 l = sub.add_parser('lab'); l.add_argument('--flows', required=True); l.add_argument('--timelog', required=True)
 l.add_argument('--run', default='A'); l.add_argument('--tz', default='Asia/Seoul'); l.add_argument('--margin', type=int, default=2)
 l.add_argument('--model', default='detectors_k7.pkl')
+l.add_argument('--clock-offset', type=float, default=None,
+               help='seconds to add to the time log so it lines up with the pcap clock (only if the clock check says so)')
 for p in (m, l):
     p.add_argument('--out', default='outputs'); p.add_argument('--allow', default=None)
 a = ap.parse_args()

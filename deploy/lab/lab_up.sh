@@ -7,6 +7,9 @@
 #   PCAP=~/nids-lab/pcap/run1 ./lab_up.sh   # 공유기 구역 NIC 5개의 패킷을 호스트에 pcap으로 녹화 (6번)
 # 기본은 -snapshot: 끄면 VM 안에서 바뀐 내용이 버려지고 매번 키트 상태 그대로 시작한다.
 set -euo pipefail
+# QEMU의 pcap 녹화(filter-dump)는 시작 시각을 UTC로 받아 현지 시각처럼 계산한다. 한국 시간대면 pcap 시각이
+# 9시간 이르게 찍혀 VM의 date +%s(시각 기록)와 어긋난다. UTC로 고정하면 둘이 같은 시계가 된다.
+export TZ=UTC
 source "$(dirname "$0")/common.sh"
 need qemu-system-x86_64 qemu-system-x86
 need socat socat
@@ -48,6 +51,9 @@ if sel router; then
   if [ -n "${PCAP:-}" ]; then
     mkdir -p "$PCAP"
     for z in admin wan cctv clinic monitor; do
+      # 구역 NIC 양방향을 그대로 저장한다. 공유기가 보낸 프레임(출발 MAC = 공유기 NIC)은 멀티캐스트
+      # 루프백 때문에 공유기에게 되돌아와 pcap에 두 번 남고, 실제 탐지기(promiscuous 끔)는 이 프레임을
+      # 보지 않는다. 추출 전에 lab_clean_pcap.sh로 공유기 출발 프레임을 지워 둘을 맞춘다.
       DUMP+=(-object "filter-dump,id=d-$z,netdev=$z,file=$PCAP/$z.pcap")
     done
     echo "  녹화: $PCAP/{admin,wan,cctv,clinic,monitor}.pcap (공유기를 끄면 파일이 닫힘)"
