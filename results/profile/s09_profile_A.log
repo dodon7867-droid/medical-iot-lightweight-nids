@@ -1,0 +1,35 @@
+# python3 src/s09_profile.py --flows <runA_v2_flows.csv> --timelog results/alerts/runA_v2_timelog_pcap.csv --run A --model outputs/detectors_k7.pkl --check-flows <first run A (12/1) flows, 41,667> --check-timelog <its timelog.csv> --check-run A --check-clock-offset -31969
+[S09] run A: 3467 flows, 10 attack, first attack flow 93.2 min after the start
+[S09] L= 10 min wildcard profile  5 keys | benign outside 92/3135 (+53 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 2/3
+      benign outside: 60 x ('*', '10.0.30.21', 'tcp', 21)
+      benign outside: 32 x ('*', '10.0.30.21', 'tcp', 23)
+[S09] L= 10 min exact    profile  5 keys | benign outside 92/3135 (+53 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 3/3
+      benign outside: 60 x ('203.0.113.80', '10.0.30.21', 'tcp', 21)
+      benign outside: 32 x ('203.0.113.80', '10.0.30.21', 'tcp', 23)
+[S09] L= 30 min wildcard profile  5 keys | benign outside 92/2556 (+48 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 2/3
+      benign outside: 60 x ('*', '10.0.30.21', 'tcp', 21)
+      benign outside: 32 x ('*', '10.0.30.21', 'tcp', 23)
+[S09] L= 30 min exact    profile  5 keys | benign outside 92/2556 (+48 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 3/3
+      benign outside: 60 x ('203.0.113.80', '10.0.30.21', 'tcp', 21)
+      benign outside: 32 x ('203.0.113.80', '10.0.30.21', 'tcp', 23)
+[S09] L= 60 min wildcard profile  5 keys | benign outside 92/1692 (+42 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 2/3
+      benign outside: 60 x ('*', '10.0.30.21', 'tcp', 21)
+      benign outside: 32 x ('*', '10.0.30.21', 'tcp', 23)
+[S09] L= 60 min exact    profile  5 keys | benign outside 92/1692 (+42 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 3/3
+      benign outside: 60 x ('203.0.113.80', '10.0.30.21', 'tcp', 21)
+      benign outside: 32 x ('203.0.113.80', '10.0.30.21', 'tcp', 23)
+[S09] L= 90 min wildcard profile  7 keys | benign outside 0/740 (+10 FTP data not checked) | attack sessions caught 2/4 | Device PW guess 0/2, Exfiltration 2/3, Lateral movement 1/2, Reconnaissance 0/3
+[S09] L= 90 min exact    profile  7 keys | benign outside 0/740 (+10 FTP data not checked) | attack sessions caught 4/4 | Device PW guess 2/2, Exfiltration 3/3, Lateral movement 2/2, Reconnaissance 3/3
+[S09] chosen: learn 90 min, external wildcard, 7 keys (rule: shortest L with 0 benign outside)
+      allow ('*', '10.0.30.21', 'tcp', 21)
+      allow ('*', '10.0.30.21', 'tcp', 23)
+      allow ('*', '10.0.30.21', 'tcp', 80)
+      allow ('10.0.40.10', '10.0.10.33', 'tcp', 1883)
+      allow ('10.0.40.10', '10.0.20.10', 'tcp', 22)
+      allow ('10.0.40.10', '10.0.30.21', 'tcp', 21)
+      allow ('10.0.40.10', '10.0.30.21', 'tcp', 80)
+[S09] chosen profile on the rest of run A | benign outside 0/740 (+10 FTP data not checked) | attack sessions caught 2/4 | Device PW guess 0/2, Exfiltration 2/3, Lateral movement 1/2, Reconnaissance 0/3
+      next to the trees (flow verdicts before the alert stage): benign flagged by the trees 608, by either 608 | attack flows trees 6/10, only the profile 1 | sessions trees 4/4, either 4/4
+[S09] check on run A (timelog.csv, 41667 flows), whole recording | benign outside 0/41605 (+54 FTP data not checked) | attack sessions caught 2/4 | Device PW guess 0/1, Exfiltration 1/2, Lateral movement 1/2, Reconnaissance 0/3
+      next to the trees (flow verdicts before the alert stage): benign flagged by the trees 40906, by either 40906 | attack flows trees 5/8, only the profile 1 | sessions trees 3/4, either 4/4, only the profile: A|2|Lateral movement
+[S09] wrote outputs/profile_A.json

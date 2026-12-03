@@ -50,8 +50,10 @@ src/s06_export_c.py         export trees to C (emlearn, float)
 src/s07_eda.py              EDA figures (PNG + the plotted numbers as CSV) into results/eda/
 src/s08_alert_filters.py    WBS 7: fewer false alerts at the alert stage (allowlist, streak, grouping)
 src/alerts.py               the three alert filters and their scoring (used by s08)
+src/s09_profile.py          WBS 14: communication profile (who talks to whom) learned from lab recording A
 src/lab.py                  lab recordings (CICFlowMeter CSVs + time log) -> labelled flows (WBS 7, 10)
 configs/allowlist_*.json    allowlists written from device roles (MedSec-25, lab)
+configs/profile_lab.json    the learned communication profile, read by the router side (WBS 14)
 c/                          C check harness (agreement, latency, code size) and exported trees
 results/                    logs of our run; results/selection/ (elimination path + curve), results/shap/
 data/README.md              where to download the dataset
@@ -221,6 +223,36 @@ session. The code check reproduces stage 5's test count (11 alerts with N = 10, 
 time log (stage rows: time span ± 2 s and both ends; normal rows give the memo), and splits each (label, memo)
 70/30 in time order.
 
+## Communication profile (WBS 14)
+
+A medical device talks to a fixed set of peers. `s09_profile.py` learns that set from the start of lab
+recording A and flags any flow whose (initiator, responder, protocol, service port) is not in it: the idea of
+MUD (RFC 8520), learned instead of declared by the vendor. Outside addresses count as one wildcard, because
+outside clients change address. FTP data connections are left out; the kit router has no FTP conntrack helper,
+so its side lets them pass by a similar rule. The learning length is fixed by a rule: the shortest of 10, 30, 60 and 90 minutes after which no
+benign flow of the recording falls outside. Recording B is never learned on (`--check-run B` only with
+`--final`, for the final evaluation, WBS 13).
+
+```bash
+python3 src/s09_profile.py --flows <runA_v2_flows.csv> --timelog results/alerts/runA_v2_timelog_pcap.csv \
+    --run A --model outputs/detectors_k7.pkl | tee results/profile/s09_profile_A.log
+cp outputs/profile_A.json configs/profile_lab.json      # what the router side reads
+```
+
+Results (`results/profile/s09_profile_A.log`): 60 minutes are too short, because the vendor's FTP and Telnet
+maintenance first appears at 70.6 min (92 benign flows outside). 90 minutes give 7 keys and no benign flow
+outside, on the rest of recording A v2 (740 flows) and on the whole first recording A of 12/1 (41,605 flows).
+The profile flags the lateral (camera → server SSH) and exfiltration (camera → outside port 9000) stages; it
+cannot see reconnaissance or password guessing, which use the camera's exposed services. Next to the trees'
+flow verdicts (before the alert stage): on recording A v2 the trees already flag a flow of every attack session
+and the profile adds one exfiltration flow; on the 12/1 recording the trees miss the lateral session and the
+profile catches it. On neither recording does the profile add a benign flow to the trees' verdicts.
+
+On the router, `deploy/response/profile_setup.uc` loads the profile (`/opt/nids-response/profile.json`, a copy
+of `configs/profile_lab.json`) into nftables sets, and `profile.uc` reports each new connection that the firewall
+let through and the profile does not list to the response module, which records it in `events.jsonl` as
+`Off-profile` (alert only). Admin → camera Telnet never appeared in either recording, so it is not in the profile.
+
 ## Known limitations
 
 - MedSec-25 has no benign SSH, FTP or Telnet traffic, so false positives on legitimate remote
@@ -237,6 +269,9 @@ time log (stage rows: time span ± 2 s and both ends; normal rows give the memo)
   settings on it), so treat MedSec-25 test numbers as slightly optimistic. Lab recording B is the untouched test.
 - False alerts are still far above our target of one per day.
 - The router deployment (flow extraction on OpenWrt and nftables blocking) is in progress.
+- The communication profile was learned and checked on recordings of one lab with the same benign traffic
+  scripts. A clinic needs a learning period that covers every normal task at least once (a vendor's
+  maintenance visit, for example), or the vendor's declared profile.
 
 ## References
 
