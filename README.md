@@ -245,3 +245,7 @@ time log (stage rows: time span ± 2 s and both ends; normal rows give the memo)
 - SHAP: S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," NeurIPS 2017; TreeSHAP: Lundberg et al., Nature Machine Intelligence 2, 2020
 - emlearn: https://github.com/emlearn/emlearn
 - CICFlowMeter: https://github.com/ahlashkari/CICFlowMeter
+
+## 실제 IP 카메라 실험
+
+실제 카메라용 독립 실행 프로필과 검증 방법은 [deploy/physical-camera/README.md](deploy/physical-camera/README.md), 1차 검증 결과는 [VALIDATION.md](deploy/physical-camera/VALIDATION.md)를 참조한다.
