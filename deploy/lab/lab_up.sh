@@ -5,6 +5,7 @@
 #   PERSIST=1 ./lab_up.sh       # 바뀐 내용을 디스크에 저장 (VM을 만들거나 고칠 때만)
 #   LAB_DIR=~/nids-lab/lab-v2 ./lab_up.sh   # 다른 버전의 키트
 #   PCAP=~/nids-lab/pcap/run1 ./lab_up.sh   # 공유기 구역 NIC 5개의 패킷을 호스트에 pcap으로 녹화 (6번)
+#   REALCAM=192.168.43.50 ./lab_up.sh       # 키트 v2: 실물 카메라용 NIC(eth6)를 공유기에 더함. 이어서 ./realcam.sh setup
 # 기본은 -snapshot: 끄면 VM 안에서 바뀐 내용이 버려지고 매번 키트 상태 그대로 시작한다.
 set -euo pipefail
 # QEMU의 pcap 녹화(filter-dump)는 시작 시각을 UTC로 받아 현지 시각처럼 계산한다. 한국 시간대면 pcap 시각이
@@ -58,6 +59,15 @@ if sel router; then
     done
     echo "  녹화: $PCAP/{admin,wan,cctv,clinic,monitor}.pcap (공유기를 끄면 파일이 닫힘)"
   fi
+  # 키트 v2: REALCAM=카메라 IP면 eth6(QEMU user 네트워크 10.0.3.0/24)를 더한다. 공유기 → 10.0.3.2 → WSL → Windows
+  # → 같은 Wi-Fi(휴대폰 핫스팟)의 카메라. 구역 NIC eth0~eth5 번호는 그대로다(맨 뒤에 붙임).
+  RC=(); rm -f "$RUN/realcam.ip"
+  if [ -n "${REALCAM:-}" ]; then
+    [[ "$REALCAM" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || die "REALCAM은 카메라 IPv4 주소여야 합니다 (예: REALCAM=192.168.43.50)."
+    RC=(-netdev user,id=realcam,net=10.0.3.0/24 -device e1000,netdev=realcam,mac=52:54:00:aa:00:07)
+    echo "$REALCAM" > "$RUN/realcam.ip"
+    echo "  실물 카메라: $REALCAM (eth6 추가, 공유기가 뜨면 ./realcam.sh setup)"
+  fi
   start router 128 "${DUMP[@]}" -drive "file=$LAB_DIR/openwrt.img,format=raw" \
     -netdev socket,id=admin,mcast=$MC:10001,localaddr=$LA   -device e1000,netdev=admin,mac=52:54:00:aa:00:01 \
     -netdev socket,id=wan,mcast=$MC:10002,localaddr=$LA     -device e1000,netdev=wan,mac=52:54:00:aa:00:02 \
@@ -65,7 +75,7 @@ if sel router; then
     -netdev socket,id=clinic,mcast=$MC:10004,localaddr=$LA  -device e1000,netdev=clinic,mac=52:54:00:aa:00:04 \
     -netdev socket,id=monitor,mcast=$MC:10005,localaddr=$LA -device e1000,netdev=monitor,mac=52:54:00:aa:00:05 \
     -netdev user,id=mgmt,restrict=on,hostfwd=tcp:127.0.0.1:8080-:80,hostfwd=tcp:127.0.0.1:2222-:22 \
-    -device e1000,netdev=mgmt,mac=52:54:00:aa:00:06
+    -device e1000,netdev=mgmt,mac=52:54:00:aa:00:06 "${RC[@]}"
 fi
 
 while read -r name mem port mac disk; do
