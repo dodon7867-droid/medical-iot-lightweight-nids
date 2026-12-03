@@ -93,9 +93,46 @@ eth6의 트래픽은 이미 masquerade되어 두 수신자의 원래 주소를 �
 `flow_extractor --live-multi eth0 eth1`로 중복 수집을 피하고, 카메라 IP/554로 결과를 선별한다.
 단일 인터페이스 수집과 다중 ingress 수집의 방향 정의는 추출기 README를 따른다.
 
-후속 검증: 인증된 두 RTSP TCP 세션의 실제 영상 수신, 선택 차단 후 정상 세션 유지,
-최신 `c/meta.json`의 7개 피처·Flood/Guess/Stage 모델 연동, Alert와 HITL 대응.
+후속 작업: 화면 재생 확인, 최신 `c/meta.json`의 7개 피처·Flood/Guess/Stage 실시간 모델 연동,
+Alert와 HITL 대응. 인증된 데이터 수신과 선택 차단 검증은 다음 절의 결과를 따른다.
 일반 RTSP 접속이나 연결 점검을 공격 탐지 성공으로 보고하지 않는다.
+
+## 인증된 영상 데이터와 선택적 차단 시험
+
+2026-12-04 두 VM의 Digest 인증, TCP interleaved H.264 수신, remote만 차단,
+정상 admin 세션 유지 및 remote 복구를 검증했다. 수치와 한계는
+[MEDIA_VALIDATION.md](MEDIA_VALIDATION.md)에 기록했다.
+
+추가 빌드 의존성은 GCC와 OpenSSL 개발 파일(`libssl-dev`)이다.
+이 수신기는 Linux x86/64 정적 바이너리로 만들어 테스트한 Alpine VM에서 실행한다.
+영상은 파일로 저장하거나 화면에 디코딩하지 않으며 RTP/H.264 NAL·IDR 카운터를 기록한다.
+
+```bash
+cd ~/medical-iot-lightweight-nids-physical-camera
+# 모의 카메라 회귀 검사: 실제 비밀번호를 사용하지 않음
+bash deploy/physical-camera/test_receiver.sh
+# 기존 프로필 공유기가 실행·설정된 상태에서 전체 수신·차단·복구 시험
+bash deploy/physical-camera/test_streams.sh
+```
+
+`test_streams.sh`는 이 프로필의 admin/remote만 정상 종료하고, 매 실행마다
+`STATE_DIR/results/media-<UTC>/`에 별도 수신용 raw 디스크를 준비한다.
+전용 수신기와 로컬 인증 정보를 해당 개인 디스크에 넣고, 인증 정보 파일과 디스크는
+0600으로 제한한다. 원래 실습망과 OPTIONS용 개인 디스크는 유지한다.
+새 VM에서는 최대 150초 동안 수신하고 연결을 닫는다. VM 자체는 계속 실행된다.
+
+차단은 공유기의 별도 nftables 테이블 `inet medsec_rtsp_test`에서 수행한다.
+forward priority -10으로 fw4의 기존 연결 허용보다 먼저 처리하여,
+remote의 TCP 554 양방향만 드롭한다. 기존 fw4 규칙·conntrack는 지우지 않는다.
+선행 테이블이 있으면 덮어쓰지 않고 중단한다. 완료·예외 시 추가한 테이블을 제거하고
+별도의 nftables 조회로 제거 여부를 확인한다.
+
+결과는 `media_summary.json`, `media_events.json`, `blocked_nft.json`이다.
+`DISK_DIR`은 미리 준비된 개인 테스트 디스크를 선택할 때만 사용하며,
+그 디렉터리에 디스크가 없으면 자동 생성하지 않고 중단한다.
+
+이 시험은 영상 데이터 경로와 수신자별 대응을 검증한다. 화면 재생의 시각적 검증,
+AI 탐지 이벤트에서 관리자 승인·차단으로 이어지는 HITL 통합은 후속 작업이다.
 
 `capture.sh`는 `SDK_DIR`의 libpcap 개발 파일로 현재 추출기를 교차 빌드한다.
 기본 SDK 위치는 기존 제작 환경의 `~/medsec-lab/tools/openwrt-sdk/` 아래 25.12.6 x86/64 SDK다.

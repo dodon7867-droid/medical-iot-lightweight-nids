@@ -53,7 +53,10 @@ class DiskTests(unittest.TestCase):
             qcow_before = digest(qcow)
             startup = root / 'client.start'
             startup.write_text('#!/bin/sh\necho disposable-test\n')
-            prepare(qcow, root / 'private-client.raw', 'admin', startup)
+            extra = root / 'extra'
+            extra.write_bytes(b'disposable-credential-fixture\n')
+            prepare(qcow, root / 'private-client.raw', 'admin', startup,
+                    [(extra, '/root/test.credentials', 0o600)])
             self.assertEqual(digest(qcow), qcow_before)
 
 

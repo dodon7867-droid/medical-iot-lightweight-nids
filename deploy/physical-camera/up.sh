@@ -40,7 +40,8 @@ for name in "${names[@]}"; do
     net+=(-netdev "socket,id=n0,mcast=$MC:$port,localaddr=127.0.0.1" -device "e1000,netdev=n0,mac=$mac")
   fi
   [[ -f "$source_disk" ]] || die "키트 디스크가 없습니다: $source_disk"
-  disk="$STATE_DIR/disks/$name.raw"
+  disk="${DISK_DIR:-$STATE_DIR/disks}/$name.raw"
+  [[ -z ${DISK_DIR:-} || -f "$disk" ]] || die 'DISK_DIR에는 미리 준비한 실험 디스크가 있어야 합니다.'
   if (( !dry )) && [[ ! -f "$disk" ]]; then
     payload="$STATE_DIR/id_ed25519.pub"
     if [[ "$name" != router ]]; then

@@ -36,3 +36,6 @@
 인증된 PLAY/RTP 수신, 실제 영상 재생, 선택적 차단과 정상 세션 유지,
 실시간 AI Alert/HITL 통합, 탐지 성능·장시간 자원 평가는 후속 검증이다.
 추론 빌드에는 기존 생성 모델 헤더의 unused-parameter 경고가 있으며 빌드는 성공했다.
+
+후속 결과: 2026-12-04의 인증된 H.264 수신·선택 차단·복구는
+[MEDIA_VALIDATION.md](MEDIA_VALIDATION.md)를 참조한다.

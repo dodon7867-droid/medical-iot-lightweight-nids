@@ -24,7 +24,7 @@ def quoted(path):
     return f'"{value}"'
 
 
-def prepare(source, target, role, payload):
+def prepare(source, target, role, payload, extras=()):
     if target.exists():
         raise ValueError(f'기존 디스크를 덮어쓰지 않습니다: {target}')
     if target.resolve() == source.resolve():
@@ -88,13 +88,25 @@ def prepare(source, target, role, payload):
                          'set_inode_field /etc/local.d/medsec-physical.start mode 0100755']
             expected = '/etc/local.d/medsec-physical.start'
             expected_bytes = payload.read_bytes()
+        expected_files = [(expected, expected_bytes)]
+        for extra_source, destination, mode in extras:
+            if not destination.startswith('/') or any(p in ('.', '..') for p in destination.split('/')):
+                raise ValueError('Invalid guest destination')
+            parts = destination.strip('/').split('/')
+            for depth in range(1, len(parts)):
+                commands.append('mkdir ' + quoted('/' + '/'.join(parts[:depth])))
+            commands += [f'rm {quoted(destination)}',
+                         f'write {quoted(extra_source)} {quoted(destination)}',
+                         f'set_inode_field {quoted(destination)} mode 0100{mode:03o}']
+            expected_files.append((destination, extra_source.read_bytes()))
         batch = scratch / 'debugfs.commands'
         batch.write_text('\n'.join(commands) + '\n')
         run('debugfs', '-w', '-f', str(batch), str(partition))
-        check = scratch / 'readback'
-        run('debugfs', '-R', f'dump {expected} {quoted(check)}', str(partition))
-        if not check.exists() or check.read_bytes() != expected_bytes:
-            raise RuntimeError('Offline provisioning readback failed')
+        for index, (expected, expected_bytes) in enumerate(expected_files):
+            check = scratch / f'readback-{index}'
+            run('debugfs', '-R', f'dump {quoted(expected)} {quoted(check)}', str(partition))
+            if not check.exists() or check.read_bytes() != expected_bytes:
+                raise RuntimeError('Offline provisioning readback failed')
         if partition.stat().st_size != length:
             raise RuntimeError('Partition size changed')
         with disk.open('r+b') as output, partition.open('rb') as stream:
