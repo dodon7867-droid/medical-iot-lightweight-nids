@@ -126,7 +126,12 @@ def lab(a):
     feats = fin['features']
     X = d[feats].to_numpy(dtype='float64'); X[~np.isfinite(X)] = -1
     tail = d['rank'].values >= 0.7
-    log(f'[LAB {a.run}] last 30% of each (label, memo): {int(tail.sum())} flows', d.ys[tail].value_counts().to_dict())
+    if a.recall_on == 'all':
+        # attack flows are too few to split (each stage happens once per recording):
+        # false alerts still come from the benign last 30% only; recall is checked on every attack flow of this run
+        tail = tail | (d.ys.values != 'Benign')
+    log(f'[LAB {a.run}] last 30% of each (label, memo), recall on {a.recall_on} attack flows: {int(tail.sum())} flows',
+        d.ys[tail].value_counts().to_dict())
     flag, beh = verdicts(fin['models'], X[tail])
     F = frame(d, tail, d.ys.values, flag, beh, d.sess.values)
     memo = d.memo.values[tail]
@@ -143,7 +148,7 @@ def lab(a):
     if chosen is None: return
     false_alert_cases(F, rules, chosen.N, chosen.M, chosen.k, chosen.allow, tag + ' chosen', memo)
     allow_path = a.allow or 'configs/allowlist_lab.json'
-    cfg = dict(chosen_on=f'lab recording {a.run}, last 30% of each (label, memo)', model=a.model,
+    cfg = dict(chosen_on=f'lab recording {a.run}: false alerts on benign last 30%, recall on {a.recall_on} attack flows', model=a.model,
                group_by='source + behavior', group_minutes=int(chosen.N), group_min_flows=int(chosen.M),
                streak_k=int(chosen.k),
                allowlist=json.load(open(allow_path, encoding='utf-8'))['rules'] if chosen.allow else [],
@@ -160,6 +165,8 @@ m = sub.add_parser('medsec'); m.add_argument('csv')
 l = sub.add_parser('lab'); l.add_argument('--flows', required=True); l.add_argument('--timelog', required=True)
 l.add_argument('--run', default='A'); l.add_argument('--tz', default='Asia/Seoul'); l.add_argument('--margin', type=int, default=2)
 l.add_argument('--model', default='detectors_k7.pkl')
+l.add_argument('--recall-on', choices=['tail', 'all'], default='tail',
+               help='attack flows used for the recall check: last 30%% only (tail) or every attack flow of the run (all)')
 l.add_argument('--clock-offset', type=float, default=None,
                help='seconds to add to the time log so it lines up with the pcap clock (only if the clock check says so)')
 for p in (m, l):
