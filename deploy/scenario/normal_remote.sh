@@ -5,6 +5,7 @@
 #
 # 실행:  RUN=A  sh normal_remote.sh     (두 번째 녹화는 RUN=B)
 # 짧게 시험:  WATCH=1 DOCTOR=2 VENDOR=3  sh normal_remote.sh
+# 원격 보기 속도:  RATE=375k (기본, 약 3Mbps)
 set -u
 RUN=${RUN:-A}
 CAM=10.0.30.21; PW=1234
@@ -22,8 +23,12 @@ n=0
 while [ "$n" -lt "$DOCTOR" ]; do
   n=$((n+1))
   if [ "$WATCH" -gt 0 ]; then len=$(( WATCH * 60 )); else len=$(( 60 + $(rnd) * 3 )); fi   # 1~6분
-  end=$(( $(date +%s) + len ))
-  while [ "$(date +%s)" -lt "$end" ]; do curl -s -o /dev/null "http://$CAM/stream.bin"; done
+  # 실제 원격 보기처럼 일정 속도(약 3Mbps)로만 받는다. 1MB 파일을 len초 동안 이어 받을 만큼 URL을 한 번에 넘긴다
+  # (curl이 연결을 다시 쓸 수 있으면 접속 하나, 아니어도 약 2.7초에 한 번). 예전 버전은 속도 제한이 없어
+  # 1분에 접속 약 700번·녹화 45GB가 나왔다(2026-12-03 수정).
+  k=$(( len * 10 / 27 + 1 )); args=""
+  j=0; while [ "$j" -lt "$k" ]; do args="$args -o /dev/null http://$CAM/stream.bin"; j=$((j+1)); done
+  timeout "$len" curl -s --limit-rate "${RATE:-375k}" $args
   echo "  원장 $n/$DOCTOR (${len}초)"
   sleep $(( 20 + $(rnd) % 40 ))
 done
