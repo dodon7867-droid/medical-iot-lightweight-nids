@@ -65,6 +65,9 @@ def main():
     flows_path, tl_path = sys.argv[1], sys.argv[2]
     out_path = sys.argv[3] if len(sys.argv) == 4 else os.path.join(os.path.dirname(os.path.abspath(tl_path)), 'timelog_pcap.csv')
     if os.path.abspath(out_path) == os.path.abspath(tl_path): stop('결과 파일이 원본 시각 기록과 같다')
+    for path, what in ((flows_path, 'flow 파일'), (tl_path, '시각 기록')):
+        if not os.path.isfile(path):
+            stop(f'{what}이 없다: {path}\n      녹화가 끝나야 생기는 파일이다. 녹화 창에 "전부 끝"이 나왔는지 확인한다')
     head, rows = read_timelog(tl_path)
     n = len(rows)
     pairs = set(frozenset((r[4].strip(), r[5].strip())) for r in rows)
