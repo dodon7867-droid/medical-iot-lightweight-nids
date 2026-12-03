@@ -6,9 +6,10 @@
 # 카메라 IP는 lab_up.sh가 남긴 $RUN/realcam.ip를 쓴다. 다른 주소를 쓰려면: ./realcam.sh setup 192.168.0.23
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
-mode=${1:-}; [ "$mode" = setup ] || [ "$mode" = check ] || die "사용법: ./realcam.sh setup|check [카메라IP]"
+# Messages are plain ASCII: some terminals show UTF-8 Korean as broken characters.
+mode=${1:-}; [ "$mode" = setup ] || [ "$mode" = check ] || { echo "Usage: ./realcam.sh setup|check [camera IP]" >&2; exit 1; }
 CAM=${2:-$(cat "$RUN/realcam.ip" 2>/dev/null || true)}
-[ -n "$CAM" ] || die "카메라 IP를 모릅니다. REALCAM=카메라IP ./lab_up.sh 로 켜거나 ./realcam.sh $mode 카메라IP"
-alive router || die "공유기가 꺼져 있습니다. REALCAM=$CAM ./lab_up.sh router"
-echo "공유기에 $mode (카메라 $CAM) — 공유기 root 비밀번호를 물으면 입력"
+[ -n "$CAM" ] || { echo "Camera IP unknown. Start with REALCAM=<camera IP> ./lab_up.sh, or run ./realcam.sh $mode <camera IP>" >&2; exit 1; }
+alive router || { echo "The router is not running. Start it: REALCAM=$CAM ./lab_up.sh router" >&2; exit 1; }
+echo "Router $mode for camera $CAM (type the router root password when asked)"
 ssh -p 2222 -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new root@127.0.0.1 "sh -s -- $mode $CAM" < "$(dirname "$0")/realcam_router.sh"

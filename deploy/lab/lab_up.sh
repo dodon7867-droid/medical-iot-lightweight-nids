@@ -63,10 +63,10 @@ if sel router; then
   # → 같은 Wi-Fi(휴대폰 핫스팟)의 카메라. 구역 NIC eth0~eth5 번호는 그대로다(맨 뒤에 붙임).
   RC=(); rm -f "$RUN/realcam.ip"
   if [ -n "${REALCAM:-}" ]; then
-    [[ "$REALCAM" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || die "REALCAM은 카메라 IPv4 주소여야 합니다 (예: REALCAM=192.168.43.50)."
+    [[ "$REALCAM" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || die "REALCAM must be the camera's IPv4 address (e.g. REALCAM=192.168.43.50)"
     RC=(-netdev user,id=realcam,net=10.0.3.0/24 -device e1000,netdev=realcam,mac=52:54:00:aa:00:07)
     echo "$REALCAM" > "$RUN/realcam.ip"
-    echo "  실물 카메라: $REALCAM (eth6 추가, 공유기가 뜨면 ./realcam.sh setup)"
+    echo "  real camera: $REALCAM (router eth6 added; when the router is up: ./realcam.sh setup)"
   fi
   start router 128 "${DUMP[@]}" -drive "file=$LAB_DIR/openwrt.img,format=raw" \
     -netdev socket,id=admin,mcast=$MC:10001,localaddr=$LA   -device e1000,netdev=admin,mac=52:54:00:aa:00:01 \
