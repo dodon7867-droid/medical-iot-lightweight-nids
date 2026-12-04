@@ -1,3 +1,5 @@
+> Historical snapshot: these five diagrams describe code9de5dfe from2026-12-04. The authentication warning has since been relabeled as an explicit count rule; consult [current model/rule evidence](../MODEL_EVIDENCE.md) and [the current English architecture](../final-presentation/index.html).
+
 # 물리 카메라 NIDS — 구현 구성도
 
 구현 기준: `9de5dfe`, `physical-camera-nids`, 2026-12-04. 설계 예정 기능과 운영 중인 기능을 섞지 않고 현재 코드의 경로를 표현했다.

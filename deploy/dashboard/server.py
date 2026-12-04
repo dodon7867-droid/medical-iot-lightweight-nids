@@ -306,7 +306,12 @@ class Console:
                     'blocks':list(self.blocks_cache),'firewall_error':firewall_error,
                     'last_firewall_check_at':self.last_firewall_refresh,
                     'videos':{k:v.snapshot() for k,v in self.videos.items()},'model':self.manifest,
-                    'auth':self.auth.snapshot() if self.auth else {'enabled':False},'recovery':self.recovery.snapshot()}
+                    'auth':self.auth.snapshot() if self.auth else {'enabled':False},'recovery':self.recovery.snapshot(),
+                    'camera':self.camera,'alert_sources':{source:sum(e.get('origin')==source for e in self.events.values())
+                                                      for source in ('model','auth_rule','connection_rule','demo')},
+                    'model_assessment':{'role':'traffic_classifier','rtsp_attack_qualified':False,
+                                        'scope':'학습된 Flow 모델 판정; 실제 RTSP 공격 정확도 검증 미완료',
+                                        'auth_shadow_qualified':False}}
 
     def close(self):
         self.stop_event.set()
@@ -420,7 +425,7 @@ class Handler(BaseHTTPRequestHandler):
             placeholder=b'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#000"/></svg>'
             return self.send(200,placeholder,'image/svg+xml')
         files={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),
-               '/recovery.js':('recovery.js','text/javascript; charset=utf-8'),'/styles.css':('styles.css','text/css; charset=utf-8')}
+               '/recovery.js':('recovery.js','text/javascript; charset=utf-8'),'/model.js':('model.js','text/javascript; charset=utf-8'),'/styles.css':('styles.css','text/css; charset=utf-8')}
         if path in files:
             name,kind=files[path]
             return self.send(200,(STATIC/name).read_bytes(),kind)

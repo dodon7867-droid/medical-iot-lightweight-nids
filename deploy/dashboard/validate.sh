@@ -18,6 +18,7 @@ for directory in deploy/dashboard deploy/runtime experiments/model_selection; do
   "$PYTHON" -m unittest discover -s "$directory" -p "$pattern" -v
 done
 "$PYTHON" -m unittest discover -s deploy/physical-camera -p test_profile.py -v
+"$PYTHON" -m unittest discover -s deploy/physical-camera -p test_network_switch.py -v
 "$PYTHON" -m unittest discover -s deploy/physical-camera -p test_prepare_disk.py -v
 STATE_DIR="$test_dir/receiver" bash deploy/physical-camera/test_receiver.sh
 gcc -O2 -Wall -Wextra -Werror deploy/extractor/flow_extractor.c -lpcap -lm -o "$test_dir/flow_extractor"
@@ -27,5 +28,7 @@ if command -v node >/dev/null; then
   node --check deploy/dashboard/static/app.js
   node --check deploy/dashboard/static/recovery.js
   node deploy/dashboard/test_recovery_ui.cjs
+  node --check deploy/dashboard/static/model.js
+  node deploy/dashboard/test_model_ui.cjs
 fi
 printf 'Synthetic regression suite passed. No physical-camera action was applied.\n'

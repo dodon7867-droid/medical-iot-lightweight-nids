@@ -40,10 +40,10 @@ try:
     assert request('/api/bootstrap',headers={'Cookie':cookie})[1]['authenticated']
     assert request('/api/recovery/normal',{})[0]==403
     record('local private recovery code grants operator cookie; anonymous reconnect denied')
-    model=s['auth']['model']['baseline_id'];baseline_failures=s['auth']['failures']
+    model=s['model']['bundle_sha256'];baseline_failures=s['auth']['failures']
     post('/api/test/login',{'username':'recovery-trial-check','password':secrets.token_urlsafe(20),'repeat':3})
     s=wait(lambda s:not s['auth']['busy'] and s['auth']['failures']>=baseline_failures+3,'three failed trial attempts')
-    active=next(e for e in s['events'] if e.get('origin')=='auth_ml' and e['status']=='pending');block('block')
+    active=next(e for e in s['events'] if e.get('origin')=='auth_rule' and e['status']=='pending');block('block')
     s=state();failures=s['auth']['failures'];alerts=s['auth']['alerts'];normal_frames=s['videos']['admin']['decoded_frames']
     for _ in range(3):request('/api/bootstrap',headers={'Cookie':cookie});s=state();time.sleep(.3)
     assert s['auth']['failures']==failures and s['auth']['alerts']==alerts and len(s['blocks'])==1
@@ -54,7 +54,7 @@ try:
     s=wait(lambda s:not s['recovery']['busy'] and s['recovery']['status']=='complete','normal receiver reconnect')
     assert s['videos']['admin']['live'] and s['videos']['remote']['decoded_frames']==0
     assert s['auth']['failures']==failures and s['auth']['alerts']==alerts and len(s['blocks'])==1
-    assert s['auth']['model']['baseline_id']==model and any(e['id']==active['id'] for e in s['events'])
+    assert s['model']['bundle_sha256']==model and any(e['id']==active['id'] for e in s['events'])
     record('normal receiver reconnect succeeds while trial block, alerts and frozen ML baseline remain')
     before=hashlib.sha256((STATE/'rtsp_credentials.json').read_bytes()).hexdigest();frames=s['videos']['admin']['decoded_frames']
     time.sleep(3.2)
@@ -67,7 +67,7 @@ try:
     post('/api/recovery/normal',credentials)
     s=wait(lambda s:not s['recovery']['busy'] and s['recovery']['status']=='complete','verified normal account save')
     assert (STATE/'rtsp_credentials.json').stat().st_mode&0o077==0
-    assert s['videos']['admin']['live'] and len(s['blocks'])==1 and s['auth']['model']['baseline_id']==model
+    assert s['videos']['admin']['live'] and len(s['blocks'])==1 and s['model']['bundle_sha256']==model
     record('camera-verified normal account saved privately; video recovers and block remains')
     old_cookie=cookie;cookie=recover_operator()
     assert not request('/api/bootstrap',headers={'Cookie':old_cookie})[1]['authenticated']

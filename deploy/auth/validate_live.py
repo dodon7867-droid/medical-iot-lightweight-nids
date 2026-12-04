@@ -51,7 +51,7 @@ def login(correct=False,repeat=1):
     return wait(lambda s:not s['auth']['busy'],'auth attempt',35)
 def action(event,kind):
     return request('/api/action',{'event_id':event['id'],'action':kind,'ttl':300,'reason':'격리된 실습 환경 인증 접근 통제 검증'}, {'X-Operator-Token':token})[0]
-def alert(s):return next((e for e in s['events'] if e.get('origin')=='auth_ml' and e['status']=='pending'),None)
+def alert(s):return next((e for e in s['events'] if e.get('origin')=='auth_rule' and e['status']=='pending'),None)
 
 try:
     s=wait(lambda s:s['videos']['admin']['live'] and s['auth']['reader_status']=='watching','normal video/log reader',60)
@@ -59,20 +59,18 @@ try:
     assert request('/api/video/remote.jpg')[1]=='image/svg+xml'
     assert request('/api/video/admin.jpg')[1]=='image/svg+xml'
     check('initial trial black and anonymous HTTP cannot read normal or trial video')
-    for _ in range(16):
-        if state()['auth']['model']['ready']:break
-        describe(18554,'192.168.219.184',credentials['username'],credentials['password']);time.sleep(.8)
-    s=wait(lambda s:s['auth']['model']['ready'],'normal-only model',40)
-    check('model trained from real OpenWrt normal auth logs',baseline_rows=s['auth']['model']['baseline_rows'])
+    assert s['worker_status']=='capturing' and len(s['model']['bundle_sha256'])==64 and s['model']['n_features']==7
+    assert s['model_assessment']['role']=='traffic_classifier' and s['auth']['alert_mode']=='rule_only'
+    check('traffic model identity verified by native health; authentication warnings explicitly labeled as rules')
     assert not s['auth']['failures']
     first=time.monotonic();s=login(False,1)
     s=wait(lambda s:s['auth']['failures']>=1,'first failed auth')
     assert not alert(s) and not s['auth']['session_authorized']
     check('one wrong login logged but no alert; initial challenge excluded')
     s=login(False,1);s=login(False,1)
-    s=wait(lambda s:bool(alert(s)),'three failures ML alert');active=alert(s)
-    assert active['auth_model']['prediction']==-1 and active['auth_model']['decision_score']<0
-    check('three actual failed logins produce ML alert',failure_count=active['failure_count'],decision_score=active['auth_model']['decision_score'])
+    s=wait(lambda s:bool(alert(s)),'three failures rule warning');active=alert(s)
+    assert active['evidence_type']=='rule' and active['rule_id']=='auth_failures_3_in_60' and not active['model_qualified']
+    check('three failed logins generate a rule warning, never misrepresented as traffic-model evidence',failure_count=active['failure_count'])
     admin=s['videos']['admin']['decoded_frames'];action(active,'block')
     s=login(True)
     s=wait(lambda s:any(r['result']=='access_blocked' and r.get('drop_packets_delta',0)>0 for r in s['auth']['logs']),'kernel drop log')
@@ -89,7 +87,7 @@ try:
     while time.monotonic()<end and not passive.snapshot()['live']:time.sleep(.5)
     assert passive.snapshot()['live'];check('independent authenticated RTSP receiver obtains real frames')
     while time.monotonic()-first<32:time.sleep(.5)
-    s=login(False,3);s=wait(lambda s:bool(alert(s)),'post-auth ML alert');active=alert(s)
+    s=login(False,3);s=wait(lambda s:bool(alert(s)),'post-auth rule warning');active=alert(s)
     assert s['videos']['remote']['live']
     admin=s['videos']['admin']['decoded_frames'];action(active,'block')
     time.sleep(8);a=passive.snapshot()['decoded_frames'];time.sleep(3);b=passive.snapshot()['decoded_frames'];s=state()

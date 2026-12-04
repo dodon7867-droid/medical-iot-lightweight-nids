@@ -20,7 +20,7 @@ from firewall import PolicyError
 
 
 class AuthSession:
-    def __init__(self,app):
+    def __init__(self,app,start_workers=True):
         self.app=app;self.state=app.state;self.camera=app.camera
         self.lock=threading.RLock();self.stop_event=threading.Event();self.ready=threading.Event()
         self.reader=None;self.reader_status='connecting';self.rows=deque(maxlen=250);self.terminal=deque(maxlen=100)
@@ -28,8 +28,12 @@ class AuthSession:
         self.model=AuthBaseline(self.state);self.model_error=None;self.failures=0;self.successes=0;self.alerts=0
         self.latest_score=None;self.active_job=None;self.attempt_times=deque();self.current_cookie=None
         self.authorized=False;self.blocked=False;self.job_status='awaiting_credentials';self.username=None
-        threading.Thread(target=self.watch,name='auth-router-log',daemon=True).start()
-        threading.Thread(target=self.calibrate,name='auth-normal-calibration',daemon=True).start()
+        if start_workers:
+            threading.Thread(target=self.watch,name='auth-router-log',daemon=True).start()
+            # The historical 13-row baseline is a shadow diagnostic, not an
+            # operationally qualified authentication detector.
+            if __import__('os').environ.get('MEDSEC_ENABLE_AUTH_BASELINE_TRAINING')=='1':
+                threading.Thread(target=self.calibrate,name='auth-normal-calibration',daemon=True).start()
     def line(self,message,kind='info'):
         with self.lock:self.terminal.append({'id':uuid.uuid4().hex,'at':time.time(),'message':message,'kind':kind})
     def watch(self):
@@ -80,17 +84,18 @@ wait "$p"
             self.failures+=1
             score=self.model.score(vector);self.latest_score=score
             if score:row['ml_score']=score['decision_score']
-        if src=='203.0.113.50' and vector[0]>=3 and score and score['prediction']==-1:self.raise_alert(src,vector,score)
+        if src=='203.0.113.50' and vector[0]>=3:self.raise_alert(src,vector,score)
     def raise_alert(self,src,vector,score):
         with self.app.lock:
-            prior=[e for e in self.app.events.values() if e.get('origin')=='auth_ml' and e['src']==src and e['status'] in ('pending','blocked','unconfirmed')]
+            prior=[e for e in self.app.events.values() if e.get('origin')=='auth_rule' and e['src']==src and e['status'] in ('pending','blocked','unconfirmed')]
             if prior:return
             event={'type':'alert','id':uuid.uuid4().hex[:24],'src':src,'dst':self.camera,'sport':0,'dport':554,'proto':6,
-                   'behavior':'Authentication anomaly','origin':'auth_ml','received_at':time.time(),'demo':False,
-                   'failure_count':int(vector[0]),'failure_window_s':60,'auth_model':score,'models':[]}
+                   'behavior':'Repeated authentication failures','origin':'auth_rule','received_at':time.time(),'demo':False,
+                   'failure_count':int(vector[0]),'failure_window_s':60,'shadow_model':score,'models':[],
+                   'rule_id':'auth_failures_3_in_60','evidence_type':'rule','model_qualified':False}
             self.app.alert_count+=1;self.app.add_event(event)
         with self.lock:self.alerts+=1
-        self.line(f'ALERT · 인증 실패 {int(vector[0])}회/60초 · ML 이상 점수 {score["decision_score"]:.4f}','error')
+        self.line(f'RULE 경고 · 인증 실패 {int(vector[0])}회/60초 · 학습 모델 경보와 별도','error')
     def calibrate(self):
         if self.model.snapshot()['ready']:return
         if not self.ready.wait(30):self.model_error='OpenWrt 인증 로그 수집 준비 실패';return
@@ -185,7 +190,8 @@ wait "$p"
         with self.lock:return {'enabled':True,'reader_status':self.reader_status,'logs':list(self.rows),'terminal':list(self.terminal),
                                'failures':self.failures,'successes':self.successes,'alerts':self.alerts,'model':self.model.snapshot(),'model_error':self.model_error,
                                'latest_score':self.latest_score,'status':self.job_status,'busy':bool(self.active_job),'session_authorized':self.authorized,
-                               'source_ip':'203.0.113.50','normal_source_ip':'10.0.40.10','failure_threshold':3,'window_seconds':60}
+                               'source_ip':'203.0.113.50','normal_source_ip':'10.0.40.10','failure_threshold':3,'window_seconds':60,
+                               'alert_mode':'rule_only','shadow_model_qualified':False}
     def close(self):
         self.stop_event.set()
         if self.reader and self.reader.poll() is None:

@@ -183,6 +183,18 @@ class ConsoleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.app.ingest(health|{'model_id':'wrong-model-with-same-schema'})
 
+    def test_actual_model_predictions_and_authentication_rules_have_separate_provenance(self):
+        base={'id':100,'src':'203.0.113.50','dst':self.app.camera,'sport':40001,'dport':554,'proto':6,
+              'behavior':'Benign','origin':'model','raw_flag':False,
+              'models':[{'head':head,'label':'Benign','class_id':0,'class_probability':-1,'attack_probability':-1} for head in ('flood','guess','stage')]}
+        self.app.ingest(dict(base,type='verdict'))
+        self.app.ingest(dict(base,type='alert',id=101,behavior='Service flood',raw_flag=True))
+        self.app.add_event(dict(base,type='alert',id='rule-fixture',origin='auth_rule',received_at=time.time(),failure_count=3))
+        snapshot=self.app.snapshot()
+        self.assertEqual(snapshot['alert_sources']['model'],1);self.assertEqual(snapshot['alert_sources']['auth_rule'],1)
+        self.assertEqual(snapshot['verdicts'][0]['models'][0]['label'],'Benign')
+        self.assertFalse(snapshot['model_assessment']['rtsp_attack_qualified']);self.assertEqual(self.fw.calls,[])
+
     def test_demo_disabled_does_not_create_alert(self):
         self.app.demo=False
         self.assertEqual(self.request('/api/demo-event',{},self.api())[0],400)

@@ -1,0 +1,32 @@
+{
+  "collected_at_unix": 1796411590.2351365,
+  "python": {
+    "dashboard": 37,
+    "auth": 10,
+    "profile": 6,
+    "network_switch": 5,
+    "passed": 58
+  },
+  "javascript": {
+    "refresh_cancellation_stale_session_timeout": 3,
+    "model_rule_provenance_suite": "passed",
+    "app_recovery_model_syntax": "passed",
+    "runtime": "Windows Node24.21.0 on copies of current repository files"
+  },
+  "static_html_ids": "unique and literal selectors resolve",
+  "presentation": {
+    "english_pages": 10,
+    "main_slides": 7,
+    "planned_seconds": 275,
+    "buffer_seconds": 25,
+    "pdf_visual_review": "all initial pages; revised pages3,5,6,8,10 reviewed",
+    "automated_browser_qa": false
+  },
+  "live_final": {
+    "normal_video_live": true,
+    "trial_initial_black": true,
+    "active_blocks": 0,
+    "auth_alert_mode": "rule_only",
+    "native_flows": 126
+  }
+}

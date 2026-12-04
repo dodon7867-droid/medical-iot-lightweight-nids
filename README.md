@@ -1,5 +1,7 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
+Physical-camera prototype update (2026-12-05, dedicated branch): [current model/rule evidence](docs/MODEL_EVIDENCE.md), [VM/acceptance results](deploy/integration/results/v5/), [school hotspot guide](docs/SCHOOL_REPRO_GUIDE.md), [English HTML/PDF presentation](docs/final-presentation/README.md). Authentication count-rule warnings are explicitly separate from trained Flow ML; independent camera-attack and school-field qualification remain open.
+
 ## WBS 2.1 integration on this branch
 
 Physical-camera changes remain on **physical-camera-nids**; no changes are pushed to main and no PR is merged into main by this task.

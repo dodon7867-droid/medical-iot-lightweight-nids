@@ -1,0 +1,163 @@
+{
+  "repository_data_readme": {
+    "dataset_url": "https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset",
+    "license_claim": "CC BY-SA 4.0",
+    "doi": "10.1109/BCCA66705.2025.11229535",
+    "csv_sha256": "8e9d838eb0a06f1a1c08f5d4a36b07fb9c11af7e81b6c8bf9dc59bceea3cfa94"
+  },
+  "kaggle_metadata": {
+    "url": "https://www.kaggle.com/api/v1/datasets/list?search=medsec-25",
+    "matched": [
+      {
+        "ref": "abdullah001234/medsec-25-iomt-cybersecurity-dataset",
+        "title": "MedSec-25: IoMT Cybersecurity Dataset",
+        "licenseName": "CC BY-SA 4.0",
+        "license": null,
+        "lastUpdated": "2025-09-08T10:20:24.307Z"
+      }
+    ],
+    "verified": true
+  },
+  "crossref_metadata": {
+    "url": "https://api.crossref.org/works/10.1109/BCCA66705.2025.11229535",
+    "title": [
+      "MedSec-25: Creating an IoMT Dataset for a Healthcare IoT Environment"
+    ],
+    "author": [
+      {
+        "given": "Wesam",
+        "family": "Almobaideen",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Rochester Institute of Technology,Department of Electrical Engineering and Computing,Dubai,UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Muhammad",
+        "family": "Abdullah",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Rochester Institute of Technology,Department of Electrical Engineering and Computing,Dubai,UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Umar",
+        "family": "Alam",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Rochester Institute of Technology,Department of Electrical Engineering and Computing,Dubai,UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Syed Basit",
+        "family": "Hussain",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Rochester Institute of Technology,Department of Electrical Engineering and Computing,Dubai,UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Abderrahim",
+        "family": "Bouharrat",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Rochester Institute of Technology,Department of Electrical Engineering and Computing,Dubai,UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "DOI": "10.1109/bcca66705.2025.11229535",
+    "container-title": [
+      "2025 7th International Conference on Blockchain Computing and Applications (BCCA)"
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          14
+        ]
+      ]
+    },
+    "page": "628-634",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              10,
+              14
+            ]
+          ],
+          "date-time": "2025-10-14T00:00:00Z",
+          "timestamp": 1760400000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              10,
+              14
+            ]
+          ],
+          "date-time": "2025-10-14T00:00:00Z",
+          "timestamp": 1760400000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ],
+    "verified": true
+  },
+  "local_file_verification": {
+    "bytes": 248987757,
+    "columns": 84,
+    "sha256": "8e9d838eb0a06f1a1c08f5d4a36b07fb9c11af7e81b6c8bf9dc59bceea3cfa94"
+  }
+}

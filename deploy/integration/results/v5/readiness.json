@@ -1,0 +1,16 @@
+{
+  "camera": "YI Dome Camera1080p / yi-hack-v5",
+  "phone": "iPhone14Pro / KT MVNO",
+  "current_mode": "Flow ML advisory + separately labeled authentication count rule",
+  "functional_acceptance": 9,
+  "recovery_acceptance": 7,
+  "vm_native_proof": true,
+  "v4_openwrt_class_agreement": "3000/3000",
+  "school_hotspot_field_tested": false,
+  "independent_rtsp_attack_effectiveness_verified": false,
+  "clinical_or_survey_outcomes_verified": false,
+  "qualification": "functional prototype ready; empirical research/deployment gates remain",
+  "evidence": "deploy/integration/results/v5",
+  "model_analysis": "experiments/model_validation_v4/REPORT.md",
+  "presentation": "docs/final-presentation/index.html"
+}

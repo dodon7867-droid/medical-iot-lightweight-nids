@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const file=process.argv[2]||path.join(__dirname,'static/model.js');const source=fs.readFileSync(file,'utf8');
+const context=vm.createContext({});vm.runInContext(source.slice(0,source.indexOf('function renderSourceAlerts(')),context);
+const rule=vm.runInContext("evidenceLabel({origin:'auth_rule'})",context);
+assert.match(rule,/규칙/);assert.doesNotMatch(rule,/학습된|ML/);
+assert.match(vm.runInContext("evidenceLabel({origin:'model'})",context),/학습된 트래픽 모델/);
+assert.match(vm.runInContext("evidenceLabel({origin:'connection_rule'})",context),/규칙/);
+assert.doesNotMatch(vm.runInContext("evidenceText({origin:'auth_rule',failure_count:3,failure_window_s:60,shadow_model:{decision_score:-1}})",context),/ML|SVM|점수/);
+console.log('PASS: actual model, auth rule and connection rule remain distinct; shadow score is not model evidence');

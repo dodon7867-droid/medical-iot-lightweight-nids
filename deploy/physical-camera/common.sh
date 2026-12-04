@@ -4,6 +4,9 @@ HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 LAB_DIR=${LAB_DIR:-$HOME/nids-lab/lab-v1}
 STATE_DIR=${STATE_DIR:-$HOME/nids-lab/physical-camera}
 RUN=${RUN:-/tmp/nidslab-physical-camera}
+if [[ -z ${CAMERA_IP:-} && -f "$STATE_DIR/camera_ip" ]]; then
+  IFS= read -r CAMERA_IP < "$STATE_DIR/camera_ip" || true
+fi
 CAMERA_IP=${CAMERA_IP:-192.168.219.184}
 MGMT_SSH=${MGMT_SSH:-2223}
 MGMT_HTTP=${MGMT_HTTP:-8081}

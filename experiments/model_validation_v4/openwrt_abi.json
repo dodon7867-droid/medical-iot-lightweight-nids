@@ -1,0 +1,16 @@
+{
+  "purpose": "additional trained candidate OpenWrt ABI parity only; not deployment promotion or independent accuracy",
+  "rows": 1000,
+  "features": 7,
+  "heads": 3,
+  "expected_predictions": 3000,
+  "source_bundle_sha256": "4be4b988faaec905bed96d8b2fa01401bde6e7dd41ae376e8ba32781dfdac7d5",
+  "sample": "same fixed-seed stratified reused validation ABI sample; no public test/RunB access",
+  "deployment_qualified": false,
+  "openwrt_predictions_matched": 3000,
+  "mismatches": 0,
+  "openwrt_binary_sha256": "cd0e7050ac69cf0132e76c5ea30bbd7b0c9d1c212fab72b71d54e62f1ff7454c",
+  "executed_on": "dedicated OpenWrt25.12.6 x86_64 VM",
+  "active_runtime_changed": false,
+  "completed_at_unix": 1796397667.76299
+}
