@@ -68,6 +68,8 @@ src/s05_final_models.py     SHAP check (validation), refit, scores the test spli
 src/s06_export_c.py         export trees to C (emlearn, float)
 src/s07_eda.py              EDA figures (PNG + the plotted numbers as CSV) into results/eda/
 src/s08_alert_filters.py    WBS 7: fewer false alerts at the alert stage (allowlist, streak, grouping)
+src/s10_retrain.py          WBS 13: retrain the trees with lab recording A mixed in (final trees for the router)
+src/s11_final_eval.py       WBS 13: final evaluation on recording B, once (trees / + filters / + profile)
 src/alerts.py               the three alert filters and their scoring (used by s08)
 src/s09_profile.py          WBS 14: communication profile (who talks to whom) learned from lab recording A
 src/lab.py                  lab recordings (CICFlowMeter CSVs + time log) -> labelled flows (WBS 7, 10)
@@ -191,7 +193,8 @@ the validation split has only 6,049 benign flows and backward elimination compar
 it, so the search partly fits its noise. We report the test as is and do not re-tune on it; false alerts
 go to the false-alarm reduction step (WBS 7), and WBS 10 adds lab recording A to the validation data.
 C export: all 60,000 sample predictions (20,000 × 3 trees) match scikit-learn; code size 3,667 bytes
-(904 + 448 + 2,315) (see `results/s06_export_c.log`).
+(904 + 448 + 2,315). These are the stage 5 trees (MedSec-25 only). The trees in `c/models/` are now the
+stage 10 ones (WBS 13 below, 3,843 bytes; see `results/s06_export_c.log`).
 emlearn writes each split as `x < threshold` while scikit-learn uses `x <= threshold`; many of our thresholds are whole numbers (flow counts), so `s06_export_c.py` rewrites the comparison to `<=`.
 
 Many vs few features (validation split, benign FPR when the three detector trees run on every flow;
@@ -241,6 +244,67 @@ session. The code check reproduces stage 5's test count (11 alerts with N = 10, 
 `monitor`), keeps each flow from the zone it started in, computes the same source windows, labels flows from the
 time log (stage rows: time span ± 2 s and both ends; normal rows give the memo), and splits each (label, memo)
 70/30 in time order.
+
+## Retraining with lab recording A (WBS 13)
+
+MedSec-25 has no benign remote login, and the stage 5 trees flag most benign flows of our virtual clinic
+(859 of the 1,035 benign flows in the last 30% of recording A v2, mostly the admin PC pulling the camera video
+every 5 s). `s10_retrain.py` adds recording A v2 to training: its first 70% (per label and memo, in time
+order) with a sample weight of K times the MedSec-25 class weight; the last 30% only chooses. K is chosen by
+a rule fixed before the run (printed first in the log): candidates 0, 1, 3, 10, 30, 100; keep every K whose
+MedSec-25 validation recall stays within 1 point of K = 0 for each tree; among them the fewest benign flows of
+A's last 30% flagged by any tree; ties → the smaller K. Features, their order, the tree settings and the class
+order stay those of stage 5, so the C interface does not change. Recording B is never read (final test).
+
+```bash
+python3 src/s10_retrain.py data/MedSec-25.csv --flows <runA_v2_flows.csv> --timelog results/alerts/runA_v2_timelog_pcap.csv
+python3 src/s06_export_c.py && make -C c check size
+mkdir -p /tmp/runA && cp <runA_v2_flows.csv> /tmp/runA/all.csv      # lab.py reads a folder with all.csv
+python3 src/s08_alert_filters.py lab --flows /tmp/runA --timelog results/alerts/runA_v2_timelog_pcap.csv --run A --recall-on all
+cp outputs/alert_config.json configs/alert_config.json
+```
+
+Choosing (`results/s10_retrain.log`, `results/retrain/k_grid.csv`; trees fit on the train split + A's first 70%):
+
+| K | MedSec-25 validation recall (flood / guess / stage) | A last 30%: benign flows flagged |
+|---|---|---|
+| 0 | 1.000 / 1.000 / 0.9998 | 696 of 1,035 |
+| 1 | 1.000 / 1.000 / 0.9995 | 6 |
+| 3 | 1.000 / 1.000 / 0.9997 | 3 |
+| 10 | 1.000 / 1.000 / 0.9993 | 4 |
+| 30 | 1.000 / 1.000 / 0.9991 | 3 |
+| **100 (chosen)** | 1.000 / 1.000 / 0.9991 | **2** |
+
+Final trees (train + validation + A's first 70%, K = 100): nodes 105 / 23 / 323. On A's last 30% they flag
+2 of 1,035 benign flows (both from the admin PC). C: 60,000 of 60,000 sample predictions match, 3,843 bytes
+(931 + 448 + 2,464). Re-chosen alert settings (same command as WBS 7): group 1 min, M = 1, streak k = 2,
+no allowlist; 0 false alerts in 1.06 benign hours.
+
+What the rule could not see, found after the choice:
+- Recording A has 10 attack flows, too few to split, so all of them are in the first 70% and the rule could not
+  check attack recall on the lab. With any K > 0 the trees no longer flag A's three reconnaissance flows
+  (connections from outside to the camera's open ports 21, 23 and 80, which look like the vendor's benign
+  logins); the stage 5 trees flagged them while flagging 83% of benign flows. Password guessing and lateral
+  movement: 2 of 2 flows each, exfiltration 1 of 3 (training flows, so optimistic). The alert settings catch
+  3 of 4 attack sessions, all but reconnaissance.
+- MedSec-25 test (chooses nothing): all three trees on every flow, benign FPR 1.94% → 3.00% and false alerts
+  11 → 14 over about 2.4 hours; stage tree lateral movement F1 0.819 → 0.759.
+
+Recording B (WBS 13 final evaluation) is the clean test of both.
+
+**Final evaluation (once, after WBS 16).** `s11_final_eval.py` reads only what is already fixed (the final trees,
+`configs/alert_config.json`, `configs/profile_lab.json`) and compares three configurations on recording B:
+trees alone (no alert filter), + alert filters, + communication profile (one alert per pair per 10 minutes, as
+on the router). It reports false alerts per day, attack sessions caught with the delay, and attack flows per
+stage. The stage accumulation (WBS 16) changes the response (alert, block, quarantine), not what is alerted:
+once its rules are fixed, its response levels (e.g. benign sources blocked) are added to this script before the
+one run on recording B. Recording B is read only with `--final`; on recording A the script runs as a code check.
+
+```bash
+python3 src/s11_final_eval.py --flows <runA_v2_flows.csv> --timelog results/alerts/runA_v2_timelog_pcap.csv --run A   # code check
+python3 src/s11_final_eval.py --flows <runB_v2_flows.csv> --timelog results/alerts/runB_v2_timelog_pcap.csv --run B --final
+# -> results/final/three_configs_B.csv, sessions_B.csv, stages_B.csv
+```
 
 ## Communication profile (WBS 14)
 
