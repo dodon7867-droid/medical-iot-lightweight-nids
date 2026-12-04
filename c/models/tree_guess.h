@@ -39,10 +39,14 @@ static inline int32_t tree_guess_tree_0(const float *features, int32_t features_
                       }
                   }
               } else {
-                  return 0;
+                  if (features[5] <= 8.500000f) {
+                      return 0;
+                  } else {
+                      return 0;
+                  }
               }
           } else {
-              if (features[5] <= 1.500000f) {
+              if (features[1] <= 1.500000f) {
                   return 0;
               } else {
                   return 0;

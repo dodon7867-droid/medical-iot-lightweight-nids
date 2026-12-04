@@ -2,28 +2,13 @@
  "chosen_on": "lab recording A: false alerts on benign last 30%, recall on all attack flows",
  "model": "detectors_k7.pkl",
  "group_by": "source + behavior",
- "group_minutes": 30,
+ "group_minutes": 1,
  "group_min_flows": 1,
- "streak_k": 3,
- "allowlist": [
-  {
-   "src": "10.0.40.10",
-   "dst": "10.0.10.33",
-   "dport": 1883,
-   "proto": 6,
-   "note": "admin PC subscribes to the patient monitor's MQTT signal (the monitor publishes to itself)"
-  },
-  {
-   "src": "10.0.40.10",
-   "dst": "10.0.30.21",
-   "dport": 80,
-   "proto": 6,
-   "note": "admin PC pulls the camera's video file over HTTP every 5 s (WBS 4 lab build)"
-  }
- ],
- "false_alerts": 3,
- "false_per_day": 67.62,
+ "streak_k": 2,
+ "allowlist": [],
+ "false_alerts": 0,
+ "false_per_day": 0.0,
  "benign_hours": 1.06,
- "sessions_caught": "4/4",
- "delay_max_s": 0.0
+ "sessions_caught": "3/4",
+ "delay_max_s": 10.0
 }

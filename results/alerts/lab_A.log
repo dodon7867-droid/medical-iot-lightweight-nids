@@ -14,51 +14,37 @@
 [LAB] labels {'Benign': 3457, 'Reconnaissance': 3, 'Exfiltration': 3, 'Device PW guess': 2, 'Lateral movement': 2}
 [LAB] benign memo {'정상-영상': 2805, '정상-관리자': 435, '정상-업체점검': 122, '정상-MQTT': 58, '정상-원장원격': 37}
 [LAB A] last 30% of each (label, memo), recall on all attack flows: 1045 flows {'Benign': 1035, 'Exfiltration': 3, 'Reconnaissance': 3, 'Device PW guess': 2, 'Lateral movement': 2}
-[LAB A] flagged benign flows by memo {'정상-영상': 754, '정상-관리자': 53, '정상-업체점검': 25, '정상-MQTT': 16, '정상-원장원격': 11}
-   allowlist matches 858 flows, of them flagged 770, attack flows among the matches 0
+[LAB A] flagged benign flows by memo {'정상-관리자': 2}
+   allowlist matches 858 flows, of them flagged 0, attack flows among the matches 0
 
 [LAB A last 30%] benign hours 1.06, attack sessions 4, settings tried 160
 [LAB A last 30%] no filtering (N=1 M=1 k=1)
  N  M  k  allow  false_alerts  false_per_day  caught  sessions  delay_med  delay_max  before_max  keeps_recall
- 1  1  1  False           106    2389.355596       3         4        4.0       10.0           2          True
+ 1  1  1  False             2      45.082181       3         4        0.0        0.0           3          True
 [LAB A last 30%] current rule (N=10 M=3 k=1, count_alerts)
  N  M  k  allow  false_alerts  false_per_day  caught  sessions  delay_med  delay_max  before_max  keeps_recall
-10  3  1  False            16     360.657448       4         4        0.0        0.0           0          True
+10  3  1  False             0            0.0       0         4        NaN        NaN           3         False
 [LAB A last 30%] best 5 that keep recall, allowlist off
  N  M  k  allow  false_alerts  false_per_day  caught  sessions  delay_med  delay_max  before_max  keeps_recall
-30  3  1  False             8     180.328724       4         4        0.0        0.0           0          True
-30  1  3  False             9     202.869815       4         4        0.0        0.0           0          True
-30  2  1  False             9     202.869815       4         4        0.0        0.0           0          True
-30  2  2  False             9     202.869815       4         4        0.0        0.0           0          True
-30  1  1  False            10     225.410905       4         4        0.0        0.0           0          True
+ 1  1  2  False             0       0.000000       3         4        0.0       10.0           3          True
+ 5  1  2  False             0       0.000000       3         4        0.0       10.0           3          True
+10  1  2  False             0       0.000000       3         4        0.0       10.0           3          True
+30  1  2  False             0       0.000000       3         4        0.0       10.0           3          True
+ 5  1  1  False             1      22.541091       3         4        0.0        0.0           3          True
 [LAB A last 30%] best 5 that keep recall, allowlist on
  N  M  k  allow  false_alerts  false_per_day  caught  sessions  delay_med  delay_max  before_max  keeps_recall
-30  1  3   True             3      67.623272       4         4        0.0        0.0           0          True
-10  1  3   True             5     112.705453       4         4        0.0        0.0           0          True
-30  1  2   True             6     135.246543       4         4        0.0        0.0           0          True
-30  3  1   True             6     135.246543       4         4        0.0        0.0           0          True
-10  2  2   True             6     135.246543       4         4        0.0        0.0           0          True
-[LAB A last 30%] CHOSEN N=30 min, M=1, k=3, allowlist=on: false alerts 3 (67.6/day), caught 4/4, delay median 0s max 0s
+ 1  1  2   True             0       0.000000       3         4        0.0       10.0           3          True
+ 5  1  2   True             0       0.000000       3         4        0.0       10.0           3          True
+10  1  2   True             0       0.000000       3         4        0.0       10.0           3          True
+30  1  2   True             0       0.000000       3         4        0.0       10.0           3          True
+ 5  1  1   True             1      22.541091       3         4        0.0        0.0           3          True
+[LAB A last 30%] CHOSEN N=1 min, M=1, k=2, allowlist=off: false alerts 0 (0.0/day), caught 3/4, delay median 0s max 10s
 [LAB A last 30%] sessions with the chosen setting
                 sess            label  flows  caught  delay_s  flows_before
- A|1|Device PW guess  Device PW guess      2    True        0             0
-    A|3|Exfiltration     Exfiltration      3    True        0             0
-A|2|Lateral movement Lateral movement      2    True        0             0
-  A|0|Reconnaissance   Reconnaissance      3    True        0             0
-[LAB A last 30% current rule] false alerts by source / port / behavior
-                                             alerts
-src          dport behavior         memo           
-10.0.40.10   80    Exfiltration     정상-영상         4
-                   Lateral movement 정상-영상         4
-                   Service flood    정상-영상         3
-203.0.113.50 80    Exfiltration     정상-원장원격       2
-10.0.30.21   53826 Lateral movement 정상-관리자        1
-             34812 Lateral movement 정상-관리자        1
-203.0.113.80 21    Lateral movement 정상-업체점검       1
-[LAB A last 30% chosen] false alerts by source / port / behavior
-                                             alerts
-src          dport behavior         memo           
-10.0.30.21   53030 Exfiltration     정상-관리자        1
-             54339 Lateral movement 정상-관리자        1
-203.0.113.50 80    Exfiltration     정상-원장원격       1
-[SAVED] outputs/alert_config.json {'chosen_on': 'lab recording A: false alerts on benign last 30%, recall on all attack flows', 'model': 'detectors_k7.pkl', 'group_by': 'source + behavior', 'group_minutes': 30, 'group_min_flows': 1, 'streak_k': 3, 'allowlist': [{'src': '10.0.40.10', 'dst': '10.0.10.33', 'dport': 1883, 'proto': 6, 'note': "admin PC subscribes to the patient monitor's MQTT signal (the monitor publishes to itself)"}, {'src': '10.0.40.10', 'dst': '10.0.30.21', 'dport': 80, 'proto': 6, 'note': "admin PC pulls the camera's video file over HTTP every 5 s (WBS 4 lab build)"}], 'false_alerts': 3, 'false_per_day': 67.62, 'benign_hours': 1.06, 'sessions_caught': '4/4', 'delay_max_s': 0.0}
+ A|1|Device PW guess  Device PW guess      2    True     10.0             1
+    A|3|Exfiltration     Exfiltration      3    True      0.0             0
+A|2|Lateral movement Lateral movement      2    True      0.0             0
+  A|0|Reconnaissance   Reconnaissance      3   False      NaN             3
+[LAB A last 30% current rule] false alerts: none
+[LAB A last 30% chosen] false alerts: none
+[SAVED] outputs/alert_config.json {'chosen_on': 'lab recording A: false alerts on benign last 30%, recall on all attack flows', 'model': 'detectors_k7.pkl', 'group_by': 'source + behavior', 'group_minutes': 1, 'group_min_flows': 1, 'streak_k': 2, 'allowlist': [], 'false_alerts': 0, 'false_per_day': 0.0, 'benign_hours': 1.06, 'sessions_caught': '3/4', 'delay_max_s': 10.0}

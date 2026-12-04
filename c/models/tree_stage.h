@@ -7,7 +7,7 @@
     
 
 static inline int32_t tree_stage_tree_0(const float *features, int32_t features_length) {
-          if (features[2] <= 30.500000f) {
+          if (features[2] <= 2.500000f) {
               if (features[6] <= 93.500000f) {
                   if (features[1] <= 0.500000f) {
                       if (features[5] <= 127.500000f) {
@@ -43,38 +43,18 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                                       }
                                   }
                               } else {
-                                  if (features[0] <= 2332.513306f) {
-                                      return 2;
-                                  } else {
-                                      return 2;
-                                  }
+                                  return 2;
                               }
                           } else {
                               if (features[4] <= 0.500000f) {
-                                  if (features[2] <= 8.000000f) {
-                                      if (features[6] <= 8.000000f) {
-                                          return 0;
-                                      } else {
-                                          if (features[0] <= 0.126446f) {
-                                              return 4;
-                                          } else {
-                                              return 2;
-                                          }
-                                      }
+                                  if (features[6] <= 8.000000f) {
+                                      return 0;
                                   } else {
-                                      if (features[0] <= 3.148638f) {
-                                          if (features[0] <= 3.072273f) {
-                                              return 2;
-                                          } else {
-                                              return 2;
-                                          }
-                                      } else {
-                                          return 0;
-                                      }
+                                      return 4;
                                   }
                               } else {
-                                  if (features[6] <= 2.500000f) {
-                                      if (features[0] <= 4.708086f) {
+                                  if (features[0] <= 167.903511f) {
+                                      if (features[0] <= 4.900775f) {
                                           return 2;
                                       } else {
                                           return 2;
@@ -86,175 +66,125 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                           }
                       } else {
                           if (features[6] <= 5.000000f) {
-                              if (features[5] <= 152.000000f) {
-                                  return 2;
-                              } else {
-                                  if (features[0] <= 157.003700f) {
-                                      if (features[5] <= 453.500000f) {
-                                          return 2;
-                                      } else {
-                                          if (features[0] <= 154.941399f) {
-                                              return 2;
-                                          } else {
-                                              return 2;
-                                          }
-                                      }
+                              if (features[0] <= 83.745003f) {
+                                  if (features[5] <= 472.000000f) {
+                                      return 2;
                                   } else {
                                       return 2;
                                   }
+                              } else {
+                                  return 2;
                               }
                           } else {
                               return 0;
                           }
                       }
                   } else {
-                      if (features[0] <= 2656.395264f) {
-                          if (features[6] <= 3.500000f) {
-                              if (features[5] <= 364.500000f) {
-                                  if (features[0] <= 0.242707f) {
-                                      if (features[1] <= 5668405.500000f) {
-                                          if (features[5] <= 4.500000f) {
-                                              if (features[1] <= 34.500000f) {
+                      if (features[1] <= 125.500000f) {
+                          if (features[5] <= 29.500000f) {
+                              if (features[5] <= 12.500000f) {
+                                  if (features[4] <= 0.500000f) {
+                                      if (features[0] <= 114379.085938f) {
+                                          if (features[1] <= 109.000000f) {
+                                              if (features[0] <= 0.079205f) {
                                                   return 2;
                                               } else {
                                                   return 0;
                                               }
-                                          } else {
-                                              if (features[5] <= 20.000000f) {
-                                                  return 2;
-                                              } else {
-                                                  return 2;
-                                              }
-                                          }
-                                      } else {
-                                          return 3;
-                                      }
-                                  } else {
-                                      if (features[3] <= 1376.000000f) {
-                                          if (features[5] <= 3.500000f) {
-                                              if (features[1] <= 6417.000000f) {
-                                                  return 0;
-                                              } else {
-                                                  return 3;
-                                              }
-                                          } else {
-                                              if (features[0] <= 2110.609985f) {
-                                                  return 0;
-                                              } else {
-                                                  return 2;
-                                              }
-                                          }
-                                      } else {
-                                          return 2;
-                                      }
-                                  }
-                              } else {
-                                  if (features[1] <= 8304.000000f) {
-                                      if (features[1] <= 3183.000000f) {
-                                          return 2;
-                                      } else {
-                                          return 2;
-                                      }
-                                  } else {
-                                      return 4;
-                                  }
-                              }
-                          } else {
-                              if (features[4] <= 0.500000f) {
-                                  if (features[5] <= 61.500000f) {
-                                      if (features[6] <= 4.500000f) {
-                                          if (features[0] <= 1310.616577f) {
-                                              if (features[5] <= 53.000000f) {
-                                                  return 0;
-                                              } else {
-                                                  return 3;
-                                              }
-                                          } else {
-                                              if (features[0] <= 2093.150146f) {
-                                                  return 3;
-                                              } else {
-                                                  return 3;
-                                              }
-                                          }
-                                      } else {
-                                          if (features[6] <= 16.500000f) {
-                                              if (features[1] <= 15.500000f) {
-                                                  return 3;
-                                              } else {
-                                                  return 0;
-                                              }
-                                          } else {
-                                              if (features[1] <= 509820.000000f) {
-                                                  return 2;
-                                              } else {
-                                                  return 0;
-                                              }
-                                          }
-                                      }
-                                  } else {
-                                      if (features[5] <= 62.500000f) {
-                                          if (features[0] <= 491.601608f) {
-                                              return 3;
                                           } else {
                                               return 3;
                                           }
                                       } else {
-                                          if (features[6] <= 25.500000f) {
-                                              if (features[1] <= 867.000000f) {
-                                                  return 2;
-                                              } else {
+                                          if (features[1] <= 11.500000f) {
+                                              if (features[5] <= 4.500000f) {
                                                   return 0;
+                                              } else {
+                                                  return 2;
                                               }
                                           } else {
-                                              if (features[0] <= 141.551086f) {
-                                                  return 2;
-                                              } else {
-                                                  return 2;
-                                              }
+                                              return 3;
                                           }
                                       }
-                                  }
-                              } else {
-                                  if (features[3] <= 1324.000000f) {
-                                      if (features[5] <= 87.500000f) {
-                                          if (features[6] <= 19.500000f) {
-                                              if (features[2] <= 26.500000f) {
-                                                  return 3;
-                                              } else {
-                                                  return 3;
-                                              }
+                                  } else {
+                                      if (features[6] <= 5.500000f) {
+                                          if (features[1] <= 16.000000f) {
+                                              return 0;
                                           } else {
-                                              if (features[1] <= 2336.000000f) {
+                                              if (features[0] <= 10330.250977f) {
                                                   return 2;
                                               } else {
-                                                  return 4;
+                                                  return 2;
                                               }
                                           }
                                       } else {
-                                          if (features[3] <= 13.000000f) {
-                                              return 4;
+                                          if (features[5] <= 9.000000f) {
+                                              return 3;
                                           } else {
                                               return 2;
                                           }
                                       }
-                                  } else {
-                                      if (features[1] <= 7.000000f) {
-                                          return 3;
-                                      } else {
+                                  }
+                              } else {
+                                  if (features[6] <= 2.500000f) {
+                                      if (features[1] <= 38.500000f) {
                                           return 0;
+                                      } else {
+                                          if (features[1] <= 90.500000f) {
+                                              if (features[0] <= 42109.929688f) {
+                                                  return 2;
+                                              } else {
+                                                  return 2;
+                                              }
+                                          } else {
+                                              return 0;
+                                          }
+                                      }
+                                  } else {
+                                      if (features[3] <= 110.500000f) {
+                                          if (features[6] <= 17.500000f) {
+                                              if (features[5] <= 13.500000f) {
+                                                  return 3;
+                                              } else {
+                                                  return 3;
+                                              }
+                                          } else {
+                                              if (features[5] <= 20.500000f) {
+                                                  return 4;
+                                              } else {
+                                                  return 2;
+                                              }
+                                          }
+                                      } else {
+                                          if (features[5] <= 22.500000f) {
+                                              return 0;
+                                          } else {
+                                              return 0;
+                                          }
                                       }
                                   }
                               }
-                          }
-                      } else {
-                          if (features[5] <= 62.500000f) {
-                              if (features[6] <= 2.500000f) {
+                          } else {
+                              if (features[6] <= 4.500000f) {
                                   if (features[4] <= 0.500000f) {
-                                      if (features[6] <= 1.500000f) {
-                                          return 0;
+                                      if (features[0] <= 4628.094971f) {
+                                          if (features[5] <= 386.000000f) {
+                                              return 2;
+                                          } else {
+                                              return 2;
+                                          }
                                       } else {
-                                          if (features[5] <= 22.500000f) {
-                                              if (features[0] <= 108187.132812f) {
+                                          return 3;
+                                      }
+                                  } else {
+                                      return 2;
+                                  }
+                              } else {
+                                  if (features[6] <= 15.500000f) {
+                                      if (features[6] <= 5.500000f) {
+                                          return 3;
+                                      } else {
+                                          if (features[6] <= 9.500000f) {
+                                              if (features[5] <= 39.000000f) {
                                                   return 0;
                                               } else {
                                                   return 0;
@@ -264,79 +194,87 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                                           }
                                       }
                                   } else {
-                                      if (features[0] <= 53342.816406f) {
-                                          return 2;
-                                      } else {
-                                          return 0;
-                                      }
-                                  }
-                              } else {
-                                  if (features[6] <= 17.500000f) {
-                                      if (features[3] <= 2.500000f) {
-                                          if (features[0] <= 211111.109375f) {
-                                              if (features[4] <= 0.500000f) {
-                                                  return 3;
-                                              } else {
-                                                  return 3;
-                                              }
-                                          } else {
+                                      if (features[6] <= 70.500000f) {
+                                          if (features[1] <= 22.500000f) {
                                               return 2;
-                                          }
-                                      } else {
-                                          if (features[3] <= 287.000000f) {
-                                              if (features[5] <= 8.500000f) {
-                                                  return 0;
-                                              } else {
-                                                  return 0;
-                                              }
                                           } else {
-                                              return 3;
-                                          }
-                                      }
-                                  } else {
-                                      if (features[0] <= 13675.213867f) {
-                                          return 4;
-                                      } else {
-                                          if (features[1] <= 26.500000f) {
-                                              if (features[1] <= 22.500000f) {
+                                              if (features[4] <= 0.500000f) {
                                                   return 2;
                                               } else {
                                                   return 2;
                                               }
+                                          }
+                                      } else {
+                                          if (features[5] <= 76.000000f) {
+                                              return 4;
                                           } else {
-                                              if (features[6] <= 33.500000f) {
+                                              if (features[1] <= 58.000000f) {
                                                   return 2;
                                               } else {
-                                                  return 2;
+                                                  return 4;
                                               }
                                           }
                                       }
                                   }
                               }
-                          } else {
-                              if (features[4] <= 0.500000f) {
-                                  if (features[1] <= 36.500000f) {
-                                      if (features[1] <= 33.500000f) {
-                                          if (features[6] <= 70.500000f) {
-                                              if (features[1] <= 4.000000f) {
-                                                  return 2;
-                                              } else {
-                                                  return 2;
-                                              }
+                          }
+                      } else {
+                          if (features[6] <= 3.500000f) {
+                              if (features[5] <= 3.500000f) {
+                                  if (features[3] <= 8.000000f) {
+                                      if (features[1] <= 9343.000000f) {
+                                          if (features[6] <= 1.500000f) {
+                                              return 0;
                                           } else {
-                                              if (features[6] <= 71.500000f) {
-                                                  return 4;
+                                              if (features[1] <= 2733.000000f) {
+                                                  return 3;
                                               } else {
                                                   return 2;
                                               }
                                           }
                                       } else {
-                                          return 2;
+                                          if (features[1] <= 405770.500000f) {
+                                              return 3;
+                                          } else {
+                                              return 3;
+                                          }
                                       }
                                   } else {
-                                      if (features[0] <= 48255.814453f) {
-                                          if (features[5] <= 128.000000f) {
-                                              if (features[0] <= 21212.121094f) {
+                                      if (features[0] <= 0.500352f) {
+                                          return 0;
+                                      } else {
+                                          return 0;
+                                      }
+                                  }
+                              } else {
+                                  if (features[1] <= 419.000000f) {
+                                      if (features[1] <= 320.500000f) {
+                                          if (features[4] <= 0.500000f) {
+                                              return 2;
+                                          } else {
+                                              return 2;
+                                          }
+                                      } else {
+                                          return 4;
+                                      }
+                                  } else {
+                                      if (features[5] <= 365.500000f) {
+                                          if (features[5] <= 4.500000f) {
+                                              if (features[1] <= 502270.500000f) {
+                                                  return 2;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          } else {
+                                              if (features[5] <= 60.500000f) {
+                                                  return 0;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          }
+                                      } else {
+                                          if (features[1] <= 8304.000000f) {
+                                              if (features[6] <= 2.500000f) {
                                                   return 2;
                                               } else {
                                                   return 2;
@@ -344,19 +282,77 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                                           } else {
                                               return 4;
                                           }
+                                      }
+                                  }
+                              }
+                          } else {
+                              if (features[4] <= 0.500000f) {
+                                  if (features[5] <= 61.500000f) {
+                                      if (features[0] <= 7168.003174f) {
+                                          if (features[5] <= 42.500000f) {
+                                              if (features[5] <= 12.500000f) {
+                                                  return 2;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          } else {
+                                              if (features[6] <= 4.500000f) {
+                                                  return 3;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          }
                                       } else {
-                                          return 3;
+                                          if (features[6] <= 6.000000f) {
+                                              return 3;
+                                          } else {
+                                              return 3;
+                                          }
+                                      }
+                                  } else {
+                                      if (features[6] <= 25.000000f) {
+                                          if (features[5] <= 170.500000f) {
+                                              return 3;
+                                          } else {
+                                              if (features[6] <= 10.000000f) {
+                                                  return 0;
+                                              } else {
+                                                  return 4;
+                                              }
+                                          }
+                                      } else {
+                                          if (features[1] <= 385.500000f) {
+                                              return 4;
+                                          } else {
+                                              if (features[1] <= 1109.000000f) {
+                                                  return 2;
+                                              } else {
+                                                  return 2;
+                                              }
+                                          }
                                       }
                                   }
                               } else {
-                                  if (features[6] <= 9.500000f) {
-                                      return 2;
-                                  } else {
-                                      if (features[5] <= 98.500000f) {
-                                          return 2;
+                                  if (features[5] <= 87.500000f) {
+                                      if (features[6] <= 19.500000f) {
+                                          if (features[5] <= 13.500000f) {
+                                              if (features[6] <= 4.500000f) {
+                                                  return 3;
+                                              } else {
+                                                  return 3;
+                                              }
+                                          } else {
+                                              if (features[0] <= 10.814107f) {
+                                                  return 3;
+                                              } else {
+                                                  return 3;
+                                              }
+                                          }
                                       } else {
-                                          return 2;
+                                          return 4;
                                       }
+                                  } else {
+                                      return 4;
                                   }
                               }
                           }
@@ -375,91 +371,161 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
               }
           } else {
               if (features[5] <= 416.000000f) {
-                  if (features[3] <= 922.500000f) {
-                      if (features[0] <= 0.088283f) {
-                          if (features[2] <= 1862162.500000f) {
-                              if (features[3] <= 16.500000f) {
-                                  return 3;
-                              } else {
-                                  return 0;
-                              }
-                          } else {
-                              return 0;
-                          }
-                      } else {
-                          if (features[2] <= 52.500000f) {
-                              if (features[3] <= 511.500000f) {
-                                  if (features[0] <= 74.113455f) {
-                                      return 0;
-                                  } else {
-                                      if (features[1] <= 30.000000f) {
-                                          return 3;
+                  if (features[5] <= 3.500000f) {
+                      if (features[0] <= 209.619820f) {
+                          if (features[1] <= 406.000000f) {
+                              if (features[0] <= 9.624747f) {
+                                  if (features[3] <= 317.000000f) {
+                                      if (features[2] <= 33.500000f) {
+                                          return 2;
                                       } else {
-                                          return 3;
+                                          if (features[3] <= 19.000000f) {
+                                              return 2;
+                                          } else {
+                                              if (features[0] <= 0.401154f) {
+                                                  return 0;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          }
                                       }
+                                  } else {
+                                      return 3;
                                   }
                               } else {
-                                  if (features[0] <= 36.616367f) {
-                                      return 0;
+                                  if (features[2] <= 356.500000f) {
+                                      if (features[0] <= 109.945766f) {
+                                          return 0;
+                                      } else {
+                                          return 2;
+                                      }
                                   } else {
-                                      return 0;
+                                      return 3;
                                   }
                               }
                           } else {
-                              if (features[0] <= 71.665661f) {
-                                  if (features[2] <= 64.500000f) {
-                                      if (features[4] <= 0.500000f) {
-                                          return 3;
+                              if (features[4] <= 0.500000f) {
+                                  if (features[0] <= 2.746839f) {
+                                      if (features[3] <= 0.500000f) {
+                                          return 0;
                                       } else {
                                           return 0;
                                       }
                                   } else {
-                                      if (features[2] <= 184.000000f) {
-                                          if (features[1] <= 10.000000f) {
-                                              return 3;
+                                      return 1;
+                                  }
+                              } else {
+                                  if (features[0] <= 3.563364f) {
+                                      return 2;
+                                  } else {
+                                      return 3;
+                                  }
+                              }
+                          }
+                      } else {
+                          if (features[1] <= 4.500000f) {
+                              if (features[2] <= 7.500000f) {
+                                  return 0;
+                              } else {
+                                  return 0;
+                              }
+                          } else {
+                              if (features[3] <= 967.500000f) {
+                                  if (features[2] <= 2153.500000f) {
+                                      if (features[0] <= 2403.173218f) {
+                                          return 0;
+                                      } else {
+                                          return 0;
+                                      }
+                                  } else {
+                                      return 0;
+                                  }
+                              } else {
+                                  if (features[6] <= 1.500000f) {
+                                      return 0;
+                                  } else {
+                                      return 0;
+                                  }
+                              }
+                          }
+                      }
+                  } else {
+                      if (features[3] <= 1510.000000f) {
+                          if (features[0] <= 0.091081f) {
+                              if (features[2] <= 978004.500000f) {
+                                  if (features[1] <= 619506.000000f) {
+                                      return 3;
+                                  } else {
+                                      return 3;
+                                  }
+                              } else {
+                                  if (features[0] <= 0.049714f) {
+                                      return 3;
+                                  } else {
+                                      if (features[4] <= 0.500000f) {
+                                          return 0;
+                                      } else {
+                                          return 0;
+                                      }
+                                  }
+                              }
+                          } else {
+                              if (features[6] <= 4.500000f) {
+                                  if (features[6] <= 3.500000f) {
+                                      if (features[5] <= 386.000000f) {
+                                          if (features[5] <= 24.500000f) {
+                                              if (features[6] <= 2.500000f) {
+                                                  return 0;
+                                              } else {
+                                                  return 0;
+                                              }
                                           } else {
-                                              if (features[3] <= 470.000000f) {
+                                              if (features[1] <= 0.500000f) {
                                                   return 0;
                                               } else {
                                                   return 0;
                                               }
                                           }
                                       } else {
-                                          if (features[2] <= 341229.500000f) {
-                                              if (features[3] <= 21.500000f) {
+                                          return 4;
+                                      }
+                                  } else {
+                                      if (features[5] <= 43.500000f) {
+                                          if (features[5] <= 27.500000f) {
+                                              if (features[1] <= 23.500000f) {
+                                                  return 0;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          } else {
+                                              if (features[0] <= 1.216095f) {
+                                                  return 0;
+                                              } else {
+                                                  return 0;
+                                              }
+                                          }
+                                      } else {
+                                          if (features[2] <= 49.500000f) {
+                                              if (features[3] <= 1210.000000f) {
                                                   return 3;
                                               } else {
                                                   return 0;
                                               }
                                           } else {
-                                              if (features[0] <= 5.957576f) {
+                                              if (features[2] <= 289.000000f) {
                                                   return 0;
                                               } else {
-                                                  return 3;
+                                                  return 0;
                                               }
                                           }
                                       }
                                   }
                               } else {
                                   if (features[1] <= 14.500000f) {
-                                      if (features[1] <= 3.000000f) {
-                                          if (features[3] <= 88.500000f) {
-                                              if (features[0] <= 447.111420f) {
-                                                  return 2;
-                                              } else {
-                                                  return 2;
-                                              }
-                                          } else {
-                                              if (features[5] <= 23.500000f) {
+                                      if (features[3] <= 1324.000000f) {
+                                          if (features[0] <= 74.113455f) {
+                                              if (features[3] <= 894.500000f) {
                                                   return 0;
-                                              } else {
-                                                  return 4;
-                                              }
-                                          }
-                                      } else {
-                                          if (features[0] <= 1135.249512f) {
-                                              if (features[0] <= 292.728668f) {
-                                                  return 3;
                                               } else {
                                                   return 3;
                                               }
@@ -467,64 +533,58 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                                               if (features[4] <= 0.500000f) {
                                                   return 0;
                                               } else {
-                                                  return 2;
-                                              }
-                                          }
-                                      }
-                                  } else {
-                                      if (features[3] <= 80.500000f) {
-                                          if (features[5] <= 28.000000f) {
-                                              return 3;
-                                          } else {
-                                              if (features[6] <= 28.000000f) {
-                                                  return 2;
-                                              } else {
-                                                  return 2;
+                                                  return 3;
                                               }
                                           }
                                       } else {
-                                          if (features[5] <= 63.500000f) {
-                                              if (features[0] <= 346.790161f) {
+                                          if (features[5] <= 58.500000f) {
+                                              return 0;
+                                          } else {
+                                              return 3;
+                                          }
+                                      }
+                                  } else {
+                                      if (features[3] <= 964.500000f) {
+                                          if (features[0] <= 1850.305115f) {
+                                              if (features[2] <= 52.500000f) {
                                                   return 0;
                                               } else {
                                                   return 0;
                                               }
                                           } else {
-                                              if (features[5] <= 96.000000f) {
-                                                  return 4;
-                                              } else {
-                                                  return 4;
-                                              }
+                                              return 3;
+                                          }
+                                      } else {
+                                          if (features[3] <= 1308.000000f) {
+                                              return 3;
+                                          } else {
+                                              return 0;
                                           }
                                       }
                                   }
                               }
                           }
-                      }
-                  } else {
-                      if (features[3] <= 1324.000000f) {
-                          if (features[3] <= 968.000000f) {
-                              return 4;
-                          } else {
-                              if (features[5] <= 9.500000f) {
-                                  return 3;
-                              } else {
-                                  return 3;
-                              }
-                          }
                       } else {
-                          if (features[3] <= 1504.000000f) {
-                              if (features[0] <= 475.356537f) {
-                                  return 0;
+                          if (features[2] <= 131.500000f) {
+                              if (features[2] <= 75.500000f) {
+                                  if (features[6] <= 2.500000f) {
+                                      if (features[5] <= 5.500000f) {
+                                          return 2;
+                                      } else {
+                                          return 2;
+                                      }
+                                  } else {
+                                      return 2;
+                                  }
                               } else {
-                                  return 0;
+                                  if (features[2] <= 124.500000f) {
+                                      return 4;
+                                  } else {
+                                      return 2;
+                                  }
                               }
                           } else {
-                              if (features[3] <= 1593.500000f) {
-                                  return 2;
-                              } else {
-                                  return 4;
-                              }
+                              return 4;
                           }
                       }
                   }
@@ -539,10 +599,10 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                               }
                           } else {
                               if (features[1] <= 1.500000f) {
-                                  if (features[0] <= 792.755280f) {
-                                      return 4;
-                                  } else {
+                                  if (features[3] <= 261.500000f) {
                                       return 2;
+                                  } else {
+                                      return 4;
                                   }
                               } else {
                                   if (features[1] <= 54.000000f) {
@@ -553,11 +613,7 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                                               return 2;
                                           }
                                       } else {
-                                          if (features[5] <= 487.500000f) {
-                                              return 2;
-                                          } else {
-                                              return 2;
-                                          }
+                                          return 2;
                                       }
                                   } else {
                                       return 2;
@@ -577,7 +633,11 @@ static inline int32_t tree_stage_tree_0(const float *features, int32_t features_
                       }
                   } else {
                       if (features[1] <= 1185.500000f) {
-                          return 4;
+                          if (features[3] <= 5.000000f) {
+                              return 4;
+                          } else {
+                              return 4;
+                          }
                       } else {
                           if (features[3] <= 68.500000f) {
                               return 4;
