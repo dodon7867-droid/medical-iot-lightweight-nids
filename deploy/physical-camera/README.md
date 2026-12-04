@@ -131,8 +131,12 @@ remote의 TCP 554 양방향만 드롭한다. 기존 fw4 규칙·conntrack는 지
 `DISK_DIR`은 미리 준비된 개인 테스트 디스크를 선택할 때만 사용하며,
 그 디렉터리에 디스크가 없으면 자동 생성하지 않고 중단한다.
 
-이 시험은 영상 데이터 경로와 수신자별 대응을 검증한다. 화면 재생의 시각적 검증,
-AI 탐지 이벤트에서 관리자 승인·차단으로 이어지는 HITL 통합은 후속 작업이다.
+이 시험은 영상 데이터 경로와 수신자별 대응을 검증한다.
+실제 디코딩 영상·네이티브 분석·운영자 승인·TTL 차단을 연결한 후속 구현은
+[로컬 관제](../dashboard/README.md), 그 측정 결과는 [통합 검증](../dashboard/VALIDATION.md)에 있다.
+`start_viewers.sh`는 TCP 중계기가 설치된 별도 개인 디스크로 이 프로필의 admin/remote만 재시작한다.
+호스트 18554/18555는 서로 다른 VM의 원래 출발 주소를 유지한 채 OpenWrt를 통과한다.
+카메라 자격 증명은 이 중계용 디스크에 복사하지 않고 호스트의 로컬 디코더만 메모리에서 사용한다.
 
 `capture.sh`는 `SDK_DIR`의 libpcap 개발 파일로 현재 추출기를 교차 빌드한다.
 기본 SDK 위치는 기존 제작 환경의 `~/medsec-lab/tools/openwrt-sdk/` 아래 25.12.6 x86/64 SDK다.
@@ -140,6 +144,13 @@ AI 탐지 이벤트에서 관리자 승인·차단으로 이어지는 HITL 통�
 CSV·수집 로그·모델 입력·양쪽 추론 결과는 `STATE_DIR/results/`에만 저장한다.
 `check_model.sh`는 `c/meta.json`의 현재 순서로 변환하며 모델 피처 수를 하드코딩하지 않는다.
 양 플랫폼의 클래스 번호 일치는 입력·ABI 정합성 검증이며, 실시간 탐지·성능 평가가 아니다.
+
+현재 대시보드는 `--live-nat <camera> eth0 eth1`을 사용한다. 각 NIC의 ingress 전체와
+카메라-origin post-NAT egress를 별도 handle로 수집하여 SNAT 전의 클라이언트 tuple을 복원한다.
+이전 ingress 전용 모드의 카메라 모델 관측은 반환 방향을 누락했으므로 완전한 정상 오탐률 근거로 사용하지 않는다.
+독립 패킷 대조는 대시보드를 종료한 뒤 `$PYTHON deploy/physical-camera/validate_nat.py --use-lab-camera`로 실행한다.
+개인 참조 PCAP·CSV·집계는 `STATE_DIR/results/nat-audit-<UTC>/`에 저장한다.
+이 검사에서 두 실제 영상을 시작하므로 lab 카메라가 준비돼 있어야 한다.
 
 설정 근거: [QEMU user networking](https://www.qemu.org/docs/master/system/invocation.html),
 [OpenWrt firewall](https://openwrt.org/docs/guide-user/firewall/firewall_configuration).

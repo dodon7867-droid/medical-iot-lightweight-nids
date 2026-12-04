@@ -1,0 +1,63 @@
+{
+  "started_at": 1796324043.6612558,
+  "finished_at": 1796325843.6837516,
+  "requested_seconds": 1800,
+  "samples": 360,
+  "capture": {
+    "mode": "nat-client-edges",
+    "peer": "192.168.219.184",
+    "interfaces": [
+      "eth0",
+      "eth1"
+    ]
+  },
+  "context_flows_start": 0,
+  "context_flows_end": 534,
+  "context": "known benign lab operation; no attack ground truth or model selection",
+  "first": {
+    "flows": 0,
+    "raw_flags": 0,
+    "alerts": 0,
+    "invalid_messages": 0
+  },
+  "last": {
+    "flows": 30,
+    "raw_flags": 30,
+    "alerts": 1,
+    "invalid_messages": 0
+  },
+  "unique_verdicts": 30,
+  "groups": {
+    "10.0.40.10->192.168.219.184:554/6": {
+      "flows": 15,
+      "raw_flags": 15,
+      "behaviors": {
+        "Exfiltration": 1,
+        "Login guess": 14
+      }
+    },
+    "203.0.113.50->192.168.219.184:554/6": {
+      "flows": 15,
+      "raw_flags": 15,
+      "behaviors": {
+        "Exfiltration": 1,
+        "Login guess": 14
+      }
+    }
+  },
+  "video_continuity": {
+    "admin": {
+      "frames_delta": 36001,
+      "reconnects_delta": 0
+    },
+    "remote": {
+      "frames_delta": 36001,
+      "reconnects_delta": 0
+    }
+  },
+  "issues": [],
+  "console_rss_first_bytes": 83652608,
+  "console_rss_max_bytes": 138735616,
+  "console_rss_last_bytes": 84942848,
+  "passed": true
+}

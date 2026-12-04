@@ -38,6 +38,12 @@ for name in "${names[@]}"; do
     port=10001; mac=52:54:00:00:40:10
     [[ "$name" != remote ]] || { port=10002; mac=52:54:00:00:71:50; }
     net+=(-netdev "socket,id=n0,mcast=$MC:$port,localaddr=127.0.0.1" -device "e1000,netdev=n0,mac=$mac")
+    if [[ ${VIEWER_RELAY:-0} == 1 ]]; then
+      viewer_port=18554; viewer_network=70
+      [[ "$name" != remote ]] || { viewer_port=18555; viewer_network=80; }
+      net+=(-netdev "user,id=view,net=10.0.$viewer_network.0/24,restrict=on,ipv6=off,hostfwd=tcp:127.0.0.1:$viewer_port-10.0.$viewer_network.15:8554"
+        -device "e1000,netdev=view,mac=52:54:00:fe:$viewer_network:15")
+    fi
   fi
   [[ -f "$source_disk" ]] || die "키트 디스크가 없습니다: $source_disk"
   disk="${DISK_DIR:-$STATE_DIR/disks}/$name.raw"

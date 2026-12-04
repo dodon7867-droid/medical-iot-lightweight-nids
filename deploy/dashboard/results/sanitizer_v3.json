@@ -1,0 +1,11 @@
+{
+  "seed": 20261204,
+  "input_rows": 5000,
+  "returncode": 0,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "stderr": "Native detector: features=7 streak=3 group=1/1800s sources=512 config=e6a638f13ad90751 mode=live-arrival-time\nDetector rows=2895 alerts=0 invalid=1979 negative_time=126 state_evictions=2383\n",
+  "passed": true
+}

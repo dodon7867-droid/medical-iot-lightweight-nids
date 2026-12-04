@@ -1,0 +1,40 @@
+{
+  "heads": {
+    "flood": "k7_extra16",
+    "guess": "k7_dt10",
+    "stage": "k7_dt10"
+  },
+  "fold_union_fpr": {
+    "early": 0.004298231112580592,
+    "middle": 0.0059533653051099715,
+    "late": 0.001487849231277897
+  },
+  "worst_fold_fpr": 0.0059533653051099715,
+  "mean_fold_fpr": 0.003913148549656154,
+  "comparison_sha256": "bf579c29760a90005802180912f6d85226f003a98a8d7b13c3f66efeb7c9f59b",
+  "selected_at_utc": "2026-12-03T19:06:56Z",
+  "protocol": "fallback Guess to original k7 baseline after camera-A diagnosis; all three development-fold gates retained",
+  "camera_A": {
+    "kind": "development diagnostic; no public-test predictions",
+    "rows": 2,
+    "v2_guess": [
+      "Server SSH guess",
+      "Server SSH guess"
+    ],
+    "baseline_k7_guess": [
+      "Benign",
+      "Benign"
+    ]
+  },
+  "test_used_for_selection": false,
+  "public_test_is_not_fresh": true,
+  "development_protocol_changed_after_v2_camera_diagnostic": true,
+  "camera_B_acceptance": {
+    "seconds": 1800,
+    "new_filtered_alerts": 0,
+    "video_reconnects": 0,
+    "unrecovered_control_errors": 0,
+    "minimum_camera_flows": 20,
+    "meaning": "benign temporal acceptance; separate from original lab RunB attack holdout"
+  }
+}

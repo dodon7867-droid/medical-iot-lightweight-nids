@@ -1,0 +1,5 @@
+{
+  "deploy/runtime/models/meta.json": "d873b4a322d4ee9b0ee70b8440090f0f942c67e11147c772b1561a34603bfc19",
+  "deploy/runtime/models/model_bundle.c": "02c62ff283e1db598aba39313f85c557a0841ab8a36634273bd799e34219fed1",
+  "deploy/runtime/models/model_bundle.h": "b7eafcd8d8aba575805c25a023542b7e3457b891effd6ed880067feb76103ce9"
+}

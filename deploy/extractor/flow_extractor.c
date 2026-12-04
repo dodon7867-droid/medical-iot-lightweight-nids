@@ -10,6 +10,7 @@
 #include <poll.h>
 #include <signal.h>
 #include <sys/time.h>
+#include <arpa/inet.h>
 #ifdef __linux__
 #include <sys/socket.h>
 #include <linux/if_packet.h>
@@ -21,9 +22,12 @@
 #define LIVE_START_CAP 16384
 #define LIVE_SUMMARY_CAP 16384
 #define MULTI_MAX_INTERFACES 8
+#define MULTI_MAX_HANDLES (MULTI_MAX_INTERFACES * 2)
 #define MULTI_QUEUE_CAP 16384
 #define MULTI_SNAPLEN 256
+#ifndef MULTI_CAPTURE_BUFFER
 #define MULTI_CAPTURE_BUFFER (3 * 1024 * 1024)
+#endif
 
 typedef struct {
     uint32_t ip;
@@ -786,7 +790,7 @@ static int process_multi_queue(int64_t watermark, int64_t *previous,
     return !ferror(stdout);
 }
 
-static pcap_t *open_ingress(const char *iface)
+static pcap_t *open_capture(const char *iface, const char *nat_peer, int peer_egress)
 {
     char err[PCAP_ERRBUF_SIZE];
     pcap_t *handle = pcap_create(iface, err);
@@ -797,7 +801,8 @@ static pcap_t *open_ingress(const char *iface)
     int status = pcap_set_snaplen(handle, MULTI_SNAPLEN);
     if (status == 0) status = pcap_set_promisc(handle, 0);
     if (status == 0) status = pcap_set_timeout(handle, 100);
-    if (status == 0) status = pcap_set_buffer_size(handle, MULTI_CAPTURE_BUFFER);
+    int buffer_bytes = nat_peer ? MULTI_CAPTURE_BUFFER / 2 : MULTI_CAPTURE_BUFFER;
+    if (status == 0) status = pcap_set_buffer_size(handle, buffer_bytes);
     if (status != 0) {
         fprintf(stderr, "%s: capture configuration failed: %s\n", iface, pcap_statustostr(status));
         pcap_close(handle);
@@ -813,15 +818,15 @@ static pcap_t *open_ingress(const char *iface)
     if (status > 0)
         fprintf(stderr, "%s: activation warning: %s\n", iface, pcap_statustostr(status));
     fprintf(stderr, "%s: requested capture buffer=%d KiB\n", iface,
-            MULTI_CAPTURE_BUFFER / 1024);
+            buffer_bytes / 1024);
     if (pcap_datalink(handle) != DLT_EN10MB ||
         pcap_snapshot(handle) != MULTI_SNAPLEN) {
         fprintf(stderr, "%s: unsupported capture format.\n", iface);
         pcap_close(handle);
         return NULL;
     }
-    if (pcap_setdirection(handle, PCAP_D_IN) != 0) {
-        fprintf(stderr, "%s: cannot select ingress: %s\n", iface, pcap_geterr(handle));
+    if (pcap_setdirection(handle, peer_egress ? PCAP_D_OUT : PCAP_D_IN) != 0) {
+        fprintf(stderr, "%s: cannot select capture direction: %s\n", iface, pcap_geterr(handle));
         pcap_close(handle);
         return NULL;
     }
@@ -831,7 +836,16 @@ static pcap_t *open_ingress(const char *iface)
     int already_enabled = 0;
     socklen_t option_length = sizeof(already_enabled);
     int enabled = 1;
-    if (fd >= 0 && getsockopt(fd, SOL_PACKET, PACKET_IGNORE_OUTGOING,
+    if (peer_egress) {
+        int disabled = 0;
+        if (fd < 0 || setsockopt(fd, SOL_PACKET, PACKET_IGNORE_OUTGOING,
+                                &disabled, sizeof(disabled)) != 0) {
+            fprintf(stderr, "%s: cannot enable peer egress capture\n", iface);
+            pcap_close(handle);
+            return NULL;
+        }
+        fprintf(stderr, "%s: post-NAT peer egress enabled\n", iface);
+    } else if (fd >= 0 && getsockopt(fd, SOL_PACKET, PACKET_IGNORE_OUTGOING,
                              &already_enabled, &option_length) == 0 && already_enabled) {
         fprintf(stderr, "%s: kernel egress exclusion already enabled\n", iface);
     } else if (fd >= 0 && setsockopt(fd, SOL_PACKET, PACKET_IGNORE_OUTGOING,
@@ -849,7 +863,13 @@ static pcap_t *open_ingress(const char *iface)
         return NULL;
     }
     struct bpf_program filter;
-    if (pcap_compile(handle, &filter, "ip and (tcp or udp)", 1, PCAP_NETMASK_UNKNOWN) < 0) {
+    char expression[256];
+    if (peer_egress)
+        snprintf(expression, sizeof(expression),
+                 "ip and (tcp or udp) and src host %s", nat_peer);
+    else
+        snprintf(expression, sizeof(expression), "ip and (tcp or udp)");
+    if (pcap_compile(handle, &filter, expression, 1, PCAP_NETMASK_UNKNOWN) < 0) {
         fprintf(stderr, "%s: %s\n", iface, pcap_geterr(handle));
         pcap_close(handle);
         return NULL;
@@ -893,20 +913,25 @@ static void collect_batch(unsigned char *user, const struct pcap_pkthdr *header,
     }
 }
 
-static int run_multi(int count, char **ifaces, const char *audit_path)
+static int run_multi(int count, char **ifaces, const char *audit_path, const char *nat_peer)
 {
-    pcap_t *handles[MULTI_MAX_INTERFACES] = {0};
-    struct pollfd fds[MULTI_MAX_INTERFACES];
-    size_t observed[MULTI_MAX_INTERFACES] = {0};
+    pcap_t *handles[MULTI_MAX_HANDLES] = {0};
+    struct pollfd fds[MULTI_MAX_HANDLES];
+    size_t observed[MULTI_MAX_HANDLES] = {0};
+    char labels[MULTI_MAX_HANDLES][80];
+    int capture_count = count * (nat_peer ? 2 : 1);
     size_t skipped = 0, parsed = 0, late = 0;
     int64_t previous = INT64_MIN;
     pcap_dumper_t *audit = NULL;
     int success = 1;
-    for (int i = 0; i < count; ++i) {
-        handles[i] = open_ingress(ifaces[i]);
+    for (int i = 0; i < capture_count; ++i) {
+        int interface = nat_peer ? i / 2 : i;
+        int egress = nat_peer && i % 2;
+        snprintf(labels[i], sizeof(labels[i]), "%s/%s", ifaces[interface], egress ? "peer-out" : "in");
+        handles[i] = open_capture(ifaces[interface], nat_peer, egress);
         if (!handles[i]) { success = 0; goto cleanup; }
         fds[i] = (struct pollfd){ pcap_get_selectable_fd(handles[i]), POLLIN, 0 };
-        fprintf(stderr, "Ingress capture: %s\n", ifaces[i]);
+        fprintf(stderr, "Capture: %s\n", labels[i]);
     }
     if (audit_path) {
         audit = pcap_dump_open(handles[0], audit_path);
@@ -926,12 +951,12 @@ static int run_multi(int count, char **ifaces, const char *audit_path)
     int first_iface = 0;
     while (!live_stop && success) {
         if (wait_for_data) {
-            int rc = poll(fds, (nfds_t)count, 100);
+            int rc = poll(fds, (nfds_t)capture_count, 100);
             if (rc < 0 && errno != EINTR) { perror("poll"); success = 0; break; }
         }
         int all_drained = 1;
-        for (int offset = 0; offset < count && success && !live_stop; ++offset) {
-            int i = (first_iface + offset) % count;
+        for (int offset = 0; offset < capture_count && success && !live_stop; ++offset) {
+            int i = (first_iface + offset) % capture_count;
             CaptureBatch batch = { handles[i], &observed[i], &skipped, audit != NULL, &success };
             int remaining = 512;
             int drained = 0;
@@ -941,7 +966,7 @@ static int run_multi(int count, char **ifaces, const char *audit_path)
                 if (!success || live_stop) break;
                 if (rc == 0) { drained = 1; break; }
                 if (rc < 0) {
-                    fprintf(stderr, "%s: %s\n", ifaces[i], pcap_geterr(handles[i]));
+                    fprintf(stderr, "%s: %s\n", labels[i], pcap_geterr(handles[i]));
                     success = 0;
                     break;
                 }
@@ -949,7 +974,7 @@ static int run_multi(int count, char **ifaces, const char *audit_path)
             }
             if (!drained) all_drained = 0;
         }
-        first_iface = (first_iface + 1) % count;
+        first_iface = (first_iface + 1) % capture_count;
         /* Do not block in poll while a handle might still have buffered packets. */
         wait_for_data = all_drained;
         if (success && all_drained && !live_stop) {
@@ -981,14 +1006,14 @@ cleanup:
         pcap_dump_close(audit);
         if (success) fprintf(stderr, "Audit packets: %zu\n", parsed);
     }
-    for (int i = 0; i < count; ++i) {
+    for (int i = 0; i < capture_count; ++i) {
         if (!handles[i]) continue;
         struct pcap_stat stats;
         if (pcap_stats(handles[i], &stats) == 0)
             fprintf(stderr, "%s: observed=%zu recv=%u drop=%u ifdrop=%u\n",
-                    ifaces[i], observed[i], stats.ps_recv, stats.ps_drop, stats.ps_ifdrop);
+                    labels[i], observed[i], stats.ps_recv, stats.ps_drop, stats.ps_ifdrop);
         else
-            fprintf(stderr, "%s: observed=%zu capture stats unavailable\n", ifaces[i], observed[i]);
+            fprintf(stderr, "%s: observed=%zu capture stats unavailable\n", labels[i], observed[i]);
         pcap_close(handles[i]);
     }
     if (!success) fprintf(stderr, "Multi-interface extraction failed.\n");
@@ -1038,7 +1063,18 @@ int main(int argc, char **argv)
 {
     if (argc == 3 && strcmp(argv[1], "--replay") == 0)
         return run_replay(argv[2]);
-    if (argc >= 2 && strcmp(argv[1], "--live-multi") == 0) {
+    if (argc >= 2 && (strcmp(argv[1], "--live-multi") == 0 || strcmp(argv[1], "--live-nat") == 0)) {
+        const char *nat_peer = NULL;
+        int first = 2;
+        if (strcmp(argv[1], "--live-nat") == 0) {
+            struct in_addr address;
+            if (argc < 5 || inet_pton(AF_INET, argv[2], &address) != 1) {
+                fprintf(stderr, "Usage: %s --live-nat <peer-ipv4> <client-iface1> <client-iface2> [...] [--audit-pcap <path>]\n", argv[0]);
+                return 1;
+            }
+            nat_peer = argv[2];
+            first = 3;
+        }
         int end = argc;
         const char *audit_path = NULL;
         if (argc >= 5 && strcmp(argv[argc - 2], "--audit-pcap") == 0) {
@@ -1046,20 +1082,20 @@ int main(int argc, char **argv)
             audit_path = argv[argc - 1];
             if (!audit_path[0] || strcmp(audit_path, "-") == 0) return 1;
         }
-        if (end - 2 < 2 || end - 2 > MULTI_MAX_INTERFACES) {
+        if (end - first < 2 || end - first > MULTI_MAX_INTERFACES) {
             fprintf(stderr, "Usage: %s --live-multi <iface1> <iface2> [...] [--audit-pcap <path>]\n", argv[0]);
             return 1;
         }
-        for (int i = 2; i < end; ++i) {
+        for (int i = first; i < end; ++i) {
             if (!argv[i][0] || argv[i][0] == '-') return 1;
-            for (int j = 2; j < i; ++j) {
+            for (int j = first; j < i; ++j) {
                 if (strcmp(argv[i], argv[j]) == 0) {
                     fprintf(stderr, "Duplicate interface: %s\n", argv[i]);
                     return 1;
                 }
             }
         }
-        return run_multi(end - 2, argv + 2, audit_path);
+        return run_multi(end - first, argv + first, audit_path, nat_peer);
     }
 
     if (argc >= 2 && strcmp(argv[1], "--live") == 0) {

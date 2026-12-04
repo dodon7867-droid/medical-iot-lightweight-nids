@@ -1,0 +1,6567 @@
+{
+  "early": {
+    "k7_dt4": {
+      "candidate": "k7_dt4",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.45201031000033254,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.05423217499992461,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.7324813001474272,
+          "attack_recall": 0.9946041299159489,
+          "fpr": 0.0038022813688212928,
+          "false_positive_count": 23,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 0.5454545454545454
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2432,
+              "detection_recall": 0.9247148288973384,
+              "recall_wilson95": [
+                0.9139998091226438,
+                0.9341909551765395
+              ],
+              "class_recall": 0.9205323193916349
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 32,
+              "detection_recall": 0.2191780821917808,
+              "recall_wilson95": [
+                0.15974944798088378,
+                0.2930054794913295
+              ],
+              "class_recall": 0.04794520547945205
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.1258042950012168,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.003967597950074392
+    },
+    "k7_dt6": {
+      "candidate": "k7_dt6",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.4762452470004064,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.04817906999960542,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8799545094742468,
+          "attack_recall": 0.9993255162394936,
+          "fpr": 0.005951396925111588,
+          "false_positive_count": 36,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 0.5454545454545454
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2612,
+              "detection_recall": 0.9931558935361217,
+              "recall_wilson95": [
+                0.9892068948613493,
+                0.995666356075124
+              ],
+              "class_recall": 0.9726235741444867
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 125,
+              "detection_recall": 0.8561643835616438,
+              "recall_wilson95": [
+                0.7901083366787406,
+                0.9039585845760131
+              ],
+              "class_recall": 0.8356164383561644
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.1764954320005927,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.006116713506364688
+    },
+    "k7_dt10": {
+      "candidate": "k7_dt10",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9997598456125987,
+          "attack_recall": 1.0,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.5720739979988139,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.053688998999859905,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8952162595818853,
+          "attack_recall": 0.9994638718826744,
+          "fpr": 0.004132914531327492,
+          "false_positive_count": 25,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 0.5454545454545454
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2619,
+              "detection_recall": 0.9958174904942966,
+              "recall_wilson95": [
+                0.9925257565163034,
+                0.9976629244560645
+              ],
+              "class_recall": 0.9935361216730038
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 126,
+              "detection_recall": 0.863013698630137,
+              "recall_wilson95": [
+                0.7978732897610358,
+                0.9095410722870786
+              ],
+              "class_recall": 0.7808219178082192
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.3181969409997691,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.004794180856339891
+    },
+    "k7_dt10leaf20": {
+      "candidate": "k7_dt10leaf20",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999819892366699,
+          "attack_recall": 1.0,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.5352268909991835,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.055323114998827805,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8806024929012455,
+          "attack_recall": 0.9992909273286984,
+          "fpr": 0.009092411968920482,
+          "false_positive_count": 55,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 0.5454545454545454
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2603,
+              "detection_recall": 0.9897338403041825,
+              "recall_wilson95": [
+                0.985104250745929,
+                0.9929348758586799
+              ],
+              "class_recall": 0.9821292775665399
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 132,
+              "detection_recall": 0.9041095890410958,
+              "recall_wilson95": [
+                0.8454801865828698,
+                0.9420188202254085
+              ],
+              "class_recall": 0.8356164383561644
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.2911507789995085,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.009588361712679782
+    },
+    "k7_rf16": {
+      "candidate": "k7_rf16",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.8505267310010822,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.056778737000058754,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9566841957682113,
+          "attack_recall": 0.9994638718826744,
+          "fpr": 0.0011572160687716977,
+          "false_positive_count": 7,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 0.8227272727272728
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2622,
+              "detection_recall": 0.996958174904943,
+              "recall_wilson95": [
+                0.9940088695930319,
+                0.9984578528232909
+              ],
+              "class_recall": 0.9946768060836502
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 123,
+              "detection_recall": 0.8424657534246576,
+              "recall_wilson95": [
+                0.7746984689092319,
+                0.8926735707588006
+              ],
+              "class_recall": 0.8356164383561644
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.1836307360008504,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.0013225326500247974
+    },
+    "k7_rf32": {
+      "candidate": "k7_rf32",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.2540193749991886,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.05668311199951859,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9364160956557205,
+          "attack_recall": 0.9995157552488673,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 0.6681818181818182
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2624,
+              "detection_recall": 0.9977186311787072,
+              "recall_wilson95": [
+                0.995031394942298,
+                0.9989540217699946
+              ],
+              "class_recall": 0.9954372623574145
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 124,
+              "detection_recall": 0.8493150684931506,
+              "recall_wilson95": [
+                0.7823841219064506,
+                0.8983353585549424
+              ],
+              "class_recall": 0.8493150684931506
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 3.5768670899997232,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.0008265829062654984
+    },
+    "k7_extra16": {
+      "candidate": "k7_extra16",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.4463102420013456,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.06575810600043042,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.28260328384935773,
+          "attack_recall": 0.792708657604372,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.01716151619513469
+              ],
+              "class_recall": 0.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                1.0842021724855044e-19,
+                0.0014585003997977662
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.025636822084672516
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 45836,
+              "detection_recall": 0.8360267026593222,
+              "recall_wilson95": [
+                0.8329039661119826,
+                0.8391023541629494
+              ],
+              "class_recall": 0.8360267026593222
+            }
+          },
+          "fit_seconds": 1.2669258810001338,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.00016531658125309968
+    },
+    "k7_extra32": {
+      "candidate": "k7_extra32",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.6302922390004824,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.05051635699965118,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.3549795171860405,
+          "attack_recall": 0.9406108401646432,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.01716151619513469
+              ],
+              "class_recall": 0.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                1.0842021724855044e-19,
+                0.0014585003997977662
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.025636822084672516
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54388,
+              "detection_recall": 0.9920110896290081,
+              "recall_wilson95": [
+                0.9912306752669157,
+                0.9927225619591761
+              ],
+              "class_recall": 0.9920110896290081
+            }
+          },
+          "fit_seconds": 1.8456864420004422,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.00016531658125309968
+    },
+    "k7_logistic": {
+      "candidate": "k7_logistic",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9984977405767628,
+          "attack_recall": 0.9999252056843679,
+          "fpr": 0.003967597950074392,
+          "false_positive_count": 24,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13369,
+              "detection_recall": 0.9999252056843679,
+              "recall_wilson95": [
+                0.9995764207365164,
+                0.9999867968447086
+              ],
+              "class_recall": 0.9999252056843679
+            }
+          },
+          "fit_seconds": 0.3543878300006327,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.05727010999908089,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8915261986226941,
+          "attack_recall": 0.9979938431738784,
+          "fpr": 0.0076045627376425855,
+          "false_positive_count": 46,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2557,
+              "detection_recall": 0.9722433460076045,
+              "recall_wilson95": [
+                0.9652431752570324,
+                0.9778659825402688
+              ],
+              "class_recall": 0.9448669201520913
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 103,
+              "detection_recall": 0.7054794520547946,
+              "recall_wilson95": [
+                0.6270370073396399,
+                0.7733862164611798
+              ],
+              "class_recall": 0.6164383561643836
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 16.64663868000025,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.010414944618945281
+    },
+    "k32_dt4": {
+      "candidate": "k32_dt4",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999939974992393,
+          "attack_recall": 0.9999252056843679,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13369,
+              "detection_recall": 0.9999252056843679,
+              "recall_wilson95": [
+                0.9995764207365164,
+                0.9999867968447086
+              ],
+              "class_recall": 0.9999252056843679
+            }
+          },
+          "fit_seconds": 1.2756487730002846,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.09924916000090889,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.7825674962750495,
+          "attack_recall": 0.9958493307045762,
+          "fpr": 0.0038022813688212928,
+          "false_positive_count": 23,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2512,
+              "detection_recall": 0.9551330798479087,
+              "recall_wilson95": [
+                0.9465356026709288,
+                0.9624029334670501
+              ],
+              "class_recall": 0.9406844106463879
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 24,
+              "detection_recall": 0.1643835616438356,
+              "recall_wilson95": [
+                0.11302482647674514,
+                0.23295057464858296
+              ],
+              "class_recall": 0.0273972602739726
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 0.9999088023930252
+            }
+          },
+          "fit_seconds": 3.654632992000188,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.0038022813688212928
+    },
+    "k32_dt6": {
+      "candidate": "k32_dt6",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9981368594986606,
+          "attack_recall": 0.999850411368736,
+          "fpr": 0.004794180856339891,
+          "false_positive_count": 29,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13368,
+              "detection_recall": 0.999850411368736,
+              "recall_wilson95": [
+                0.9994546954740843,
+                0.9999589764432298
+              ],
+              "class_recall": 0.999850411368736
+            }
+          },
+          "fit_seconds": 1.7159783139995852,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.11621114600166038,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9227981323627796,
+          "attack_recall": 0.9991698661409152,
+          "fpr": 0.004298231112580592,
+          "false_positive_count": 26,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2604,
+              "detection_recall": 0.9901140684410646,
+              "recall_wilson95": [
+                0.9855538399322883,
+                0.9932446338203054
+              ],
+              "class_recall": 0.9551330798479087
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 124,
+              "detection_recall": 0.8493150684931506,
+              "recall_wilson95": [
+                0.7823841219064506,
+                0.8983353585549424
+              ],
+              "class_recall": 0.815068493150685
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 0.9999088023930252
+            }
+          },
+          "fit_seconds": 4.024212465001256,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.008761778806414284
+    },
+    "k32_dt10": {
+      "candidate": "k32_dt10",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9981368594986606,
+          "attack_recall": 0.999850411368736,
+          "fpr": 0.004794180856339891,
+          "false_positive_count": 29,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13368,
+              "detection_recall": 0.999850411368736,
+              "recall_wilson95": [
+                0.9994546954740843,
+                0.9999589764432298
+              ],
+              "class_recall": 0.999850411368736
+            }
+          },
+          "fit_seconds": 1.020382693999636,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.07530160200076352,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.962275911043068,
+          "attack_recall": 0.9995330497042648,
+          "fpr": 0.0011572160687716977,
+          "false_positive_count": 7,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2615,
+              "detection_recall": 0.9942965779467681,
+              "recall_wilson95": [
+                0.9906107275826903,
+                0.9965405647977379
+              ],
+              "class_recall": 0.9140684410646388
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 134,
+              "detection_recall": 0.9178082191780822,
+              "recall_wilson95": [
+                0.8618346176099954,
+                0.9523592707850044
+              ],
+              "class_recall": 0.8835616438356164
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 0.9999088023930252
+            }
+          },
+          "fit_seconds": 3.237522692001221,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.005951396925111588
+    },
+    "k32_dt10leaf20": {
+      "candidate": "k32_dt10leaf20",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9979568343147314,
+          "attack_recall": 0.9996260284218399,
+          "fpr": 0.004794180856339891,
+          "false_positive_count": 29,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13365,
+              "detection_recall": 0.9996260284218399,
+              "recall_wilson95": [
+                0.9991247834743756,
+                0.9998402514512054
+              ],
+              "class_recall": 0.9996260284218399
+            }
+          },
+          "fit_seconds": 1.100789538000754,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.0615069659997971,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8843044216846001,
+          "attack_recall": 0.9988412714883609,
+          "fpr": 0.003967597950074392,
+          "false_positive_count": 24,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2591,
+              "detection_recall": 0.9851711026615969,
+              "recall_wilson95": [
+                0.9797935807097781,
+                0.9891333801190113
+              ],
+              "class_recall": 0.903041825095057
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 138,
+              "detection_recall": 0.9452054794520548,
+              "recall_wilson95": [
+                0.8956073281741989,
+                0.9719763233942434
+              ],
+              "class_recall": 0.863013698630137
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54806,
+              "detection_recall": 0.9996352095721008,
+              "recall_wilson95": [
+                0.999436577416684,
+                0.9997638313816231
+              ],
+              "class_recall": 0.999544011965126
+            }
+          },
+          "fit_seconds": 2.0992175549999956,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.008431145643908084
+    },
+    "k32_rf16": {
+      "candidate": "k32_rf16",
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.1553823800004466,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.0628150460015604,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.975311221953097,
+          "attack_recall": 0.9995330497042648,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2627,
+              "detection_recall": 0.9988593155893536,
+              "recall_wilson95": [
+                0.9966514679334044,
+                0.9996119902228431
+              ],
+              "class_recall": 0.9965779467680609
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 122,
+              "detection_recall": 0.8356164383561644,
+              "recall_wilson95": [
+                0.767049425351417,
+                0.8869751735232548
+              ],
+              "class_recall": 0.8287671232876712
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 3.0049362150002707,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.000495949743759299
+    },
+    "k32_rf32": {
+      "candidate": "k32_rf32",
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.8109387700005755,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.0529594569998153,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9795817321474051,
+          "attack_recall": 0.9996714053474456,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2628,
+              "detection_recall": 0.9992395437262357,
+              "recall_wilson95": [
+                0.9972313746205962,
+                0.9997914306836361
+              ],
+              "class_recall": 0.9965779467680609
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 129,
+              "detection_recall": 0.8835616438356164,
+              "recall_wilson95": [
+                0.8214385534626897,
+                0.9260181309655066
+              ],
+              "class_recall": 0.8698630136986302
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 4.572707039000306,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.000495949743759299
+    },
+    "k32_extra16": {
+      "candidate": "k32_extra16",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.6882741729987174,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.06328233500062197,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.3967335136333022,
+          "attack_recall": 0.8790425789491889,
+          "fpr": 0.034385848900644736,
+          "false_positive_count": 208,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 144,
+              "detection_recall": 0.6545454545454545,
+              "recall_wilson95": [
+                0.589543219126014,
+                0.7142432213227626
+              ],
+              "class_recall": 0.6545454545454545
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 189,
+              "detection_recall": 0.07186311787072243,
+              "recall_wilson95": [
+                0.06260473402927329,
+                0.08237037733967902
+              ],
+              "class_recall": 0.07110266159695817
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 29,
+              "detection_recall": 0.19863013698630136,
+              "recall_wilson95": [
+                0.14200985199082766,
+                0.27070275310130365
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 50466,
+              "detection_recall": 0.9204756867179805,
+              "recall_wilson95": [
+                0.918181413984385,
+                0.9227110411693905
+              ],
+              "class_recall": 0.9125779739539635
+            }
+          },
+          "fit_seconds": 1.471446558000025,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.034551165481897836
+    },
+    "k32_extra32": {
+      "candidate": "k32_extra32",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9998799336813977,
+          "attack_recall": 1.0,
+          "fpr": 0.00033063316250619935,
+          "false_positive_count": 2,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.8044319239998003,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.041666168999654474,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.7369207129487767,
+          "attack_recall": 0.9818927051987133,
+          "fpr": 0.009257728550173582,
+          "false_positive_count": 56,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 156,
+              "detection_recall": 0.7090909090909091,
+              "recall_wilson95": [
+                0.6458957921250563,
+                0.7651093920115237
+              ],
+              "class_recall": 0.7090909090909091
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 1748,
+              "detection_recall": 0.664638783269962,
+              "recall_wilson95": [
+                0.6463667759925422,
+                0.6824305390849388
+              ],
+              "class_recall": 0.6634980988593155
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 56,
+              "detection_recall": 0.3835616438356164,
+              "recall_wilson95": [
+                0.3086331141071076,
+                0.4644603924057613
+              ],
+              "class_recall": 0.2191780821917808
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54815,
+              "detection_recall": 0.9997993652646554,
+              "recall_wilson95": [
+                0.999640735848887,
+                0.9998879613325538
+              ],
+              "class_recall": 0.9988873891949075
+            }
+          },
+          "fit_seconds": 2.568070606001129,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.009588361712679782
+    },
+    "k32_logistic": {
+      "candidate": "k32_logistic",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999819892366699,
+          "attack_recall": 1.0,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.5066747829987435,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.49675617968300895,
+          "attack_recall": 0.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 79,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                -3.469446951953614e-18,
+                0.04637121165392022
+              ],
+              "class_recall": 0.0
+            }
+          },
+          "fit_seconds": 0.046951611000622506,
+          "warnings": [],
+          "training_classes": [
+            "Benign"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8798373391930683,
+          "attack_recall": 0.9994292829718792,
+          "fpr": 0.0008265829062654984,
+          "false_positive_count": 5,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 220,
+              "detected": 220,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9828384838048654,
+                1.0
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2624,
+              "detection_recall": 0.9977186311787072,
+              "recall_wilson95": [
+                0.995031394942298,
+                0.9989540217699946
+              ],
+              "class_recall": 0.8996197718631179
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 119,
+              "detection_recall": 0.815068493150685,
+              "recall_wilson95": [
+                0.7443051817231334,
+                0.8696770947714565
+              ],
+              "class_recall": 0.815068493150685
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 20.63824306999959,
+          "warnings": [
+            "lbfgs failed to converge after 400 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=400).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+          ],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.000991899487518598
+    }
+  },
+  "middle": {
+    "k7_dt4": {
+      "candidate": "k7_dt4",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9995795671139334,
+          "attack_recall": 1.0,
+          "fpr": 0.001157598809326939,
+          "false_positive_count": 7,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.37085992799984524,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9599767708783928,
+          "attack_recall": 0.9411764705882353,
+          "fpr": 0.001157598809326939,
+          "false_positive_count": 7,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 64,
+              "detection_recall": 0.9411764705882353,
+              "recall_wilson95": [
+                0.8582831156689883,
+                0.9768892344603637
+              ],
+              "class_recall": 0.9411764705882353
+            }
+          },
+          "fit_seconds": 0.09523341999920376,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.7574269837762001,
+          "attack_recall": 0.9849055951310602,
+          "fpr": 0.003968910203406648,
+          "false_positive_count": 24,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 1881,
+              "detection_recall": 0.7146656534954408,
+              "recall_wilson95": [
+                0.6971107696400872,
+                0.7315948325950242
+              ],
+              "class_recall": 0.666033434650456
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 25,
+              "detection_recall": 0.17006802721088435,
+              "recall_wilson95": [
+                0.11793015070055998,
+                0.23901056865893358
+              ],
+              "class_recall": 0.047619047619047616
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.9568832929999189,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.00496113775425831
+    },
+    "k7_dt6": {
+      "candidate": "k7_dt6",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9990987452813131,
+          "attack_recall": 1.0,
+          "fpr": 0.002480568877129155,
+          "false_positive_count": 15,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.4343015690010361,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9737846982989604,
+          "attack_recall": 0.9411764705882353,
+          "fpr": 0.000496113775425831,
+          "false_positive_count": 3,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 64,
+              "detection_recall": 0.9411764705882353,
+              "recall_wilson95": [
+                0.8582831156689883,
+                0.9768892344603637
+              ],
+              "class_recall": 0.9411764705882353
+            }
+          },
+          "fit_seconds": 0.10038560499924642,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9544160930624145,
+          "attack_recall": 0.9981672314821218,
+          "fpr": 0.006284107822060526,
+          "false_positive_count": 38,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2542,
+              "detection_recall": 0.96580547112462,
+              "recall_wilson95": [
+                0.9581558369569302,
+                0.972097381344391
+              ],
+              "class_recall": 0.9114741641337386
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 131,
+              "detection_recall": 0.891156462585034,
+              "recall_wilson95": [
+                0.8305053717971194,
+                0.931884497003481
+              ],
+              "class_recall": 0.8639455782312925
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.0804202199997235,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.009095419216140235
+    },
+    "k7_dt10": {
+      "candidate": "k7_dt10",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999459394399774,
+          "attack_recall": 1.0,
+          "fpr": 0.0014883413262774929,
+          "false_positive_count": 9,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.4635479389999091,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9737846982989604,
+          "attack_recall": 0.9411764705882353,
+          "fpr": 0.000496113775425831,
+          "false_positive_count": 3,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 64,
+              "detection_recall": 0.9411764705882353,
+              "recall_wilson95": [
+                0.8582831156689883,
+                0.9768892344603637
+              ],
+              "class_recall": 0.9411764705882353
+            }
+          },
+          "fit_seconds": 0.11974654099867621,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9583246514287831,
+          "attack_recall": 0.9993775503146829,
+          "fpr": 0.005291880271208864,
+          "false_positive_count": 32,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2609,
+              "detection_recall": 0.9912613981762918,
+              "recall_wilson95": [
+                0.986920951704273,
+                0.9941699220833358
+              ],
+              "class_recall": 0.9422492401215805
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 134,
+              "detection_recall": 0.9115646258503401,
+              "recall_wilson95": [
+                0.8545768418578361,
+                0.9475898896627957
+              ],
+              "class_recall": 0.782312925170068
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.131568351000169,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.0071109641144369105
+    },
+    "k7_dt10leaf20": {
+      "candidate": "k7_dt10leaf20",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9993992998613415,
+          "attack_recall": 1.0,
+          "fpr": 0.00165371258475277,
+          "false_positive_count": 10,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.4286148620012682,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9963090187301455,
+          "attack_recall": 1.0,
+          "fpr": 0.000165371258475277,
+          "false_positive_count": 1,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.10408769300011045,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9555633977572067,
+          "attack_recall": 0.9994640016598658,
+          "fpr": 0.005787994046634695,
+          "false_positive_count": 35,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2606,
+              "detection_recall": 0.9901215805471124,
+              "recall_wilson95": [
+                0.9855647872068873,
+                0.9932497736484995
+              ],
+              "class_recall": 0.9414893617021277
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 142,
+              "detection_recall": 0.9659863945578231,
+              "recall_wilson95": [
+                0.9228527902356313,
+                0.9853855752050839
+              ],
+              "class_recall": 0.8367346938775511
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.123783507000553,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.007276335372912188
+    },
+    "k7_rf16": {
+      "candidate": "k7_rf16",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9995795671139334,
+          "attack_recall": 1.0,
+          "fpr": 0.001157598809326939,
+          "false_positive_count": 7,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.7357014560002426,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9846831682672318,
+          "attack_recall": 0.9411764705882353,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 64,
+              "detection_recall": 0.9411764705882353,
+              "recall_wilson95": [
+                0.8582831156689883,
+                0.9768892344603637
+              ],
+              "class_recall": 0.9411764705882353
+            }
+          },
+          "fit_seconds": 0.2083894709994638,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9759704836106133,
+          "attack_recall": 0.9993429697766097,
+          "fpr": 0.001157598809326939,
+          "false_positive_count": 7,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2610,
+              "detection_recall": 0.9916413373860182,
+              "recall_wilson95": [
+                0.9873760997710163,
+                0.9944735449939998
+              ],
+              "class_recall": 0.9433890577507599
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 131,
+              "detection_recall": 0.891156462585034,
+              "recall_wilson95": [
+                0.8305053717971194,
+                0.931884497003481
+              ],
+              "class_recall": 0.8639455782312925
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.8715885390010953,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.001819083843228047
+    },
+    "k7_rf32": {
+      "candidate": "k7_rf32",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9993391998661965,
+          "attack_recall": 1.0,
+          "fpr": 0.001819083843228047,
+          "false_positive_count": 11,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.3127706800005399,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.3536168020000332,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9769193130648773,
+          "attack_recall": 0.9995850335431219,
+          "fpr": 0.000826856292376385,
+          "false_positive_count": 5,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2618,
+              "detection_recall": 0.9946808510638298,
+              "recall_wilson95": [
+                0.9910910003789264,
+                0.9968288122053479
+              ],
+              "class_recall": 0.9441489361702128
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 137,
+              "detection_recall": 0.9319727891156463,
+              "recall_wilson95": [
+                0.879311162590429,
+                0.962632431650234
+              ],
+              "class_recall": 0.8707482993197279
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 3.4844079590002366,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.002480568877129155
+    },
+    "k7_extra16": {
+      "candidate": "k7_extra16",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9998799035368582,
+          "attack_recall": 1.0,
+          "fpr": 0.000330742516950554,
+          "false_positive_count": 2,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.32731229799901485,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.47677955296734315,
+          "attack_recall": 1.0,
+          "fpr": 0.23565404332726972,
+          "false_positive_count": 1425,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.14444323600037023,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.35567431329437466,
+          "attack_recall": 0.9416107614634484,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.01628831012114162
+              ],
+              "class_recall": 0.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.0014573937320238627
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.02546686335923254
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54459,
+              "detection_recall": 0.9933242134062927,
+              "recall_wilson95": [
+                0.9926071571848846,
+                0.9939721423362743
+              ],
+              "class_recall": 0.9933242134062927
+            }
+          },
+          "fit_seconds": 0.8716373959996417,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.23581941458574499
+    },
+    "k7_extra32": {
+      "candidate": "k7_extra32",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9998799035368582,
+          "attack_recall": 1.0,
+          "fpr": 0.000330742516950554,
+          "false_positive_count": 2,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.44960195099884004,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.5422337328237374,
+          "attack_recall": 1.0,
+          "fpr": 0.1258475276996858,
+          "false_positive_count": 761,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.23544659899926046,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.35567431329437466,
+          "attack_recall": 0.9416107614634484,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.01628831012114162
+              ],
+              "class_recall": 0.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.0014573937320238627
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.02546686335923254
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54459,
+              "detection_recall": 0.9933242134062927,
+              "recall_wilson95": [
+                0.9926071571848846,
+                0.9939721423362743
+              ],
+              "class_recall": 0.9933242134062927
+            }
+          },
+          "fit_seconds": 1.2222642920005455,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.12617827021663636
+    },
+    "k7_logistic": {
+      "candidate": "k7_logistic",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9980156156573265,
+          "attack_recall": 1.0,
+          "fpr": 0.005457251529684141,
+          "false_positive_count": 33,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.2886095080011728,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9786250594233834,
+          "attack_recall": 1.0,
+          "fpr": 0.000992227550851662,
+          "false_positive_count": 6,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.10905183399881935,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.8688592478682848,
+          "attack_recall": 0.9881907462480116,
+          "fpr": 0.01322970067802216,
+          "false_positive_count": 80,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 1980,
+              "detection_recall": 0.7522796352583586,
+              "recall_wilson95": [
+                0.7354277972536014,
+                0.7683961317448302
+              ],
+              "class_recall": 0.7344224924012158
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 116,
+              "detection_recall": 0.7891156462585034,
+              "recall_wilson95": [
+                0.716237839271382,
+                0.8472677159290618
+              ],
+              "class_recall": 0.6938775510204082
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 13.526083709000886,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k7",
+      "union_fpr": 0.015875640813626593
+    },
+    "k32_dt4": {
+      "candidate": "k32_dt4",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9989789487052669,
+          "attack_recall": 0.9996260004487995,
+          "fpr": 0.001984455101703324,
+          "false_positive_count": 12,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13364,
+              "detection_recall": 0.9996260004487995,
+              "recall_wilson95": [
+                0.9991247180312627,
+                0.9998402395012619
+              ],
+              "class_recall": 0.9996260004487995
+            }
+          },
+          "fit_seconds": 0.6163040609990276,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.1481945920004364,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.7783051902813358,
+          "attack_recall": 0.9944325333702192,
+          "fpr": 0.0029766826525549858,
+          "false_positive_count": 18,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 0.9827586206896551
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2450,
+              "detection_recall": 0.9308510638297872,
+              "recall_wilson95": [
+                0.9205173278282688,
+                0.939928960551583
+              ],
+              "class_recall": 0.8666413373860182
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 7,
+              "detection_recall": 0.047619047619047616,
+              "recall_wilson95": [
+                0.02325541742586521,
+                0.09502412561344042
+              ],
+              "class_recall": 0.047619047619047616
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.075205062999885,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.003968910203406648
+    },
+    "k32_dt6": {
+      "candidate": "k32_dt6",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999339499372774,
+          "attack_recall": 0.9996260004487995,
+          "fpr": 0.000992227550851662,
+          "false_positive_count": 6,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13364,
+              "detection_recall": 0.9996260004487995,
+              "recall_wilson95": [
+                0.9991247180312627,
+                0.9998402395012619
+              ],
+              "class_recall": 0.9996260004487995
+            }
+          },
+          "fit_seconds": 0.7631683420004265,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.1538884239998879,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9593827813482234,
+          "attack_recall": 0.9980289093298291,
+          "fpr": 0.007276335372912188,
+          "false_positive_count": 44,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 0.9827586206896551
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2550,
+              "detection_recall": 0.9688449848024316,
+              "recall_wilson95": [
+                0.9614940537366082,
+                0.9748293323839713
+              ],
+              "class_recall": 0.9209726443768997
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 115,
+              "detection_recall": 0.782312925170068,
+              "recall_wilson95": [
+                0.7088761679692757,
+                0.8413704329911575
+              ],
+              "class_recall": 0.782312925170068
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.0858595500012598,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.007276335372912188
+    },
+    "k32_dt10": {
+      "candidate": "k32_dt10",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9995197011579418,
+          "attack_recall": 0.9996260004487995,
+          "fpr": 0.000496113775425831,
+          "false_positive_count": 3,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13364,
+              "detection_recall": 0.9996260004487995,
+              "recall_wilson95": [
+                0.9991247180312627,
+                0.9998402395012619
+              ],
+              "class_recall": 0.9996260004487995
+            }
+          },
+          "fit_seconds": 0.9005660350012477,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.14116887199998018,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9703488628491412,
+          "attack_recall": 0.9995331627360122,
+          "fpr": 0.003803538944931371,
+          "false_positive_count": 23,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 0.9827586206896551
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2617,
+              "detection_recall": 0.9943009118541033,
+              "recall_wilson95": [
+                0.9906178458239245,
+                0.9965431957829425
+              ],
+              "class_recall": 0.9430091185410334
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 135,
+              "detection_recall": 0.9183673469387755,
+              "recall_wilson95": [
+                0.8627379865641998,
+                0.9526876991964424
+              ],
+              "class_recall": 0.9183673469387755
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.026372480999271,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.003803538944931371
+    },
+    "k32_dt10leaf20": {
+      "candidate": "k32_dt10leaf20",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9995194834833523,
+          "attack_recall": 1.0,
+          "fpr": 0.001322970067802216,
+          "false_positive_count": 8,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.8295846340006392,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.1689849510003114,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.969830959079566,
+          "attack_recall": 0.9992910989695,
+          "fpr": 0.003472796427980817,
+          "false_positive_count": 21,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2617,
+              "detection_recall": 0.9943009118541033,
+              "recall_wilson95": [
+                0.9906178458239245,
+                0.9965431957829425
+              ],
+              "class_recall": 0.9418693009118541
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 133,
+              "detection_recall": 0.9047619047619048,
+              "recall_wilson95": [
+                0.8464884969867619,
+                0.9424192802938594
+              ],
+              "class_recall": 0.9047619047619048
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54813,
+              "detection_recall": 0.999781121751026,
+              "recall_wilson95": [
+                0.999617427918234,
+                0.9998747835150202
+              ],
+              "class_recall": 0.999781121751026
+            }
+          },
+          "fit_seconds": 2.086483380999198,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.003638167686456094
+    },
+    "k32_rf16": {
+      "candidate": "k32_rf16",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9992790944124805,
+          "attack_recall": 1.0,
+          "fpr": 0.001984455101703324,
+          "false_positive_count": 12,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.0433218299986038,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9846831682672318,
+          "attack_recall": 0.9411764705882353,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 64,
+              "detection_recall": 0.9411764705882353,
+              "recall_wilson95": [
+                0.8582831156689883,
+                0.9768892344603637
+              ],
+              "class_recall": 0.9411764705882353
+            }
+          },
+          "fit_seconds": 0.25450544900013483,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9828302085426663,
+          "attack_recall": 0.9984092952486341,
+          "fpr": 0.001322970067802216,
+          "false_positive_count": 8,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2551,
+              "detection_recall": 0.9692249240121581,
+              "recall_wilson95": [
+                0.9619124480619362,
+                0.9751697090360506
+              ],
+              "class_recall": 0.9460486322188449
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 136,
+              "detection_recall": 0.9251700680272109,
+              "recall_wilson95": [
+                0.8709796447833864,
+                0.9577049952172663
+              ],
+              "class_recall": 0.9251700680272109
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.3359597799990297,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.002645940135604432
+    },
+    "k32_rf32": {
+      "candidate": "k32_rf32",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999038617974717,
+          "attack_recall": 1.0,
+          "fpr": 0.002645940135604432,
+          "false_positive_count": 16,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.1379025200003525,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.9846831682672318,
+          "attack_recall": 0.9411764705882353,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 64,
+              "detection_recall": 0.9411764705882353,
+              "recall_wilson95": [
+                0.8582831156689883,
+                0.9768892344603637
+              ],
+              "class_recall": 0.9411764705882353
+            }
+          },
+          "fit_seconds": 0.3880936269997619,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9747824774380002,
+          "attack_recall": 0.9981845217511585,
+          "fpr": 0.00330742516950554,
+          "false_positive_count": 20,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2537,
+              "detection_recall": 0.9639057750759878,
+              "recall_wilson95": [
+                0.9560769258080924,
+                0.9703824376061924
+              ],
+              "class_recall": 0.9468085106382979
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 137,
+              "detection_recall": 0.9319727891156463,
+              "recall_wilson95": [
+                0.879311162590429,
+                0.962632431650234
+              ],
+              "class_recall": 0.9183673469387755
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 5.029684090000956,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.003472796427980817
+    },
+    "k32_extra16": {
+      "candidate": "k32_extra16",
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.6851597639997635,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.6400868032464841,
+          "attack_recall": 1.0,
+          "fpr": 0.05093434761038532,
+          "false_positive_count": 308,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.2711094280002726,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.5356835071600173,
+          "attack_recall": 0.968618161698596,
+          "fpr": 0.015214155779725484,
+          "false_positive_count": 92,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 154,
+              "detection_recall": 0.6637931034482759,
+              "recall_wilson95": [
+                0.6007744692829868,
+                0.7214759118842256
+              ],
+              "class_recall": 0.6637931034482759
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 1028,
+              "detection_recall": 0.3905775075987842,
+              "recall_wilson95": [
+                0.37211108119971714,
+                0.40936287730698717
+              ],
+              "class_recall": 0.34080547112462006
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 16,
+              "detection_recall": 0.10884353741496598,
+              "recall_wilson95": [
+                0.068115502996519,
+                0.1694946282028806
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54823,
+              "detection_recall": 0.9999635202918377,
+              "recall_wilson95": [
+                0.999866987064968,
+                0.999989995891227
+              ],
+              "class_recall": 0.9933242134062927
+            }
+          },
+          "fit_seconds": 2.0405143200005114,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.05093434761038532
+    },
+    "k32_extra32": {
+      "candidate": "k32_extra32",
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13369,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127417660245,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.9177656349984318,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 0.6444559338196327,
+          "attack_recall": 1.0,
+          "fpr": 0.04911526376715727,
+          "false_positive_count": 297,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.31993843899908825,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.6753841450017075,
+          "attack_recall": 0.9774189086382185,
+          "fpr": 0.02480568877129155,
+          "false_positive_count": 150,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 158,
+              "detection_recall": 0.6810344827586207,
+              "recall_wilson95": [
+                0.6185294781648345,
+                0.737641995756821
+              ],
+              "class_recall": 0.6810344827586207
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 1481,
+              "detection_recall": 0.5626899696048632,
+              "recall_wilson95": [
+                0.5436610985151504,
+                0.5815361127570502
+              ],
+              "class_recall": 0.5113981762917933
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 66,
+              "detection_recall": 0.4489795918367347,
+              "recall_wilson95": [
+                0.37089308052749215,
+                0.5296647626724296
+              ],
+              "class_recall": 0.3401360544217687
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 0.9937437300501596
+            }
+          },
+          "fit_seconds": 3.9330151889989793,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.04911526376715727
+    },
+    "k32_logistic": {
+      "candidate": "k32_logistic",
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9985580579232549,
+          "attack_recall": 0.9996260004487995,
+          "fpr": 0.003142053911030263,
+          "false_positive_count": 19,
+          "benign_count": 6047,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13369,
+              "detected": 13364,
+              "detection_recall": 0.9996260004487995,
+              "recall_wilson95": [
+                0.9991247180312627,
+                0.9998402395012619
+              ],
+              "class_recall": 0.9996260004487995
+            }
+          },
+          "fit_seconds": 0.5083216969997011,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "MQTT attack"
+          ]
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 68,
+              "detected": 68,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9465286634799324,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.18175240500022483,
+          "warnings": [],
+          "training_classes": [
+            "Benign",
+            "Server SSH guess"
+          ]
+        },
+        "stage": {
+          "macro_f1": 0.9578009998706672,
+          "attack_recall": 0.9996887751573414,
+          "fpr": 0.004134281461881925,
+          "false_positive_count": 25,
+          "benign_count": 6047,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 232,
+              "detected": 232,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9837116898788583,
+                0.9999999999999998
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2632,
+              "detected": 2627,
+              "detection_recall": 0.9981003039513677,
+              "recall_wilson95": [
+                0.9955604524710909,
+                0.9991882989098487
+              ],
+              "class_recall": 0.9475683890577508
+            },
+            "Lateral movement": {
+              "n": 147,
+              "detected": 134,
+              "detection_recall": 0.9115646258503401,
+              "recall_wilson95": [
+                0.8545768418578361,
+                0.9475898896627957
+              ],
+              "class_recall": 0.9047619047619048
+            },
+            "Reconnaissance": {
+              "n": 54825,
+              "detected": 54825,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.999929937260783,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 31.83873998600029,
+          "warnings": [
+            "lbfgs failed to converge after 400 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=400).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+          ],
+          "training_classes": [
+            "Benign",
+            "Device PW guess",
+            "Exfiltration",
+            "Lateral movement",
+            "Reconnaissance"
+          ]
+        }
+      },
+      "feature_set": "k32",
+      "union_fpr": 0.004630395237307756
+    }
+  },
+  "late": {
+    "k7_dt4": {
+      "candidate": "k7_dt4",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.0446774740003093,
+          "estimated_c_bytes": 992,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1504.6758141081505
+        },
+        "guess": {
+          "macro_f1": 0.9935070716320716,
+          "attack_recall": 1.0,
+          "fpr": 0.00033063316250619935,
+          "false_positive_count": 2,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.312441745999422,
+          "estimated_c_bytes": 792,
+          "warnings": [],
+          "python_ns_per_benign_flow": 885.8369977605971
+        },
+        "stage": {
+          "macro_f1": 0.7791162536693594,
+          "attack_recall": 0.9803368843386829,
+          "fpr": 0.000991899487518598,
+          "false_positive_count": 6,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 1619,
+              "detection_recall": 0.6155893536121673,
+              "recall_wilson95": [
+                0.596842105467784,
+                0.6339994275196391
+              ],
+              "class_recall": 0.6140684410646388
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 20,
+              "detection_recall": 0.136986301369863,
+              "recall_wilson95": [
+                0.09045892771292127,
+                0.2021267102389642
+              ],
+              "class_recall": 0.136986301369863
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.564468116000171,
+          "estimated_c_bytes": 1408,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1310.9980161404042
+        }
+      },
+      "union_fpr": 0.000991899487518598,
+      "estimated_c_bytes": 3192,
+      "elapsed_seconds": 5.798893033999775
+    },
+    "k7_dt6": {
+      "candidate": "k7_dt6",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 6,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.180146448999949,
+          "estimated_c_bytes": 1512,
+          "warnings": [],
+          "python_ns_per_benign_flow": 732.0312448406362
+        },
+        "guess": {
+          "macro_f1": 0.9967328609865949,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.30202079599985154,
+          "estimated_c_bytes": 912,
+          "warnings": [],
+          "python_ns_per_benign_flow": 956.0595138488661
+        },
+        "stage": {
+          "macro_f1": 0.9710654792256641,
+          "attack_recall": 0.9989104869950194,
+          "fpr": 0.001487849231277897,
+          "false_positive_count": 9,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2586,
+              "detection_recall": 0.9832699619771863,
+              "recall_wilson95": [
+                0.9776164405907019,
+                0.9875137844981628
+              ],
+              "class_recall": 0.9832699619771863
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 127,
+              "detection_recall": 0.8698630136986302,
+              "recall_wilson95": [
+                0.8056814192377355,
+                0.9150803836037396
+              ],
+              "class_recall": 0.7945205479452054
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.07251942000039,
+          "estimated_c_bytes": 3200,
+          "warnings": [],
+          "python_ns_per_benign_flow": 751.8049263943034
+        }
+      },
+      "union_fpr": 0.001487849231277897,
+      "estimated_c_bytes": 5624,
+      "elapsed_seconds": 4.9329328849999
+    },
+    "k7_dt10": {
+      "candidate": "k7_dt10",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.7518276979999428,
+          "estimated_c_bytes": 2592,
+          "warnings": [],
+          "python_ns_per_benign_flow": 773.0079351795878
+        },
+        "guess": {
+          "macro_f1": 0.9967328609865949,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.11984929899972485,
+          "estimated_c_bytes": 912,
+          "warnings": [],
+          "python_ns_per_benign_flow": 595.6301868087575
+        },
+        "stage": {
+          "macro_f1": 0.9868739237486064,
+          "attack_recall": 0.9997578859988931,
+          "fpr": 0.000991899487518598,
+          "false_positive_count": 6,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2628,
+              "detection_recall": 0.9992395437262357,
+              "recall_wilson95": [
+                0.9972313746205962,
+                0.9997914306836361
+              ],
+              "class_recall": 0.9988593155893536
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 134,
+              "detection_recall": 0.9178082191780822,
+              "recall_wilson95": [
+                0.8618346176099954,
+                0.9523592707850044
+              ],
+              "class_recall": 0.910958904109589
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.9198247770000307,
+          "estimated_c_bytes": 9088,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1000.0598445082499
+        }
+      },
+      "union_fpr": 0.000991899487518598,
+      "estimated_c_bytes": 12592,
+      "elapsed_seconds": 3.740700641999865
+    },
+    "k7_dt10leaf20": {
+      "candidate": "k7_dt10leaf20",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 20
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999819892366699,
+          "attack_recall": 1.0,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.7745452210001531,
+          "estimated_c_bytes": 2232,
+          "warnings": [],
+          "python_ns_per_benign_flow": 700.400066182093
+        },
+        "guess": {
+          "macro_f1": 0.9810019020840225,
+          "attack_recall": 1.0,
+          "fpr": 0.000991899487518598,
+          "false_positive_count": 6,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.13858973600054014,
+          "estimated_c_bytes": 832,
+          "warnings": [],
+          "python_ns_per_benign_flow": 789.1823441502602
+        },
+        "stage": {
+          "macro_f1": 0.9873021513793105,
+          "attack_recall": 0.9998443552850028,
+          "fpr": 0.001983798975037196,
+          "false_positive_count": 12,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2626,
+              "detection_recall": 0.9984790874524715,
+              "recall_wilson95": [
+                0.996095718205781,
+                0.9994083928024815
+              ],
+              "class_recall": 0.9977186311787072
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 141,
+              "detection_recall": 0.9657534246575342,
+              "recall_wilson95": [
+                0.9223410974481728,
+                0.9852848765003513
+              ],
+              "class_recall": 0.958904109589041
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.191560674000357,
+          "estimated_c_bytes": 7616,
+          "warnings": [],
+          "python_ns_per_benign_flow": 879.3536120797373
+        }
+      },
+      "union_fpr": 0.003141015043808894,
+      "estimated_c_bytes": 10680,
+      "elapsed_seconds": 4.11935053399975
+    },
+    "k7_rf16": {
+      "candidate": "k7_rf16",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "rf",
+      "params": {
+        "n_estimators": 16,
+        "max_depth": 10,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.5456309750006767,
+          "estimated_c_bytes": 45392,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2569.3045132669067
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.32380831799946463,
+          "estimated_c_bytes": 9672,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1804.2845097750348
+        },
+        "stage": {
+          "macro_f1": 0.9851726018316593,
+          "attack_recall": 0.9996541228555617,
+          "fpr": 0.0008265829062654984,
+          "false_positive_count": 5,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2625,
+              "detection_recall": 0.9980988593155894,
+              "recall_wilson95": [
+                0.9955570824150456,
+                0.9991876814452322
+              ],
+              "class_recall": 0.9977186311787072
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 131,
+              "detection_recall": 0.8972602739726028,
+              "recall_wilson95": [
+                0.8374065198127761,
+                0.9367450462021417
+              ],
+              "class_recall": 0.8972602739726028
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 3.990916886999912,
+          "estimated_c_bytes": 164928,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2556.4506530637605
+        }
+      },
+      "union_fpr": 0.0008265829062654984,
+      "estimated_c_bytes": 219992,
+      "elapsed_seconds": 7.149533520000659
+    },
+    "k7_rf32": {
+      "candidate": "k7_rf32",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "rf",
+      "params": {
+        "n_estimators": 32,
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 3.1737086739994993,
+          "estimated_c_bytes": 104192,
+          "warnings": [],
+          "python_ns_per_benign_flow": 4759.751198643662
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.741783573000248,
+          "estimated_c_bytes": 17272,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2537.63233592837
+        },
+        "stage": {
+          "macro_f1": 0.9866636235812859,
+          "attack_recall": 0.9996887105700055,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2627,
+              "detection_recall": 0.9988593155893536,
+              "recall_wilson95": [
+                0.9966514679334044,
+                0.9996119902228431
+              ],
+              "class_recall": 0.9988593155893536
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 131,
+              "detection_recall": 0.8972602739726028,
+              "recall_wilson95": [
+                0.8374065198127761,
+                0.9367450462021417
+              ],
+              "class_recall": 0.8972602739726028
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 6.077286890999858,
+          "estimated_c_bytes": 441088,
+          "warnings": [],
+          "python_ns_per_benign_flow": 4413.991734116305
+        }
+      },
+      "union_fpr": 0.0006612663250123987,
+      "estimated_c_bytes": 562552,
+      "elapsed_seconds": 11.46171959000003
+    },
+    "k7_extra16": {
+      "candidate": "k7_extra16",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "extra",
+      "params": {
+        "n_estimators": 16,
+        "max_depth": 10,
+        "min_samples_leaf": 20
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9997598456125987,
+          "attack_recall": 1.0,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.5953171330002078,
+          "estimated_c_bytes": 13432,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2633.2818646791125
+        },
+        "guess": {
+          "macro_f1": 0.492320022871677,
+          "attack_recall": 1.0,
+          "fpr": 0.21573813853529508,
+          "false_positive_count": 1305,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.235255863999555,
+          "estimated_c_bytes": 4392,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2038.0226484150992
+        },
+        "stage": {
+          "macro_f1": 0.35432053651966877,
+          "attack_recall": 0.9396444382955175,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.017009537756058457
+              ],
+              "class_recall": 0.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                1.0842021724855044e-19,
+                0.0014585003997977662
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.025636822084672516
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54334,
+              "detection_recall": 0.9910261554736803,
+              "recall_wilson95": [
+                0.9902016508635504,
+                0.9917818560637385
+              ],
+              "class_recall": 0.9910261554736803
+            }
+          },
+          "fit_seconds": 1.506204864999745,
+          "estimated_c_bytes": 12288,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3331.1539099731176
+        }
+      },
+      "union_fpr": 0.21606877169780128,
+      "estimated_c_bytes": 30112,
+      "elapsed_seconds": 3.8991752789988823
+    },
+    "k7_extra32": {
+      "candidate": "k7_extra32",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "extra",
+      "params": {
+        "n_estimators": 32,
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9997598456125987,
+          "attack_recall": 1.0,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.9608192020004935,
+          "estimated_c_bytes": 47152,
+          "warnings": [],
+          "python_ns_per_benign_flow": 4040.5063648025493
+        },
+        "guess": {
+          "macro_f1": 0.6000870416712001,
+          "attack_recall": 1.0,
+          "fpr": 0.07984790874524715,
+          "false_positive_count": 483,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.35836066500087327,
+          "estimated_c_bytes": 13832,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3195.1598609692155
+        },
+        "stage": {
+          "macro_f1": 0.3548882884579903,
+          "attack_recall": 0.9404745434421693,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.017009537756058457
+              ],
+              "class_recall": 0.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                1.0842021724855044e-19,
+                0.0014585003997977662
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                0.0,
+                0.025636822084672516
+              ],
+              "class_recall": 0.0
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54382,
+              "detection_recall": 0.9919016525006383,
+              "recall_wilson95": [
+                0.9911162065117215,
+                0.992618171792281
+              ],
+              "class_recall": 0.9919016525006383
+            }
+          },
+          "fit_seconds": 2.579309614999147,
+          "estimated_c_bytes": 48128,
+          "warnings": [],
+          "python_ns_per_benign_flow": 4369.202512954871
+        }
+      },
+      "union_fpr": 0.08034385848900645,
+      "estimated_c_bytes": 109112,
+      "elapsed_seconds": 5.630497774000105
+    },
+    "k7_logistic": {
+      "candidate": "k7_logistic",
+      "feature_set": "k7",
+      "features": [
+        "Flow Pkts/s",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Pkt Len Max",
+        "SYN Flag Cnt",
+        "w60_flows",
+        "w60_dports"
+      ],
+      "kind": "lr",
+      "params": {
+        "C": 1.0,
+        "max_iter": 400
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9995797107841411,
+          "attack_recall": 0.9999252056843679,
+          "fpr": 0.000991899487518598,
+          "false_positive_count": 6,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13369,
+              "detection_recall": 0.9999252056843679,
+              "recall_wilson95": [
+                0.9995764207365164,
+                0.9999867968447086
+              ],
+              "class_recall": 0.9999252056843679
+            }
+          },
+          "fit_seconds": 0.6982769850001205,
+          "estimated_c_bytes": 688,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1373.4205655358235
+        },
+        "guess": {
+          "macro_f1": 0.9810019020840225,
+          "attack_recall": 1.0,
+          "fpr": 0.000991899487518598,
+          "false_positive_count": 6,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.19844347800062678,
+          "estimated_c_bytes": 688,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1771.835675081733
+        },
+        "stage": {
+          "macro_f1": 0.8701501770136261,
+          "attack_recall": 0.9988240177089098,
+          "fpr": 0.008431145643908084,
+          "false_positive_count": 51,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2623,
+              "detection_recall": 0.9973384030418251,
+              "recall_wilson95": [
+                0.9945159493810708,
+                0.9987101201832368
+              ],
+              "class_recall": 0.9460076045627377
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 85,
+              "detection_recall": 0.5821917808219178,
+              "recall_wilson95": [
+                0.5010880861123264,
+                0.6590812034080014
+              ],
+              "class_recall": 0.5547945205479452
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 0.999981760478605
+            }
+          },
+          "fit_seconds": 49.191102666000006,
+          "estimated_c_bytes": 944,
+          "warnings": [
+            "lbfgs failed to converge after 400 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=400).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+          ],
+          "python_ns_per_benign_flow": 1614.5143000870933
+        }
+      },
+      "union_fpr": 0.008927095387667384,
+      "estimated_c_bytes": 2320,
+      "elapsed_seconds": 51.68091463100063
+    },
+    "k32_dt4": {
+      "candidate": "k32_dt4",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.6389888810008415,
+          "estimated_c_bytes": 872,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1116.5508348208973
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.3478483540002344,
+          "estimated_c_bytes": 752,
+          "warnings": [],
+          "python_ns_per_benign_flow": 933.4668542940036
+        },
+        "stage": {
+          "macro_f1": 0.8335668526124931,
+          "attack_recall": 0.9988931931377975,
+          "fpr": 0.08877500413291453,
+          "false_positive_count": 537,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 0.990990990990991
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2587,
+              "detection_recall": 0.9836501901140684,
+              "recall_wilson95": [
+                0.9780505121021642,
+                0.9878390601346855
+              ],
+              "class_recall": 0.9319391634980989
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 136,
+              "detection_recall": 0.9315068493150684,
+              "recall_wilson95": [
+                0.8785152243518355,
+                0.9623735456298854
+              ],
+              "class_recall": 0.9315068493150684
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54815,
+              "detection_recall": 0.9997993652646554,
+              "recall_wilson95": [
+                0.999640735848887,
+                0.9998879613325538
+              ],
+              "class_recall": 0.9996352095721008
+            }
+          },
+          "fit_seconds": 4.481379129998459,
+          "estimated_c_bytes": 1408,
+          "warnings": [],
+          "python_ns_per_benign_flow": 928.2974045878063
+        }
+      },
+      "union_fpr": 0.08877500413291453,
+      "estimated_c_bytes": 3032,
+      "elapsed_seconds": 7.701074254999185
+    },
+    "k32_dt6": {
+      "candidate": "k32_dt6",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 6,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.1271010319997004,
+          "estimated_c_bytes": 1192,
+          "warnings": [],
+          "python_ns_per_benign_flow": 794.2831873738273
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.38565969800038147,
+          "estimated_c_bytes": 792,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1430.5116547341318
+        },
+        "stage": {
+          "macro_f1": 0.9015323878384761,
+          "attack_recall": 0.9987375484228003,
+          "fpr": 0.007439246156389486,
+          "false_positive_count": 45,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 0.990990990990991
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2586,
+              "detection_recall": 0.9832699619771863,
+              "recall_wilson95": [
+                0.9776164405907019,
+                0.9875137844981628
+              ],
+              "class_recall": 0.9311787072243346
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 121,
+              "detection_recall": 0.8287671232876712,
+              "recall_wilson95": [
+                0.7594352323863226,
+                0.8812419256949885
+              ],
+              "class_recall": 0.8287671232876712
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54822,
+              "detection_recall": 0.9999270419144202,
+              "recall_wilson95": [
+                0.9998124049194264,
+                0.9999716276711186
+              ],
+              "class_recall": 0.9999270419144202
+            }
+          },
+          "fit_seconds": 3.3833360349999566,
+          "estimated_c_bytes": 3136,
+          "warnings": [],
+          "python_ns_per_benign_flow": 787.3612167049456
+        }
+      },
+      "union_fpr": 0.007439246156389486,
+      "estimated_c_bytes": 5120,
+      "elapsed_seconds": 7.246242007999172
+    },
+    "k32_dt10": {
+      "candidate": "k32_dt10",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.367698599000505,
+          "estimated_c_bytes": 1792,
+          "warnings": [],
+          "python_ns_per_benign_flow": 844.9079183942482
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.2666104899999482,
+          "estimated_c_bytes": 792,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1281.2230121228279
+        },
+        "stage": {
+          "macro_f1": 0.976243571125193,
+          "attack_recall": 0.9995503597122302,
+          "fpr": 0.004298231112580592,
+          "false_positive_count": 26,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 0.990990990990991
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2622,
+              "detection_recall": 0.996958174904943,
+              "recall_wilson95": [
+                0.9940088695930319,
+                0.9984578528232909
+              ],
+              "class_recall": 0.9958174904942966
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 128,
+              "detection_recall": 0.8767123287671232,
+              "recall_wilson95": [
+                0.8135354705804955,
+                0.9205737730543401
+              ],
+              "class_recall": 0.8698630136986302
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 4.30040401900078,
+          "estimated_c_bytes": 8320,
+          "warnings": [],
+          "python_ns_per_benign_flow": 902.8016200526927
+        }
+      },
+      "union_fpr": 0.004298231112580592,
+      "estimated_c_bytes": 10904,
+      "elapsed_seconds": 8.191201155999806
+    },
+    "k32_dt10leaf20": {
+      "candidate": "k32_dt10leaf20",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "dt",
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 20
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.999819892366699,
+          "attack_recall": 1.0,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.7966876930004219,
+          "estimated_c_bytes": 1512,
+          "warnings": [],
+          "python_ns_per_benign_flow": 935.779302234233
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.33896520199959923,
+          "estimated_c_bytes": 792,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1132.492808580395
+        },
+        "stage": {
+          "macro_f1": 0.9785428210019838,
+          "attack_recall": 0.9996541228555617,
+          "fpr": 0.004132914531327492,
+          "false_positive_count": 25,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 0.990990990990991
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2626,
+              "detection_recall": 0.9984790874524715,
+              "recall_wilson95": [
+                0.996095718205781,
+                0.9994083928024815
+              ],
+              "class_recall": 0.9965779467680609
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 133,
+              "detection_recall": 0.910958904109589,
+              "recall_wilson95": [
+                0.8536207190922483,
+                0.9472257285093907
+              ],
+              "class_recall": 0.9041095890410958
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54823,
+              "detection_recall": 0.9999452814358151,
+              "recall_wilson95": [
+                0.9998391184978745,
+                0.999981390579685
+              ],
+              "class_recall": 0.9997628862218655
+            }
+          },
+          "fit_seconds": 3.625265122000201,
+          "estimated_c_bytes": 6720,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1989.0585221073984
+        }
+      },
+      "union_fpr": 0.004463547693833692,
+      "estimated_c_bytes": 9024,
+      "elapsed_seconds": 6.998396602999492
+    },
+    "k32_rf16": {
+      "candidate": "k32_rf16",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "rf",
+      "params": {
+        "n_estimators": 16,
+        "max_depth": 10,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 2.19368997499987,
+          "estimated_c_bytes": 38112,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3062.740783493394
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.5110843979982747,
+          "estimated_c_bytes": 6552,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3576.6123326024435
+        },
+        "stage": {
+          "macro_f1": 0.991304701655832,
+          "attack_recall": 0.999809767570559,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2627,
+              "detection_recall": 0.9988593155893536,
+              "recall_wilson95": [
+                0.9966514679334044,
+                0.9996119902228431
+              ],
+              "class_recall": 0.9988593155893536
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 138,
+              "detection_recall": 0.9452054794520548,
+              "recall_wilson95": [
+                0.8956073281741989,
+                0.9719763233942434
+              ],
+              "class_recall": 0.9452054794520548
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 6.167606553000951,
+          "estimated_c_bytes": 153088,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3336.513473391124
+        }
+      },
+      "union_fpr": 0.0008265829062654984,
+      "estimated_c_bytes": 197752,
+      "elapsed_seconds": 10.901361684000221
+    },
+    "k32_rf32": {
+      "candidate": "k32_rf32",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "rf",
+      "params": {
+        "n_estimators": 32,
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9999399695585474,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 5.277038834999985,
+          "estimated_c_bytes": 74072,
+          "warnings": [],
+          "python_ns_per_benign_flow": 4638.765581140348
+        },
+        "guess": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.7376755409986799,
+          "estimated_c_bytes": 13392,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2945.376425821746
+        },
+        "stage": {
+          "macro_f1": 0.9920022034947202,
+          "attack_recall": 0.9998443552850028,
+          "fpr": 0.0008265829062654984,
+          "false_positive_count": 5,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2627,
+              "detection_recall": 0.9988593155893536,
+              "recall_wilson95": [
+                0.9966514679334044,
+                0.9996119902228431
+              ],
+              "class_recall": 0.9988593155893536
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 140,
+              "detection_recall": 0.958904109589041,
+              "recall_wilson95": [
+                0.9132470514593009,
+                0.9810314816958626
+              ],
+              "class_recall": 0.952054794520548
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 9.73165310999866,
+          "estimated_c_bytes": 381760,
+          "warnings": [],
+          "python_ns_per_benign_flow": 4581.166804451713
+        }
+      },
+      "union_fpr": 0.0008265829062654984,
+      "estimated_c_bytes": 469224,
+      "elapsed_seconds": 17.376067334000254
+    },
+    "k32_extra16": {
+      "candidate": "k32_extra16",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "extra",
+      "params": {
+        "n_estimators": 16,
+        "max_depth": 10,
+        "min_samples_leaf": 20
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9998799336813977,
+          "attack_recall": 1.0,
+          "fpr": 0.00033063316250619935,
+          "false_positive_count": 2,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.8103938460008067,
+          "estimated_c_bytes": 22632,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2689.3990740474974
+        },
+        "guess": {
+          "macro_f1": 0.6351436062606474,
+          "attack_recall": 1.0,
+          "fpr": 0.059183336088609685,
+          "false_positive_count": 358,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.2638818630002788,
+          "estimated_c_bytes": 8432,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1934.35195871791
+        },
+        "stage": {
+          "macro_f1": 0.4461576615817016,
+          "attack_recall": 0.9504530990592142,
+          "fpr": 0.0011572160687716977,
+          "false_positive_count": 7,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 147,
+              "detection_recall": 0.6621621621621622,
+              "recall_wilson95": [
+                0.5976567921698287,
+                0.7211509253146929
+              ],
+              "class_recall": 0.6621621621621622
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 0,
+              "detection_recall": 0.0,
+              "recall_wilson95": [
+                1.0842021724855044e-19,
+                0.0014585003997977662
+              ],
+              "class_recall": 0.0
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 24,
+              "detection_recall": 0.1643835616438356,
+              "recall_wilson95": [
+                0.11302482647674514,
+                0.23295057464858296
+              ],
+              "class_recall": 0.0410958904109589
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54788,
+              "detection_recall": 0.9993068981869916,
+              "recall_wilson95": [
+                0.9990488693362257,
+                0.9994949626958137
+              ],
+              "class_recall": 0.9910991135592602
+            }
+          },
+          "fit_seconds": 2.3592918559988902,
+          "estimated_c_bytes": 34752,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2035.9773516506123
+        }
+      },
+      "union_fpr": 0.059513969251115885,
+      "estimated_c_bytes": 65816,
+      "elapsed_seconds": 4.686037759000101
+    },
+    "k32_extra32": {
+      "candidate": "k32_extra32",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "extra",
+      "params": {
+        "n_estimators": 32,
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 1.0,
+          "attack_recall": 1.0,
+          "fpr": 0.0,
+          "false_positive_count": 0,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 1.290339003000554,
+          "estimated_c_bytes": 73352,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3219.2739295460237
+        },
+        "guess": {
+          "macro_f1": 0.6602791466526483,
+          "attack_recall": 1.0,
+          "fpr": 0.048272441725905106,
+          "false_positive_count": 292,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.3065640650002024,
+          "estimated_c_bytes": 20672,
+          "warnings": [],
+          "python_ns_per_benign_flow": 2345.579269429768
+        },
+        "stage": {
+          "macro_f1": 0.5970019283046187,
+          "attack_recall": 0.9513350857775318,
+          "fpr": 0.000991899487518598,
+          "false_positive_count": 6,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 147,
+              "detection_recall": 0.6621621621621622,
+              "recall_wilson95": [
+                0.5976567921698287,
+                0.7211509253146929
+              ],
+              "class_recall": 0.6621621621621622
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 25,
+              "detection_recall": 0.009505703422053232,
+              "recall_wilson95": [
+                0.006446958948615989,
+                0.013995220150805397
+              ],
+              "class_recall": 0.009125475285171103
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 41,
+              "detection_recall": 0.2808219178082192,
+              "recall_wilson95": [
+                0.21426608392212146,
+                0.35861581069033777
+              ],
+              "class_recall": 0.23972602739726026
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54797,
+              "detection_recall": 0.9994710538795462,
+              "recall_wilson95": [
+                0.9992404491312132,
+                0.9996316712839599
+              ],
+              "class_recall": 0.9994710538795462
+            }
+          },
+          "fit_seconds": 4.124148638000406,
+          "estimated_c_bytes": 155712,
+          "warnings": [],
+          "python_ns_per_benign_flow": 3928.7652503386903
+        }
+      },
+      "union_fpr": 0.048437758307158206,
+      "estimated_c_bytes": 249736,
+      "elapsed_seconds": 6.855488062999939
+    },
+    "k32_logistic": {
+      "candidate": "k32_logistic",
+      "feature_set": "k32",
+      "features": [
+        "Flow Duration",
+        "Tot Fwd Pkts",
+        "Tot Bwd Pkts",
+        "TotLen Fwd Pkts",
+        "TotLen Bwd Pkts",
+        "Fwd Pkt Len Max",
+        "Fwd Pkt Len Min",
+        "Fwd Pkt Len Mean",
+        "Bwd Pkt Len Max",
+        "Bwd Pkt Len Min",
+        "Bwd Pkt Len Mean",
+        "Flow Byts/s",
+        "Flow Pkts/s",
+        "Flow IAT Mean",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Min",
+        "Bwd IAT Min",
+        "Fwd Header Len",
+        "Bwd Header Len",
+        "Pkt Len Min",
+        "Pkt Len Max",
+        "Pkt Len Mean",
+        "FIN Flag Cnt",
+        "SYN Flag Cnt",
+        "RST Flag Cnt",
+        "PSH Flag Cnt",
+        "ACK Flag Cnt",
+        "w10_flows",
+        "w60_flows",
+        "w60_dports",
+        "w60_dsts"
+      ],
+      "kind": "lr",
+      "params": {
+        "C": 1.0,
+        "max_iter": 400
+      },
+      "heads": {
+        "flood": {
+          "macro_f1": 0.9997598456125987,
+          "attack_recall": 1.0,
+          "fpr": 0.0006612663250123987,
+          "false_positive_count": 4,
+          "benign_count": 6049,
+          "attack_classes": {
+            "MQTT attack": {
+              "n": 13370,
+              "detected": 13370,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9997127632451362,
+                0.9999999999999999
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.7489105379991088,
+          "estimated_c_bytes": 1288,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1870.9294097489592
+        },
+        "guess": {
+          "macro_f1": 0.9967328609865949,
+          "attack_recall": 1.0,
+          "fpr": 0.00016531658125309968,
+          "false_positive_count": 1,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Server SSH guess": {
+              "n": 77,
+              "detected": 77,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9524815747175684,
+                1.0
+              ],
+              "class_recall": 1.0
+            }
+          },
+          "fit_seconds": 0.18365805800021917,
+          "estimated_c_bytes": 1288,
+          "warnings": [],
+          "python_ns_per_benign_flow": 1624.853363987371
+        },
+        "stage": {
+          "macro_f1": 0.967738473402755,
+          "attack_recall": 0.9997060044272275,
+          "fpr": 0.000495949743759299,
+          "false_positive_count": 3,
+          "benign_count": 6049,
+          "attack_classes": {
+            "Device PW guess": {
+              "n": 222,
+              "detected": 222,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9829904622439417,
+                1.0000000000000002
+              ],
+              "class_recall": 1.0
+            },
+            "Exfiltration": {
+              "n": 2630,
+              "detected": 2624,
+              "detection_recall": 0.9977186311787072,
+              "recall_wilson95": [
+                0.995031394942298,
+                0.9989540217699946
+              ],
+              "class_recall": 0.9851711026615969
+            },
+            "Lateral movement": {
+              "n": 146,
+              "detected": 135,
+              "detection_recall": 0.9246575342465754,
+              "recall_wilson95": [
+                0.8701296491414394,
+                0.957411680046921
+              ],
+              "class_recall": 0.9178082191780822
+            },
+            "Reconnaissance": {
+              "n": 54826,
+              "detected": 54826,
+              "detection_recall": 1.0,
+              "recall_wilson95": [
+                0.9999299385386045,
+                1.0
+              ],
+              "class_recall": 0.9997446467004706
+            }
+          },
+          "fit_seconds": 41.12811825400058,
+          "estimated_c_bytes": 2344,
+          "warnings": [
+            "lbfgs failed to converge after 400 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=400).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+          ],
+          "python_ns_per_benign_flow": 1963.6278723682453
+        }
+      },
+      "union_fpr": 0.000991899487518598,
+      "estimated_c_bytes": 4920,
+      "elapsed_seconds": 43.22151641099845
+    }
+  }
+}

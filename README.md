@@ -1,5 +1,24 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
+## Physical-camera prototype on this branch
+
+`physical-camera-nids` now includes a [local operator console](deploy/dashboard/README.md)
+with two **real decoded camera streams**, native OpenWrt flow inference, and explicit human approval
+for a receiver-specific TCP 554 block/unblock with a 5–600 second kernel timeout.
+T1/admin targets cannot be blocked through this console. Predictions never apply firewall actions automatically.
+
+The [18-candidate model study](experiments/model_selection/REPORT.md) selected a 7-input hybrid
+(ExtraTrees Flood, DT10 Guess, DT10 Stage), after a real-camera diagnostic rejected v2's Guess head. Its public-test union benign FPR
+was 84/12,958 (0.648%), compared with the original baseline's reported 1.94%.
+That public test was already exposed and the development protocol changed after a failed first candidate;
+this is **not independent attack validation**. Real benign camera traffic still produces some raw flags.
+Client-edge ingress plus camera-origin post-NAT egress restores complete camera flows; earlier ingress-only observations are superseded.
+[Integration evidence and limitations](deploy/dashboard/VALIDATION.md) distinguish model scores,
+actual video continuity, capture drops and manually approved response tests.
+
+The sections below retain the original main baseline and tier-response design. The new prototype uses
+`deploy/runtime/models/`; the existing `c/models/` remains the original fallback.
+
 A network intrusion detection system small enough to run on a clinic's router
 (OpenWrt, 1 vCPU, 128 MB RAM). Three small decision trees, named by behavior, check every flow
 (about 3.7 KB of C code in total); the device tier only decides the response.
