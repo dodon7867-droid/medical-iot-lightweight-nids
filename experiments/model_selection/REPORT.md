@@ -5,7 +5,7 @@
 - Origin Skill: experiment-agent (ARS-Codex)
 - Origin Mode: run
 - Origin Date: 2026-12-04 KST
-- Verification Status: 계산·C 일치·OpenWrt 실행 검증 완료, 독립 공격 일반화 미검증
+- Verification Status: 계산·C 일치·OpenWrt 실행 검증 완료; camera-B 재부팅 중단, 독립 공격 일반화 미검증
 - Version Label: model_study_v3
 
 기준 main은 `ed558134339f3b040e3189030dc677e5df36f4a2`다. 이 비교의 선택 모델은
@@ -164,3 +164,14 @@ python -m venv .venv-study
 개인 정상 개발 CSV이며 저장소에 배포하지 않는다. 공개 fallback 스크립트의 별도 재현에서
 배포 C SHA256이 동일함을 확인했다. 새 데이터에 대한 독립 검증 계획은
 그 데이터를 열어보기 전에 별도로 고정해야 한다. 로컬 출력 폴더는 저장소 밖에 둔다.
+
+## 최종 main 갱신 검토
+
+최종 원격 확인은 `7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4`다.
+`6806f8d`의 lab-A K=100 재학습과 `7f7fbd9`의 모델 선택 노트북을 병합했다.
+새 main 로그의 공개 test union FPR은 K=100에서 3.00%, 노트북의 후속 선택은 2.76%다.
+이 보고서의 1.94% 기준은 최초 main의 MedSec-only 모델이며 최신 main 점수라고 부르지 않는다.
+노트북은 lab-A 정상 구간에 맞춰 더 작은 DT를 선택했지만 해당 선택의 C 재배포는 아직 안 했다고 명시한다.
+lab-A 원본 Flow가 이 작업 환경에 없어 그 모델을 재학습하거나 물리 카메라 v3보다 낫다고 판정하지 않았다.
+RunB 공격 자료도 열지 않았다. 각 도메인의 숫자를 독립 일반화 순위로 합치지 않는다.
+main의 `c/models/` 및 경고 설정을 보존하고 물리 콘솔의 모델·경고 설정은 별도 경로로 고정했다.

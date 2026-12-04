@@ -1,0 +1,31 @@
+{
+  "status": "interrupted_by_host_reboot",
+  "passed": false,
+  "requested_seconds": 1800,
+  "observed_seconds": 1451.676293849945,
+  "saved_samples": 289,
+  "last_counts": {
+    "flows": 29,
+    "raw_flags": 1,
+    "alerts": 0
+  },
+  "issues": [
+    {
+      "at": 1796335347.5612068,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796335871.0319693,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796335891.7135992,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796335896.8147044,
+      "kind": "firewall_readback_error"
+    }
+  ],
+  "meaning": "Incomplete camera-B; no acceptance claim and no model retuning"
+}

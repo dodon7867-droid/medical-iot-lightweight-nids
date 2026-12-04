@@ -49,7 +49,17 @@ class Firewall:
             # for every two-second readback. It never retries a mutation.
             self.control_directory=tempfile.TemporaryDirectory(prefix='medsec-ssh-')
             control=str(Path(self.control_directory.name)/'mux')
-            self.ssh[-1:-1]=['-o','ControlMaster=auto','-o','ControlPersist=30','-o',f'ControlPath={control}']
+            self.ssh[-1:-1]=['-o','ControlMaster=no','-o','ControlPersist=30','-o',f'ControlPath={control}']
+
+    def ensure_transport(self):
+        if self.control_directory is None:return
+        if (Path(self.control_directory.name)/'mux').exists():return
+        master=[v.replace('ControlMaster=no','ControlMaster=yes') for v in self.ssh[:-1]]
+        # Start the master independently: a daemon inheriting a PIPE can keep
+        # communicate() waiting after a successful remote command has exited.
+        result=subprocess.run(master+['-M','-N','-f',self.ssh[-1]],
+                              stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=8)
+        if result.returncode:raise RuntimeError('SSH transport preparation failed')
 
     def close_transport(self):
         if self.control_directory is None:return
@@ -64,6 +74,7 @@ class Firewall:
     def remote(self,script,retry_read=False):
         for attempt in range(2 if retry_read else 1):
             try:
+                self.ensure_transport()
                 result=subprocess.run(self.ssh+['sh -s'],input=script,text=True,capture_output=True,timeout=12)
                 if not result.returncode:return result.stdout
                 failure={'returncode':result.returncode,'stderr':result.stderr[:2048]}

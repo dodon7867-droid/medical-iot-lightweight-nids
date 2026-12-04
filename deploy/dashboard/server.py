@@ -79,10 +79,11 @@ class Console:
         self.block_error=None
         self.last_firewall_refresh=0
         self.videos={role:VideoStream(role,port,self.state) for role,port in [('admin',18554),('remote',18555)]} if video else {}
-        self.manifest=json.loads((ROOT/'deploy/runtime/models/meta.json').read_text())
-        self.model_id=hashlib.sha256((ROOT/'deploy/runtime/models/model_bundle.c').read_bytes()).hexdigest()
+        model_directory=Path(os.environ.get('MEDSEC_MODEL_DIR',ROOT/'deploy/runtime/models'))
+        self.manifest=json.loads((model_directory/'meta.json').read_text())
+        self.model_id=hashlib.sha256((model_directory/'model_bundle.c').read_bytes()).hexdigest()
         self.manifest['bundle_sha256']=self.model_id
-        self.config_id=hashlib.sha256((ROOT/'deploy/runtime/alert_config.json').read_bytes()).hexdigest()[:16]
+        self.config_id=hashlib.sha256(Path(os.environ.get('MEDSEC_ALERT_CONFIG',ROOT/'deploy/runtime/alert_config.json')).read_bytes()).hexdigest()[:16]
         if command:
             self.worker_status='starting'
             start_command=command['start'] if isinstance(command,dict) else command

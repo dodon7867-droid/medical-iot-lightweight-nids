@@ -145,8 +145,12 @@ static void event(const char *type,unsigned long long row,const char *src,const 
     puts("]}");
 }
 int main(int argc,char **argv) {
-    if(argc==2 && !strcmp(argv[1],"--replay")) replay=1;
-    else if(argc!=1) {fputs("usage: detector [--replay]\n",stderr);return 2;}
+    int response_jsonl=0;
+    for(int a=1;a<argc;a++) {
+        if(!strcmp(argv[a],"--replay")) replay=1;
+        else if(!strcmp(argv[a],"--response-jsonl")) response_jsonl=1;
+        else {fputs("usage: detector [--replay] [--response-jsonl]\n",stderr);return 2;}
+    }
     char line[MAX_LINE],*fields[MAX_FIELDS];
     if(!fgets(line,sizeof(line),stdin)) return 2;
     int columns=split(line,fields),feature_indices[NIDS_N_FEATURES],time_columns[MAX_FIELDS],n_time=0;
@@ -167,7 +171,7 @@ int main(int argc,char **argv) {
     setvbuf(stdout,NULL,_IOLBF,0);
     fprintf(stderr,"Native detector: features=%d streak=%d group=%d/%ds sources=%d config=%s mode=%s\n",
             NIDS_N_FEATURES,ALERT_STREAK_K,ALERT_GROUP_M,ALERT_WINDOW_SECONDS,MAX_SOURCES,ALERT_CONFIG_ID,replay?"replay":"live-arrival-time");
-    printf("{\"type\":\"health\",\"status\":\"ready\",\"features\":%d,\"config_id\":\"%s\",\"model_id\":\"%s\"}\n",NIDS_N_FEATURES,ALERT_CONFIG_ID,MODEL_BUNDLE_ID);
+    if(!response_jsonl) printf("{\"type\":\"health\",\"status\":\"ready\",\"features\":%d,\"config_id\":\"%s\",\"model_id\":\"%s\"}\n",NIDS_N_FEATURES,ALERT_CONFIG_ID,MODEL_BUNDLE_ID);
     while(fgets(line,sizeof(line),stdin)) {
         if(!strchr(line,'\n') && !feof(stdin)) {invalid++;while(fgets(line,sizeof(line),stdin) && !strchr(line,'\n')) {} continue;}
         if(split(line,fields)!=columns) {invalid++;continue;}
@@ -195,13 +199,26 @@ int main(int argc,char **argv) {
         NidsPrediction pred[NIDS_N_HEADS];
         if(nids_predict_all(x,NIDS_N_FEATURES,pred)) return 2;
         int64_t decision=replay?timestamp:realtime_us(),second=decision/1000000;
-        if(second<watermark) {invalid++;continue;}
+        if(second<watermark && !response_jsonl) {invalid++;continue;}
         watermark=second;
-        Source *state=source_state(ntohl(src.s_addr),second);
         int which=0;
         /* Existing alert priority: stage > flood > guess. */
         const int order[3]={1,0,2};
         for(int j=0;j<3;j++) {int candidate=behavior(nids_class_name(order[j],pred[order[j]].class_id));if(candidate) which=candidate;}
+        if(response_jsonl) {
+            /* Raw one-row/one-behavior contract: response module owns filtering.
+             * Preserve Benign and order; never forward our duplicate alert rows
+             * or connection-count signal to the module's independent rule. */
+            printf("{\"ts\":%lld,\"src\":\"%s\",\"dst\":\"%s\",\"dport\":%u,\"proto\":%u,\"label\":",
+                   (long long)second,fields[src_i],fields[dst_i],dport,proto);
+            json_string(which==3?"Recon":behaviors[which]);printf(",\"why\":{");
+            for(int f=0;f<NIDS_N_FEATURES && f<8;f++) {
+                if(f) putchar(',');
+                json_string(nids_feature_names[f]);printf(":%.9g",x[f]);
+            }
+            puts("}}");rows++;continue;
+        }
+        Source *state=source_state(ntohl(src.s_addr),second);
         int raw=which!=0,service=allowed(ntohl(src.s_addr),ntohl(dst.s_addr),dport,proto);
         if(raw && !service) {if(state->streak<1000000) state->streak++;} else state->streak=0;
         int hit=0;unsigned count=0;

@@ -53,13 +53,28 @@ class DetectorTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
 
-    def invoke(self,rows,header=HEADER):
+    def invoke(self,rows,header=HEADER,args=None):
         text=io.StringIO()
         writer=csv.DictWriter(text,fieldnames=header,extrasaction='ignore',lineterminator='\n')
         writer.writeheader();writer.writerows(rows)
-        result=subprocess.run([str(self.folder/'detector'),'--replay'],input=text.getvalue(),text=True,capture_output=True)
+        result=subprocess.run([str(self.folder/'detector'),'--replay']+(args or []),input=text.getvalue(),text=True,capture_output=True)
         records=[json.loads(line) for line in result.stdout.splitlines()]
         return result,records
+
+    def test_response_stream_preserves_benign_order_and_has_no_duplicate_alerts(self):
+        rows=[row(0,1),row(1,0),row(2,2),row(3,1),row(4,1),row(5,1)]
+        result,records=self.invoke(rows,args=['--response-jsonl'])
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(len(records),len(rows))
+        self.assertEqual([r['label'] for r in records],['Recon','Benign','Exfiltration','Recon','Recon','Recon'])
+        self.assertEqual([r['ts'] for r in records],[1700000000+i for i in range(6)])
+        self.assertTrue(all(set(r)=={'ts','src','dst','dport','proto','label','why'} for r in records))
+        self.assertEqual(records[2]['why'],{'Test signal':2})
+
+    def test_response_stream_does_not_reorder_or_discard_older_timestamps(self):
+        result,records=self.invoke([row(i) for i in (2,2,1,3)],args=['--response-jsonl'])
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual([r['ts'] for r in records],[1700000002,1700000002,1700000001,1700000003])
 
     def test_native_filter_matches_batch_streak_group_and_allowlist(self):
         rows=[row(0),row(1),row(2),row(3),row(4,0),row(5),row(6),row(7),row(8,2)]

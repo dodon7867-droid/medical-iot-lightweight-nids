@@ -141,3 +141,12 @@ JSONL은 10MiB를 넘으면 한 개 이전 파일로 순환하며, 재시작 시
 다시 연결하면 세션 인증도 재확인하며, 서버 재시작으로 만료된 세션은 보기 전용으로 돌아간다.
 `CAPTURE_BUFFER_MIB`는 `build.sh`에서 인터페이스별 1~16MiB로 지정할 수 있다. 현재 기본값은
 비교 실험 결과에 따라 [VALIDATION.md](VALIDATION.md)에 기록한다. 버퍼 확대로 무손실을 보장하지 않는다.
+
+## 팀 확정 모델 경로
+
+위 기본 경로는 기존 v3 비교 실험용이다. WBS 9 팀 확정 K=100 모델은
+`deploy/integration/validate_headers.sh /private/input.bin`으로 빌드한 뒤
+`deploy/integration/run_console.sh --demo`로 실행한다. 모델 디렉터리·경고 설정·바이너리를 함께 바꾸며
+health 해시가 다르면 영상을 시작하지 않는다. main의 새 2회/1분 설정과 비교 실험의 3회/30분 설정을 혼합하지 않는다.
+WBS 8 자동 대응 서비스를 대신 설치하지 않는다. [전체 계약과 남은 차이](../../docs/WBS_ALIGNMENT.md)를 확인한다.
+읽기 전용 경로 확인: `python3 deploy/physical-camera/check_path.py` (네 단계 PASS와 VM 경유 RTSP 응답).

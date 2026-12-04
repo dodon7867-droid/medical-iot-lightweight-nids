@@ -1,5 +1,14 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
+## WBS 2.1 integration on this branch
+
+Physical-camera changes remain on **physical-camera-nids**; no changes are pushed to main and no PR is merged into main by this task.
+The team integration uses the frozen **main K=100 headers** through [deploy/integration](deploy/integration/README.md).
+The 18-candidate/v3 study below is a separate experiment, not the team's final-model replacement.
+See [WBS roles and contracts](docs/WBS_ALIGNMENT.md) and the executed [results notebook](notebooks/results_overview.ipynb).
+Operational video/HITL tests passed; the capture session had packet loss and is not qualified as lossless capture.
+The supplied response/profile ZIP still needs final filtering and physical-device mapping before automatic response installation.
+
 ## Physical-camera prototype on this branch
 
 `physical-camera-nids` now includes a [local operator console](deploy/dashboard/README.md)

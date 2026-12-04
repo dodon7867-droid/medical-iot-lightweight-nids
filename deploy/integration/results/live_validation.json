@@ -1,0 +1,62 @@
+{
+  "passed": false,
+  "meaning": "fixed-model operational transport and HITL checks; not an independent attack test",
+  "steps": {
+    "transport_soak": 0,
+    "native_review": 0,
+    "block_ttl": 0,
+    "resources": 0,
+    "stop": 0
+  },
+  "model_bundle_sha256": "82c2e5315954c4f1e61b7b6ed35703a9211c4f066f29be4953be7e0040be5696",
+  "soak_seconds": 600,
+  "soak_issues": 0,
+  "native_connection_count": 10,
+  "native_alert_delay_s": 121.230919,
+  "native_block_frames_delta": {
+    "admin": 146,
+    "remote": 0
+  },
+  "manual_and_ttl_recovery": true,
+  "resources": {
+    "extractor": {
+      "rss_max_bytes": 19005440,
+      "cpu_percent_one_core": 7.451300765202564
+    },
+    "detector": {
+      "rss_max_bytes": 614400,
+      "cpu_percent_one_core": 0.007255404834666567
+    }
+  },
+  "monitor_stop_continuity": {
+    "admin": {
+      "frames_delta": 236,
+      "reconnects_delta": 0
+    },
+    "remote": {
+      "frames_delta": 236,
+      "reconnects_delta": 0
+    }
+  },
+  "source_report_sha256": {
+    "soak_report": "7ea07a13b5bce52d63350a010309ca4c2559ca7a16a44680f9dbae55c6538dd6",
+    "native_report": "4d05337a58bf3408c6af36eaa71b09578ed602c96475b07eb84e15b0715dd33e",
+    "block_report": "b414c627b2b788fc3c6bc9cbaf91ca931cacd5e681cce5194cf6e5702694038c",
+    "resource_report": "1387d25a6593b35e544340301bca365ef4c5687cb83790fa06905ad66fadf325"
+  },
+  "operational_checks_passed": true,
+  "capture_quality_qualified": false,
+  "capture_quality": {
+    "capture_drops_per_handle": [
+      361,
+      66,
+      240,
+      647
+    ],
+    "capture_drops_total": 1314,
+    "late_discarded": 231,
+    "scope": "whole native session, camera and context traffic; not just resource sample or the 600-second cohort",
+    "meaning": "loss observed; do not claim lossless capture or independent attack accuracy"
+  },
+  "resource_sample_seconds": 137.82828426361084
+}

@@ -29,6 +29,21 @@ class FakeFirewall:
 
 
 class ConsoleTests(unittest.TestCase):
+    def test_team_model_configuration_cannot_accept_experimental_health(self):
+        import hashlib
+        root=Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as state:
+            with patch.dict('os.environ',{'MEDSEC_MODEL_DIR':str(root/'deploy/integration/models'),
+                                        'MEDSEC_ALERT_CONFIG':str(root/'configs/alert_config.json')}):
+                app=Console(state,'192.168.219.184',firewall=FakeFirewall(),video=False)
+            try:
+                self.assertEqual(app.manifest['upstream_commit'],'7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4')
+                self.assertEqual(app.config_id,hashlib.sha256((root/'configs/alert_config.json').read_bytes()).hexdigest()[:16])
+                experimental=hashlib.sha256((root/'deploy/runtime/models/model_bundle.c').read_bytes()).hexdigest()
+                with self.assertRaises(ValueError):
+                    app.ingest({'type':'health','status':'ready','features':7,'model_id':experimental,'config_id':app.config_id})
+            finally:app.close()
+
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.fw=FakeFirewall()
