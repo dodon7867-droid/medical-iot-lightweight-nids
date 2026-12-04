@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph clients["전용 클라이언트 VM"]
+    normal["정상 사용자 VM<br/>10.0.40.10<br/>저장된 정상 계정으로 인증"]
+    trial["시험 사용자 VM<br/>203.0.113.50<br/>직접 입력한 ID/PW만 사용"]
+  end
+  router["OpenWrt VM<br/>IP 차단 검사 + RTSP 인증 중계<br/>카메라 TCP 554 → gateway 8554"]
+  camera["실제 물리 카메라<br/>192.168.219.184:554<br/>ID/PW의 Digest 인증 판정"]
+  ui["한 화면 대시보드<br/>정상 영상 / 시험 영상<br/>로그·경보 / 접근 시험 터미널"]
+  logs["OpenWrt 원본 인증 로그<br/>events.jsonl<br/>challenge / 성공 / 실제 실패"]
+  ml["인증 로그 ML<br/>OneClassSVM<br/>실패 3회/60초 + 이상 판정"]
+  decode["WSL 영상 수신기<br/>VM 경유 실제 RTSP 디코딩"]
+  normal <-->|"인증·영상"| router
+  trial <--> router
+  router <--> camera
+  router -.->|"① 실제 응답 관측"| logs
+  logs -.-> ml
+  ml -.-> ui
+  ui -.->|"② 경보 검토 → 운영자 승인 → IP 차단"| router
+  normal --> decode
+  trial --> decode
+  decode -->|"③ 인증·열람 권한 확인 후 영상 표시"| ui
+  classDef base fill:#f7f9fc,stroke:#a7b6c5,color:#183047
+  class ui base
+  classDef data fill:#edf4fc,stroke:#a7b6c5,color:#183047
+  class trial,router,camera,decode data
+  classDef log fill:#edf8f7,stroke:#a7b6c5,color:#183047
+  class logs,ml log
+  classDef control fill:#fff4e9,stroke:#a7b6c5,color:#183047
+  classDef danger fill:#fceef0,stroke:#a7b6c5,color:#183047
+  classDef success fill:#edf8f2,stroke:#a7b6c5,color:#183047
+  class normal success

@@ -57,3 +57,5 @@ cd ../dashboard
 기존 Flow 수집의 drop/late discard 한계와 과거 관측은 [이전 검증](../dashboard/VALIDATION.md)을 참고한다. 인증 중계 추가 후 과거 무손실 측정을 그대로 재사용하지 않는다. 다중 사용자 서비스, 원격 TLS 인증, 영속 감사 저장과 의료 현장 배포는 추가 검증이 필요하다.
 
 화면 새로고침·정상 영상 재연결·운영자 세션 복구는 [오류 복구 안내](RECOVERY_GUIDE.md)를 따른다.
+
+현재 구현의 [전체 구성도·아키텍처·토폴로지·인증 및 복구 흐름도](../../docs/architecture/README.md)를 함께 참고한다.

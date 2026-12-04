@@ -1,0 +1,26 @@
+flowchart TB
+  browser["Windows 브라우저<br/>운영자 / 시험 화면"]
+  backend["WSL 관제 서버<br/>127.0.0.1:8765"]
+  receiver["WSL 디코더·인증 시험<br/>localhost:18554 / 18555"]
+  admin["정상 VM<br/>eth0: 10.0.40.10<br/>eth1: 10.0.70.15:8554"]
+  trial["시험 VM<br/>eth0: 203.0.113.50<br/>eth1: 10.0.80.15:8554"]
+  router["OpenWrt VM<br/>eth0: 10.0.40.1<br/>eth1: 203.0.113.1<br/><br/>원래 카메라 TCP 554 요청<br/>→ 인증 gateway :8554<br/><br/>nftables IP 차단<br/>eth6: 10.0.60.15/24"]
+  nat["QEMU user NAT<br/>10.0.60.2<br/>호스트 네트워크 경유"]
+  camera["물리 카메라<br/>192.168.219.184<br/>RTSP TCP 554"]
+  browser <-->|"HTTP"| backend
+  backend <-->|"관리: localhost:2223 → eth5 SSH :22 (DHCP)"| router
+  receiver <-->|"18554 → 8554"| admin
+  receiver <-->|"18555 → 8554"| trial
+  admin <-->|"admin 링크"| router
+  trial <-->|"가상 WAN"| router
+  router <--> nat
+  nat <--> camera
+  classDef base fill:#f7f9fc,stroke:#a7b6c5,color:#183047
+  class browser,backend,nat base
+  classDef data fill:#edf4fc,stroke:#a7b6c5,color:#183047
+  class receiver,trial,router,camera data
+  classDef log fill:#edf8f7,stroke:#a7b6c5,color:#183047
+  classDef control fill:#fff4e9,stroke:#a7b6c5,color:#183047
+  classDef danger fill:#fceef0,stroke:#a7b6c5,color:#183047
+  classDef success fill:#edf8f2,stroke:#a7b6c5,color:#183047
+  class admin success
