@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 
 class VideoStream:
-    def __init__(self,role,port,state):
+    def __init__(self,role,port,state,credentials=None):
         self.role,self.port,self.state=role,port,Path(state)
         self.lock=threading.Lock()
         self.stop_event=threading.Event()
@@ -19,6 +19,8 @@ class VideoStream:
         self.last_frame=0.0
         self.status='connecting'
         self.reconnects=0
+        self.credentials=credentials
+        if role=='remote' and credentials is None:self.status='awaiting_credentials'
         self.thread=threading.Thread(target=self.run,name=f'video-{role}',daemon=True)
 
     def start(self):self.thread.start()
@@ -31,7 +33,8 @@ class VideoStream:
             return
         av.logging.set_level(av.logging.PANIC)
         try:
-            credentials=json.loads((self.state/'rtsp_credentials.json').read_text())
+            if self.credentials is None and self.role!='admin':return
+            credentials=self.credentials if self.credentials is not None else json.loads((self.state/'rtsp_credentials.json').read_text())
             user=quote(credentials['username'],safe='')
             password=quote(credentials['password'],safe='')
             url=f'rtsp://{user}:{password}@127.0.0.1:{self.port}/ch0_0.h264'
@@ -51,6 +54,7 @@ class VideoStream:
                         self.packets+=1
                         self.encoded_bytes+=packet.size
                     for frame in packet.decode():
+                        if self.stop_event.is_set():break
                         moment=time.time()
                         with self.lock:
                             self.frames+=1
@@ -61,7 +65,8 @@ class VideoStream:
                             image.thumbnail((640,360))
                             buffer=io.BytesIO()
                             image.save(buffer,format='JPEG',quality=72)
-                            with self.lock:self.jpeg=buffer.getvalue()
+                            with self.lock:
+                                if not self.stop_event.is_set():self.jpeg=buffer.getvalue()
                             last_jpeg=moment
             except Exception:
                 # FFmpeg exceptions can include a credential-bearing URL: never log their text.
@@ -85,6 +90,11 @@ class VideoStream:
     def image(self):
         with self.lock:return self.jpeg
 
-    def close(self):
+    def clear(self,status='awaiting_credentials'):
+        with self.lock:self.jpeg=None;self.last_frame=0;self.status=status
+
+    def close(self,clear=False):
         self.stop_event.set()
+        if clear:self.clear()
         if self.thread.ident is not None:self.thread.join(timeout=9)
+        self.credentials=None

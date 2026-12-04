@@ -28,7 +28,8 @@ def run(state,camera):
     lock=(state/'console/run.lock').open('a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     env=os.environ|{'STATE_DIR':str(state),'CAMERA_IP':camera}
-    streams={role:VideoStream(role,port,state) for role,port in [('admin',18554),('remote',18555)]}
+    credentials=json.loads((state/'rtsp_credentials.json').read_text())
+    streams={role:VideoStream(role,port,state,credentials=credentials) for role,port in [('admin',18554),('remote',18555)]}
     process=None;folder=None
     try:
         process=subprocess.Popen(['bash',str(Path(__file__).with_name('nat_capture.sh'))],

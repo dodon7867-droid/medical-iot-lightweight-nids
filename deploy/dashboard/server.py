@@ -46,6 +46,7 @@ class Console:
         self.session=secrets.token_urlsafe(32)
         self.ticket=secrets.token_urlsafe(32)
         self.ticket_used=False
+        self.test_csrf=secrets.token_urlsafe(32)
         fd=os.open(self.output/'session_token',os.O_CREAT|os.O_TRUNC|os.O_WRONLY,0o600)
         os.fchmod(fd,0o600)
         with os.fdopen(fd,'w') as target:target.write(self.token)
@@ -84,6 +85,10 @@ class Console:
         self.model_id=hashlib.sha256((model_directory/'model_bundle.c').read_bytes()).hexdigest()
         self.manifest['bundle_sha256']=self.model_id
         self.config_id=hashlib.sha256(Path(os.environ.get('MEDSEC_ALERT_CONFIG',ROOT/'deploy/runtime/alert_config.json')).read_bytes()).hexdigest()[:16]
+        self.auth=None
+        if video and os.environ.get('MEDSEC_AUTH_MODE')=='1':
+            from auth_session import AuthSession
+            self.auth=AuthSession(self)
         if command:
             self.worker_status='starting'
             start_command=command['start'] if isinstance(command,dict) else command
@@ -91,7 +96,8 @@ class Console:
             threading.Thread(target=self.ingest_worker,daemon=True).start()
             threading.Thread(target=self.start_videos_after_capture,daemon=True).start()
         else:
-            for stream in self.videos.values():stream.start()
+            for role,stream in self.videos.items():
+                if role=='admin':stream.start()
         threading.Thread(target=self.refresh_worker,daemon=True).start()
 
     def ingest_worker(self):
@@ -107,7 +113,8 @@ class Console:
 
     def start_videos_after_capture(self):
         if self.ready_event.wait(timeout=30) and not self.stop_event.is_set():
-            for stream in self.videos.values():stream.start()
+            if self.auth and not self.auth.ready.wait(30):return
+            if 'admin' in self.videos:self.videos['admin'].start()
 
     def ingest(self,event):
         import ipaddress
@@ -211,7 +218,11 @@ class Console:
                     self.block_error=None
                     event['status']='blocked' if action=='block' else 'released'
                 self.log_action(action,event_id,'success',reason.strip(),actor)
-                return {'ok':True,'status':event['status'],'blocks':list(self.blocks_cache)}
+                result={'ok':True,'status':event['status'],'blocks':list(self.blocks_cache)}
+            if self.auth and action in ('block','unblock'):
+                try:self.auth.on_action(action,target)
+                except Exception:self.auth.line('조치는 적용됐으나 OpenWrt 조치 로그 전송을 확인하지 못했습니다.','error')
+            return result
 
     def refresh_firewall(self):
         with self.lock:generation=self.firewall_generation
@@ -260,10 +271,12 @@ class Console:
                     'events':events,'verdicts':list(self.verdicts),'audit':list(self.audit),
                     'blocks':list(self.blocks_cache),'firewall_error':firewall_error,
                     'last_firewall_check_at':self.last_firewall_refresh,
-                    'videos':{k:v.snapshot() for k,v in self.videos.items()},'model':self.manifest}
+                    'videos':{k:v.snapshot() for k,v in self.videos.items()},'model':self.manifest,
+                    'auth':self.auth.snapshot() if self.auth else {'enabled':False}}
 
     def close(self):
         self.stop_event.set()
+        if self.auth:self.auth.close()
         if self.worker and self.worker.poll() is None:
             self.worker.terminate()
             try:self.worker.wait(timeout=7)
@@ -303,12 +316,22 @@ class Handler(BaseHTTPRequestHandler):
             return bool(value and token_matches(value.value,self.app.session))
         except Exception:return False
 
+    def trial_authenticated(self):
+        from http.cookies import SimpleCookie
+        try:
+            cookie=SimpleCookie(self.headers.get('Cookie',''));item=cookie.get('medsec_trial')
+            return bool(item and self.app.auth and self.app.auth.cookie_valid(item.value))
+        except Exception:return False
+
     def send(self,status,body,kind='application/json'):
         if not isinstance(body,bytes):body=json.dumps(body,ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header('Content-Type',kind)
         self.send_header('Content-Length',str(len(body)))
         self.send_header('Cache-Control','no-store')
+        if getattr(self,'trial_cookie',None):
+            self.send_header('Set-Cookie',f'medsec_trial={self.trial_cookie}; Path=/; HttpOnly; SameSite=Strict')
+            self.trial_cookie=None
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'")
         self.end_headers()
@@ -331,14 +354,31 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Referrer-Policy','no-referrer')
             self.end_headers()
             return
-        if path=='/api/bootstrap':return self.send(200,{'csrf':self.app.csrf if self.authenticated() else None,'authenticated':self.authenticated()})
+        if path=='/api/bootstrap':return self.send(200,{'csrf':self.app.csrf if self.authenticated() else None,'authenticated':self.authenticated(),
+                                                     'test_csrf':self.app.test_csrf,'trial_authenticated':self.trial_authenticated()})
         if path=='/api/state':return self.send(200,self.app.snapshot())
+        if path=='/api/auth/logs.jsonl':
+            if not (self.authenticated() or token_matches(self.headers.get('X-Operator-Token',''),self.app.token)):
+                return self.send(403,{'error':'로그 추출은 운영자 인증이 필요합니다.'})
+            if not self.app.auth:return self.send(503,{'error':'인증 로그 수집이 활성화되지 않았습니다.'})
+            try:
+                raw=self.app.firewall.remote('tail -c 2097152 /tmp/medsec-auth/events.jsonl',retry_read=True)
+                fields={'version','id','boot','ts_us','mono_ms','src','sport','dst','dport','proto','method','username','authorization_present','status','result','drop_packets_delta'}
+                rows=[]
+                for line in raw.splitlines():
+                    try:row=json.loads(line)
+                    except ValueError:continue
+                    if isinstance(row,dict) and row.get('version')==1:rows.append({k:v for k,v in row.items() if k in fields})
+                data=('\n'.join(json.dumps(row,ensure_ascii=False) for row in rows)+'\n').encode()
+                return self.send(200,data,'application/x-ndjson; charset=utf-8')
+            except Exception:return self.send(503,{'error':'OpenWrt 원본 로그를 추출할 수 없습니다.'})
         if path.startswith('/api/video/') and path.endswith('.jpg'):
             role=path.rsplit('/',1)[1][:-4]
             if role not in self.app.videos:return self.send(404,{'error':'Unknown receiver'})
-            image=self.app.videos[role].image()
+            allowed=self.authenticated() if role=='admin' else bool(self.app.auth and self.app.auth.authorized and (self.authenticated() or self.trial_authenticated()))
+            image=self.app.videos[role].image() if allowed else None
             if image:return self.send(200,image,'image/jpeg')
-            placeholder=b'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#101b2b"/><text x="320" y="180" text-anchor="middle" fill="#8fa6ba" font-size="22">Connecting video...</text></svg>'
+            placeholder=b'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#000"/></svg>'
             return self.send(200,placeholder,'image/svg+xml')
         files={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/styles.css':('styles.css','text/css; charset=utf-8')}
         if path in files:
@@ -347,7 +387,12 @@ class Handler(BaseHTTPRequestHandler):
         return self.send(404,{'error':'Not found'})
 
     def do_POST(self):
-        if not self.trusted(post=True):return self.send(403,{'error':'조치 인증을 확인할 수 없습니다.'})
+        if not self.trusted():return self.send(403,{'error':'허용되지 않은 요청입니다.'})
+        path=urlsplit(self.path).path
+        if path=='/api/test/login':
+            if not (token_matches(self.headers.get('X-Test-Token',''),self.app.test_csrf) or self.trusted(post=True)):
+                return self.send(403,{'error':'시험 세션 토큰을 확인할 수 없습니다.'})
+        elif not self.trusted(post=True):return self.send(403,{'error':'조치 인증을 확인할 수 없습니다.'})
         if self.headers.get('Content-Type','').split(';')[0]!='application/json' or self.headers.get('Transfer-Encoding'):
             return self.send(415,{'error':'JSON 요청만 허용됩니다.'})
         try:
@@ -356,7 +401,10 @@ class Handler(BaseHTTPRequestHandler):
             body=json.loads(self.rfile.read(length))
             if not isinstance(body,dict):raise ValueError('Object required')
             path=urlsplit(self.path).path
-            if path=='/api/demo-event':result=self.app.demo_event()
+            if path=='/api/test/login':
+                if not self.app.auth:return self.send(503,{'error':'OpenWrt 인증 중계기가 활성화되지 않았습니다.'})
+                result,self.trial_cookie=self.app.auth.submit(body)
+            elif path=='/api/demo-event':result=self.app.demo_event()
             elif path=='/api/action':
                 actor='local-api' if token_matches(self.headers.get('X-Operator-Token',''),self.app.token) else 'local-browser'
                 result=self.app.action(body,actor)

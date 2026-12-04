@@ -25,6 +25,8 @@ def run(state):
             if all(v['live'] for v in snapshot['videos'].values()):return snapshot
             time.sleep(1)
         raise AssertionError('Video streams not live')
+    if api('/api/state').get('auth',{}).get('enabled'):
+        raise SystemExit('Use deploy/auth/validate_live.py for explicit-auth camera acceptance.')
     output=state/'results'/time.strftime('native-review-%Y%m%dT%H%M%SZ',time.gmtime())
     output.mkdir(mode=0o700,parents=True)
     report={'started_at':time.time(),'requests':[],'meaning':'benign connection burst; no authentication-failure inference'}

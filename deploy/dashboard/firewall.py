@@ -9,7 +9,7 @@ import threading
 import time
 
 TABLE='medsec_hitl'
-SIGNATURE='MedSec local HITL v1'
+SIGNATURE='MedSec local HITL auth v2'
 
 
 class PolicyError(ValueError):
@@ -103,8 +103,12 @@ class Firewall:
             raise PolicyError('이름이 같은 다른 방화벽 테이블이 있어 중단했습니다.')
         definition=next((x['set'] for x in data if x.get('set',{}).get('name')=='blocked_connections'),{})
         chain=next((x['chain'] for x in data if x.get('chain',{}).get('name')=='forward'),{})
+        clients=next((x['set'] for x in data if x.get('set',{}).get('name')=='blocked_clients'),{})
+        hooks={x['chain'].get('hook'):x['chain'].get('prio') for x in data if 'chain' in x}
         if (definition.get('type')!=['ipv4_addr','ipv4_addr','inet_service'] or
-                'timeout' not in definition.get('flags',[]) or chain.get('hook')!='forward' or chain.get('prio')!=-10):
+                'timeout' not in definition.get('flags',[]) or chain.get('hook')!='forward' or chain.get('prio')!=-10 or
+                clients.get('type')!='ipv4_addr' or 'timeout' not in clients.get('flags',[]) or
+                any(hooks.get(h)!=p for h,p in [('prerouting',-110),('input',-10),('output',-10)])):
             raise PolicyError('방화벽 테이블 구조가 예상과 다릅니다.')
         return data
 
@@ -115,9 +119,16 @@ class Firewall:
         self.remote(f'''nft -f - <<'NFT'
 add table inet {TABLE} {{ comment "{SIGNATURE}"; }}
 add set inet {TABLE} blocked_connections {{ type ipv4_addr . ipv4_addr . inet_service; flags timeout; timeout 5m; size 64; }}
+add set inet {TABLE} blocked_clients {{ type ipv4_addr; flags timeout; timeout 5m; size 64; }}
 add chain inet {TABLE} forward {{ type filter hook forward priority -10; policy accept; }}
+add chain inet {TABLE} prerouting {{ type filter hook prerouting priority -110; policy accept; }}
+add chain inet {TABLE} input {{ type filter hook input priority -10; policy accept; }}
+add chain inet {TABLE} output {{ type filter hook output priority -10; policy accept; }}
 add rule inet {TABLE} forward ip saddr . ip daddr . tcp dport @blocked_connections counter drop
 add rule inet {TABLE} forward ip daddr . ip saddr . tcp sport @blocked_connections counter drop
+add rule inet {TABLE} prerouting ip saddr . ip daddr . tcp dport @blocked_connections counter drop
+add rule inet {TABLE} input ip saddr @blocked_clients tcp dport 8554 counter drop
+add rule inet {TABLE} output ip daddr @blocked_clients tcp sport 8554 counter drop
 NFT
 ''')
         if self.snapshot() is None:
@@ -142,22 +153,50 @@ NFT
                                    'expires_s':element.get('expires'),'timeout_s':element.get('timeout')})
             return result
 
+    def drop_counters(self):
+        with self.lock:
+            data=self.snapshot()
+            if data is None:return 0
+            return sum(part['counter'].get('packets',0) for item in data for part in item.get('rule',{}).get('expr',[]) if 'counter' in part)
+
+    @staticmethod
+    def client_elements(data):
+        values=set()
+        for item in data or []:
+            definition=item.get('set',{})
+            if definition.get('name')!='blocked_clients':continue
+            for entry in definition.get('elem',[]):
+                element=entry.get('elem',entry) if isinstance(entry,dict) else entry
+                value=element.get('val',element) if isinstance(element,dict) else element
+                if isinstance(value,str):values.add(value)
+        return values
+
     def apply(self,event,action,ttl=300):
         src,dst,ttl=self.policy.validate(event,ttl)
         with self.lock:
             self.ensure()
-            existing=any(b['src']==src and b['dst']==dst and b['dport']==554 for b in self.blocks())
+            connections=self.blocks();clients=self.client_elements(self.snapshot())
+            connection_exists=any(b['src']==src and b['dst']==dst and b['dport']==554 for b in connections)
+            existing=connection_exists or src in clients
             if action=='block' and existing:
                 raise PolicyError('이미 차단된 연결입니다. 해제 후 새 차단 시간을 승인하세요.')
             if action=='block':
-                self.remote(f'nft add element inet {TABLE} blocked_connections {{ {src} . {dst} . 554 timeout {ttl}s }}')
+                self.remote(f'''nft -f - <<'NFT'
+add element inet {TABLE} blocked_connections {{ {src} . {dst} . 554 timeout {ttl}s }}
+add element inet {TABLE} blocked_clients {{ {src} timeout {ttl}s }}
+NFT
+''')
             elif action=='unblock' and existing:
-                self.remote(f'nft delete element inet {TABLE} blocked_connections {{ {src} . {dst} . 554 }}')
+                commands=[]
+                if connection_exists:commands.append(f'delete element inet {TABLE} blocked_connections {{ {src} . {dst} . 554 }}')
+                if src in clients:commands.append(f'delete element inet {TABLE} blocked_clients {{ {src} }}')
+                self.remote("nft -f - <<'NFT'\n"+'\n'.join(commands)+"\nNFT\n")
             elif action not in ('block','unblock'):
                 raise PolicyError('지원하지 않는 조치입니다.')
             blocks=self.blocks()
             present=any(b['src']==src and b['dst']==dst and b['dport']==554 for b in blocks)
-            if present!=(action=='block'):
+            client_present=src in self.client_elements(self.snapshot())
+            if present!=(action=='block') or client_present!=(action=='block'):
                 raise RuntimeError('방화벽 적용 결과가 요청과 다릅니다.')
             return blocks
 

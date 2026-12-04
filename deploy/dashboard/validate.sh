@@ -8,6 +8,7 @@ PYTHON=${PYTHON:-python3}
 test_dir=$(mktemp -d /tmp/medsec-validation.XXXXXXXX)
 trap 'rm -rf -- "$test_dir"' EXIT
 cd "$root"
+"$PYTHON" -m unittest discover -s deploy/auth -p test_auth*.py -v
 for directory in deploy/dashboard deploy/runtime experiments/model_selection; do
   case "$directory" in
     deploy/dashboard) pattern=test*.py;;

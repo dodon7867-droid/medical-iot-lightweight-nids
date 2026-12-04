@@ -18,6 +18,8 @@ def run(state,url):
         except urllib.error.HTTPError as error:
             # API errors contain no credentials, unlike RTSP transport errors.
             raise RuntimeError(f'HTTP {error.code}: '+error.read().decode()) from None
+    if api('/api/state').get('auth',{}).get('enabled'):
+        raise SystemExit('Use deploy/auth/validate_live.py for explicit-auth camera acceptance.')
     result={'started_at':time.time(),'kind':'authorized synthetic-event / real-video integration','samples':{}}
     def sample(name):
         snapshot=api('/api/state')

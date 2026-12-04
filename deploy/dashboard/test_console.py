@@ -73,7 +73,9 @@ class ConsoleTests(unittest.TestCase):
     def test_read_only_bootstrap_cannot_act(self):
         status,_,data=self.request('/api/bootstrap')
         self.assertEqual(status,200)
-        self.assertEqual(json.loads(data),{'authenticated':False,'csrf':None})
+        bootstrap=json.loads(data)
+        self.assertFalse(bootstrap['authenticated']);self.assertIsNone(bootstrap['csrf'])
+        self.assertFalse(bootstrap['trial_authenticated']);self.assertIsInstance(bootstrap['test_csrf'],str)
         self.assertEqual(self.request('/api/demo-event',{})[0],403)
         self.assertEqual(self.fw.calls,[])
 
@@ -93,6 +95,32 @@ class ConsoleTests(unittest.TestCase):
         h['X-CSRF-Token']=csrf
         self.assertEqual(self.request('/api/demo-event',{},h)[0],200)
         self.assertEqual(self.fw.calls,[])
+
+    def test_video_requires_operator_or_successful_trial_cookie(self):
+        from types import SimpleNamespace
+        video=lambda:SimpleNamespace(image=lambda:b'jpeg-fixture',close=lambda:None)
+        self.app.videos={'admin':video(),'remote':video()}
+        self.app.auth=SimpleNamespace(authorized=False,cookie_valid=lambda c:c=='valid-trial',close=lambda:None)
+        operator={'Cookie':'medsec_operator='+self.app.session};trial={'Cookie':'medsec_trial=valid-trial'}
+        self.assertEqual(self.request('/api/video/admin.jpg')[1]['Content-Type'],'image/svg+xml')
+        self.assertEqual(self.request('/api/video/admin.jpg',headers=operator)[2],b'jpeg-fixture')
+        self.assertEqual(self.request('/api/video/remote.jpg',headers=operator)[1]['Content-Type'],'image/svg+xml')
+        self.assertEqual(self.request('/api/video/remote.jpg',headers=trial)[1]['Content-Type'],'image/svg+xml')
+        self.app.auth.authorized=True
+        self.assertEqual(self.request('/api/video/remote.jpg')[1]['Content-Type'],'image/svg+xml')
+        self.assertEqual(self.request('/api/video/remote.jpg',headers={'Cookie':'medsec_trial=wrong'})[1]['Content-Type'],'image/svg+xml')
+        self.assertEqual(self.request('/api/video/remote.jpg',headers=trial)[2],b'jpeg-fixture')
+        self.app.auth.authorized=False
+        self.assertEqual(self.request('/api/video/remote.jpg',headers=trial)[1]['Content-Type'],'image/svg+xml')
+
+    def test_log_export_is_operator_only_and_filters_secret_fields(self):
+        from types import SimpleNamespace
+        self.app.auth=SimpleNamespace(close=lambda:None)
+        self.fw.remote=lambda *a,**k:json.dumps({'version':1,'result':'auth_failure','password':'must-not-export','Authorization':'must-not-export'})
+        self.assertEqual(self.request('/api/auth/logs.jsonl')[0],403)
+        status,headers,data=self.request('/api/auth/logs.jsonl',headers=self.api())
+        self.assertEqual(status,200)
+        self.assertEqual(json.loads(data),{'version':1,'result':'auth_failure'})
 
     def test_host_origin_and_cross_site_rejected_even_with_api_key(self):
         for extra in [{'Host':'attacker.invalid'},{'Origin':'https://attacker.invalid'},
