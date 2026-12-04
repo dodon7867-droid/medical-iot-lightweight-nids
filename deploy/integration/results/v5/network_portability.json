@@ -1,0 +1,11 @@
+{
+  "same_ip_real_migration": "PASS on192.168.219.184; new IP-specific viewer profile and VM authentication verified",
+  "windows_tcp554": "PASS current home camera",
+  "wsl_rtsp_challenge": 401,
+  "central_private_address_file": true,
+  "iphone": "iPhone14Pro / KT MVNO",
+  "camera": "YI Dome Camera1080p / yi-hack-v5",
+  "school_field_tested": false,
+  "hotspot_new_address_example": "172.20.10.5 is a configuration fixture, not an observed lease",
+  "readiness": "on-site peer connectivity, new address and complete acceptance still required"
+}

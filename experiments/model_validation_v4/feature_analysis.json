@@ -1,0 +1,255 @@
+{
+  "validation_rows": 77320,
+  "class_counts": {
+    "Reconnaissance": 54826,
+    "MQTT attack": 13370,
+    "Benign": 6049,
+    "Exfiltration": 2630,
+    "Device PW guess": 222,
+    "Lateral movement": 146,
+    "Server SSH guess": 77
+  },
+  "always_attack_accuracy": 0.9217666839110191,
+  "baseline": {
+    "fpr": 0.001487849231277897,
+    "missed_attack_rate": 0.0001964333319302381,
+    "binary_f1": 0.999838638388629,
+    "balanced_accuracy": 0.999157858718396
+  },
+  "permutation_sensitivity": [
+    {
+      "feature": "Flow Pkts/s",
+      "mean_delta": {
+        "fpr": 0.7085468672507854,
+        "missed_attack_rate": 0.0006501007890072166,
+        "binary_f1": -0.029511801684194094,
+        "balanced_accuracy": -0.35459848401989635
+      },
+      "range_delta": {
+        "fpr": [
+          0.7039180029756985,
+          0.7149942139196561
+        ],
+        "missed_attack_rate": [
+          0.0006313928526329082,
+          0.0006734857094751021
+        ],
+        "binary_f1": [
+          -0.02976725652289225,
+          -0.029317343669719276
+        ],
+        "balanced_accuracy": [
+          -0.357819818862285,
+          -0.35227469791416577
+        ]
+      }
+    },
+    {
+      "feature": "Flow IAT Min",
+      "mean_delta": {
+        "fpr": 0.011186421998126412,
+        "missed_attack_rate": 0.0028155444243334123,
+        "binary_f1": -0.001884464404038259,
+        "balanced_accuracy": -0.007000983211229994
+      },
+      "range_delta": {
+        "fpr": [
+          0.01041494461894528,
+          0.011902793850223177
+        ],
+        "missed_attack_rate": [
+          0.0026658809333389454,
+          0.002974561883515034
+        ],
+        "binary_f1": [
+          -0.0019665519798869324,
+          -0.0018397758773067707
+        ],
+        "balanced_accuracy": [
+          -0.007284337391781137,
+          -0.006610567537545853
+        ]
+      }
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "mean_delta": {
+        "fpr": 0.2371190830440293,
+        "missed_attack_rate": 0.00014030952280731296,
+        "binary_f1": -0.010031190374499177,
+        "balanced_accuracy": -0.11862969628341842
+      },
+      "range_delta": {
+        "fpr": [
+          0.23673334435443874,
+          0.23739461067945114
+        ],
+        "missed_attack_rate": [
+          9.821666596511908e-05,
+          0.0001964333319302381
+        ],
+        "binary_f1": [
+          -0.010070718355841835,
+          -0.010008129914052644
+        ],
+        "balanced_accuracy": [
+          -0.11879552200569088,
+          -0.11842981146248277
+        ]
+      }
+    },
+    {
+      "feature": "Pkt Len Max",
+      "mean_delta": {
+        "fpr": 0.08177660219319997,
+        "missed_attack_rate": 2.8061904561462586e-05,
+        "binary_f1": -0.003471916932600331,
+        "balanced_accuracy": -0.040902332048880795
+      },
+      "range_delta": {
+        "fpr": [
+          0.08133575797652505,
+          0.08249297404529674
+        ],
+        "missed_attack_rate": [
+          0.0,
+          5.612380912292517e-05
+        ],
+        "binary_f1": [
+          -0.0034880693011265507,
+          -0.003460306873121488
+        ],
+        "balanced_accuracy": [
+          -0.04124648702264844,
+          -0.04069594089282402
+        ]
+      }
+    },
+    {
+      "feature": "SYN Flag Cnt",
+      "mean_delta": {
+        "fpr": 0.05235025073014823,
+        "missed_attack_rate": 0.0008278261845631463,
+        "binary_f1": -0.0026305271794328324,
+        "balanced_accuracy": -0.026589038457355756
+      },
+      "range_delta": {
+        "fpr": [
+          0.0520747230947264,
+          0.052735989419738796
+        ],
+        "missed_attack_rate": [
+          0.0007576714231594898,
+          0.0009260428505282654
+        ],
+        "binary_f1": [
+          -0.002675031057429389,
+          -0.0026048416870637636
+        ],
+        "balanced_accuracy": [
+          -0.026746830421449208,
+          -0.02643724368736411
+        ]
+      }
+    },
+    {
+      "feature": "w60_flows",
+      "mean_delta": {
+        "fpr": 0.8682426847412796,
+        "missed_attack_rate": 0.013797103076052438,
+        "binary_f1": -0.04246881468920808,
+        "balanced_accuracy": -0.441019893908666
+      },
+      "range_delta": {
+        "fpr": [
+          0.867416101835014,
+          0.8698958505538106
+        ],
+        "missed_attack_rate": [
+          0.013147002287045222,
+          0.014788623703890783
+        ],
+        "binary_f1": [
+          -0.04293820902857992,
+          -0.042204941448644506
+        ],
+        "balanced_accuracy": [
+          -0.4415214264204279,
+          -0.4404358925361178
+        ]
+      }
+    },
+    {
+      "feature": "w60_dports",
+      "mean_delta": {
+        "fpr": 0.7295971785970133,
+        "missed_attack_rate": 9.821666596511907e-05,
+        "binary_f1": -0.03007704363484498,
+        "balanced_accuracy": -0.36484769763148933
+      },
+      "range_delta": {
+        "fpr": [
+          0.7262357414448669,
+          0.7316911886262193
+        ],
+        "missed_attack_rate": [
+          4.209285684219388e-05,
+          0.00016837142736877552
+        ],
+        "binary_f1": [
+          -0.030132595928095474,
+          -0.02997789974530407
+        ],
+        "balanced_accuracy": [
+          -0.36586664074153075,
+          -0.3632020564361179
+        ]
+      }
+    }
+  ],
+  "head_impurity_importance": {
+    "flood": {
+      "Flow Pkts/s": 0.01144376148015618,
+      "Flow IAT Min": 0.07047789284938723,
+      "Fwd IAT Min": 0.0010224640030446432,
+      "Pkt Len Max": 0.07998543168727602,
+      "SYN Flag Cnt": 0.00637265927460124,
+      "w60_flows": 0.7526767901944311,
+      "w60_dports": 0.07802100051110347
+    },
+    "guess": {
+      "Flow Pkts/s": 1.8631622787367797e-06,
+      "Flow IAT Min": 0.9357857143614409,
+      "Fwd IAT Min": 0.04529417215981436,
+      "Pkt Len Max": 0.013324239930946672,
+      "SYN Flag Cnt": 0.0,
+      "w60_flows": 0.005181531894051209,
+      "w60_dports": 0.00041247849146819397
+    },
+    "stage": {
+      "Flow Pkts/s": 0.05630242962089902,
+      "Flow IAT Min": 0.126356119398132,
+      "Fwd IAT Min": 0.3202795106350699,
+      "Pkt Len Max": 0.059828968529110335,
+      "SYN Flag Cnt": 0.06760955931930283,
+      "w60_flows": 0.1478751163579985,
+      "w60_dports": 0.2217482961394875
+    }
+  },
+  "seeds": [
+    202612040,
+    202612041,
+    202612042
+  ],
+  "seconds": 2.766874615001143,
+  "public_test_predictions": 0,
+  "lab_RunB_read": false,
+  "interpretation": "descriptive, noncausal, reused original validation; three random shuffles are not confidence intervals",
+  "limits": [
+    "Marginal shuffles may create implausible combinations and break correlated substitutes.",
+    "Impurity importance can favor continuous/cardinal features; it is not causality.",
+    "Original labels use testbed identities; raw IP is absent from model inputs but source-based windows retain topology/workload patterns.",
+    "Validation is not a globally time-disjoint or new-device holdout; previous adaptive choices used it.",
+    "These Flow labels do not establish physical RTSP authentication attack accuracy."
+  ]
+}

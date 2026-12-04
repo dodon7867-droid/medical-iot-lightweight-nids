@@ -1,0 +1,31 @@
+flowchart TB
+  refresh["표시 지연·오류 발견 → 상태 새로고침<br/>오래된 조회 취소 · 세션/상태/영상 재조회 · 응답 제한 8초"]
+  offline["관제 서버 응답 없음"]
+  expired["운영자 세션 해제<br/>보기 전용"]
+  normal["운영자 세션은 정상<br/>정상 영상만 중단"]
+  start["관제 서버 시작.cmd<br/>실습 VM·카메라 연결 확인"]
+  code["로컬 복구 코드 복사 도우미<br/>운영자 세션 복구 창에 붙여넣기<br/>코드 검증·분당 5회 제한"]
+  retry["정상 영상 다시 연결<br/>저장된 ID/PW 실제 인증 확인"]
+  boot["서버 재시작은 시연 기록·세션 새 시작<br/>OpenWrt /tmp 로그는 공유기 재부팅 전 보존"]
+  session["성공 시 운영자 세션 재발급<br/>코드·쿠키·CSRF·일회용 링크 교체<br/>카메라 시험 인증은 유지"]
+  restore["성공 → 정상 수신기만 교체<br/>계정 오류 → ID/PW 수정 후 검증<br/>검증 성공 때만 0600으로 저장"]
+  refresh -.-> offline
+  refresh -.-> expired
+  refresh -.-> normal
+  offline -.-> start
+  expired -.-> code
+  normal -.-> retry
+  start -.-> boot
+  code -.->|"정확한 복구 코드"| session
+  retry --> restore
+  classDef base fill:#f7f9fc,stroke:#a7b6c5,color:#183047
+  class refresh,start,boot base
+  classDef data fill:#edf4fc,stroke:#a7b6c5,color:#183047
+  class normal,retry data
+  classDef log fill:#edf8f7,stroke:#a7b6c5,color:#183047
+  classDef control fill:#fff4e9,stroke:#a7b6c5,color:#183047
+  class expired,code control
+  classDef danger fill:#fceef0,stroke:#a7b6c5,color:#183047
+  class offline danger
+  classDef success fill:#edf8f2,stroke:#a7b6c5,color:#183047
+  class session,restore success

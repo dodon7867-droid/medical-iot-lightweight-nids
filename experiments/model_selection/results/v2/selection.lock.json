@@ -1,0 +1,32 @@
+{
+  "heads": {
+    "flood": "k7_extra16",
+    "guess": "k32_dt4",
+    "stage": "k7_dt10"
+  },
+  "fold_union_fpr": {
+    "early": 0.004298231112580592,
+    "middle": 0.005457251529684141,
+    "late": 0.001487849231277897
+  },
+  "worst_fold_fpr": 0.005457251529684141,
+  "mean_fold_fpr": 0.003747777291180877,
+  "estimated_bytes_with_reserve": 39656,
+  "comparison_sha256": "bf579c29760a90005802180912f6d85226f003a98a8d7b13c3f66efeb7c9f59b",
+  "selected_at_utc": "2026-12-03T15:58:50Z",
+  "protocol": "three expanding temporal folds within the original development 70%",
+  "development_protocol_changed_after_v1_test_diagnostic": true,
+  "public_test_is_not_fresh": true,
+  "test_used_for_this_selection": false,
+  "eligible_options": {
+    "flood": 12,
+    "guess": 18,
+    "stage": 1
+  },
+  "baseline_fold_fpr": {
+    "early": 0.004794180856339891,
+    "middle": 0.0071109641144369105,
+    "late": 0.000991899487518598
+  },
+  "combinations_evaluated": 216
+}

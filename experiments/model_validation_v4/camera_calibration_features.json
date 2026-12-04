@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "features": [
+    "Flow Pkts/s",
+    "Flow IAT Min",
+    "Fwd IAT Min",
+    "Pkt Len Max",
+    "SYN Flag Cnt",
+    "w60_flows",
+    "w60_dports"
+  ],
+  "examples": [
+    {
+      "id": "calibration-1",
+      "label": "Benign",
+      "values": [
+        109.78630065917969,
+        0.0,
+        0.0,
+        1440.0,
+        2.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "id": "calibration-2",
+      "label": "Benign",
+      "values": [
+        110.40363311767578,
+        0.0,
+        0.0,
+        1440.0,
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "provenance": {
+    "source_csv_sha256": "13acfeaa6f081d014a081b179e79cd52a696b5f329fdc5848b55997dc458a832",
+    "feature_matrix_float32_sha256": "448cca59e4cc2bea3ceff85969f40b4c57d6275bfe2c9f647ce516bbed84199a",
+    "collection": "two packet-audited normal RTSP video flows from one privately owned camera",
+    "packet_audit_interior_missing": 0,
+    "packet_audit_interior_extra": 0,
+    "used_for_v3_development": true,
+    "used_for_v4_training": true,
+    "independent_test": false,
+    "privacy": "Only seven derived numeric model inputs and benign labels; no addresses, ports, timestamps, MACs, payloads or account data."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "heads": {
+    "flood": "k32_dt4",
+    "guess": "k32_dt4",
+    "stage": "k7_dt10"
+  },
+  "union_fpr": 0.000991899487518598,
+  "false_positives": 6,
+  "estimated_bytes_with_reserve": 27096,
+  "feature_count": 32,
+  "comparison_sha256": "bf579c29760a90005802180912f6d85226f003a98a8d7b13c3f66efeb7c9f59b",
+  "selected_at_utc": "2026-12-03T15:49:16Z",
+  "lowest_validation_union_fpr": 0.0006612663250123987,
+  "baseline_validation_union_fpr": 0.000991899487518598,
+  "eligible_options": {
+    "flood": 17,
+    "guess": 18,
+    "stage": 5
+  },
+  "combinations_evaluated": 1530,
+  "test_used_for_selection": false
+}

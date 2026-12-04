@@ -1,0 +1,32 @@
+{
+  "started_at": 1796384193.2723844,
+  "finished_at": 1796384343.9033237,
+  "duration_s": 137.82828426361084,
+  "resources": {
+    "extractor": {
+      "rss_max_bytes": 19005440,
+      "cpu_percent_one_core": 7.451300765202564
+    },
+    "detector": {
+      "rss_max_bytes": 614400,
+      "cpu_percent_one_core": 0.007255404834666567
+    }
+  },
+  "start_flows": 25,
+  "end_flows": 34,
+  "raw_flags_delta": 4,
+  "alerts_delta": 1,
+  "invalid_messages": 0,
+  "monitor_stop_continuity": {
+    "admin": {
+      "frames_delta": 236,
+      "reconnects_delta": 0
+    },
+    "remote": {
+      "frames_delta": 236,
+      "reconnects_delta": 0
+    }
+  },
+  "worker_after_stop": "exited",
+  "extractor_log": "eth0: requested capture buffer=4096 KiB\neth0: kernel egress exclusion enabled\nCapture: eth0/in\neth0: requested capture buffer=4096 KiB\neth0: post-NAT peer egress enabled\nCapture: eth0/peer-out\neth1: requested capture buffer=4096 KiB\neth1: kernel egress exclusion enabled\nCapture: eth1/in\neth1: requested capture buffer=4096 KiB\neth1: post-NAT peer egress enabled\nCapture: eth1/peer-out\nMulti-interface batch capture (512 packets/turn, 1s reorder holdback). Ctrl+C stops.\nTimeout direction evictions: 0\nMulti parsed=475087 skipped=0 late=231 emitted=341 single_packet_excluded=18 queue_peak=2128/16384\neth0/in: observed=82083 recv=82447 drop=361 ifdrop=0\neth0/peer-out: observed=158706 recv=158798 drop=66 ifdrop=0\neth1/in: observed=82660 recv=82912 drop=240 ifdrop=0\neth1/peer-out: observed=151869 recv=152591 drop=647 ifdrop=0\n"
+}

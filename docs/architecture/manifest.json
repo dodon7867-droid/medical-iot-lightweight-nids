@@ -1,0 +1,52 @@
+{
+  "code_baseline": "9de5dfe",
+  "branch": "physical-camera-nids",
+  "date_kst": "2026-12-04",
+  "diagrams": [
+    {
+      "name": "01-system-overview",
+      "title": "01  전체 구성도",
+      "files": [
+        "01-system-overview.png",
+        "01-system-overview.svg",
+        "01-system-overview.mmd"
+      ]
+    },
+    {
+      "name": "02-component-architecture",
+      "title": "02  소프트웨어 아키텍처",
+      "files": [
+        "02-component-architecture.png",
+        "02-component-architecture.svg",
+        "02-component-architecture.mmd"
+      ]
+    },
+    {
+      "name": "03-network-topology",
+      "title": "03  네트워크 토폴로지",
+      "files": [
+        "03-network-topology.png",
+        "03-network-topology.svg",
+        "03-network-topology.mmd"
+      ]
+    },
+    {
+      "name": "04-auth-alert-block-flow",
+      "title": "04  인증 → ML 경보 → 승인 차단 흐름",
+      "files": [
+        "04-auth-alert-block-flow.png",
+        "04-auth-alert-block-flow.svg",
+        "04-auth-alert-block-flow.mmd"
+      ]
+    },
+    {
+      "name": "05-recovery-flow",
+      "title": "05  상태 새로고침·운영자·정상 영상 복구",
+      "files": [
+        "05-recovery-flow.png",
+        "05-recovery-flow.svg",
+        "05-recovery-flow.mmd"
+      ]
+    }
+  ]
+}

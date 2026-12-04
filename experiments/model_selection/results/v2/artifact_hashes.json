@@ -1,0 +1,9 @@
+{
+  "version": "v2",
+  "scope": "historical run-v2/selected artifacts, superseded by v3",
+  "sha256": {
+    "meta.json": "a94f042dbe2843b1d96f60cd7f25328e8d96c15908948c2d5ce1fc0e8915cd70",
+    "model_bundle.c": "d0108b05c6e765ba29609e408b9e73e0c6121d4bde4ed0269a5f34118dad89c9",
+    "model_bundle.h": "8c0af63612812c3223e99c80844ed6c750fec60df6a49351be4b7e65742ce7ab"
+  }
+}

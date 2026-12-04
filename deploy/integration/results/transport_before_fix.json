@@ -1,0 +1,115 @@
+{
+  "started_at": 1796381394.2253532,
+  "finished_at": 1796381994.2618535,
+  "requested_seconds": 600,
+  "samples": 119,
+  "capture": {
+    "mode": "nat-client-edges",
+    "peer": "192.168.219.184",
+    "interfaces": [
+      "eth0",
+      "eth1"
+    ]
+  },
+  "model_bundle_sha256": "02c62ff283e1db598aba39313f85c557a0841ab8a36634273bd799e34219fed1",
+  "n_features": 7,
+  "context_flows_start": 0,
+  "context_flows_end": 140,
+  "context": "known benign lab operation; no attack ground truth or model selection",
+  "first": {
+    "flows": 0,
+    "raw_flags": 0,
+    "alerts": 0,
+    "invalid_messages": 0
+  },
+  "last": {
+    "flows": 16,
+    "raw_flags": 6,
+    "alerts": 0,
+    "invalid_messages": 0
+  },
+  "unique_verdicts": 16,
+  "groups": {
+    "203.0.113.50->192.168.219.184:554/6": {
+      "flows": 7,
+      "raw_flags": 3,
+      "behaviors": {
+        "Exfiltration": 3,
+        "Benign": 4
+      }
+    },
+    "10.0.40.10->192.168.219.184:554/6": {
+      "flows": 6,
+      "raw_flags": 1,
+      "behaviors": {
+        "Exfiltration": 1,
+        "Benign": 5
+      }
+    },
+    "192.168.219.184->10.0.40.10:59893/6": {
+      "flows": 1,
+      "raw_flags": 1,
+      "behaviors": {
+        "Exfiltration": 1
+      }
+    },
+    "192.168.219.184->203.0.113.50:43949/6": {
+      "flows": 2,
+      "raw_flags": 1,
+      "behaviors": {
+        "Lateral movement": 1,
+        "Benign": 1
+      }
+    }
+  },
+  "video_continuity": {
+    "admin": {
+      "frames_delta": 7270,
+      "reconnects_delta": 1
+    },
+    "remote": {
+      "frames_delta": 8565,
+      "reconnects_delta": 1
+    }
+  },
+  "issues": [
+    {
+      "at": 1796381717.7247417,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796381748.1994398,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796381753.398703,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796381758.478685,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796381902.422688,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796381907.5646873,
+      "kind": "firewall_readback_error"
+    },
+    {
+      "at": 1796381991.0173237,
+      "kind": "video_not_live",
+      "role": "admin"
+    },
+    {
+      "at": 1796381991.0173237,
+      "kind": "video_not_live",
+      "role": "remote"
+    }
+  ],
+  "console_rss_first_bytes": 137719808,
+  "console_rss_max_bytes": 150552576,
+  "console_rss_last_bytes": 125759488,
+  "passed": false
+}

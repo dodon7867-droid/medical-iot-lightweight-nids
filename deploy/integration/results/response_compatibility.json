@@ -1,0 +1,36 @@
+{
+  "read_only": true,
+  "required_alert_settings": {
+    "streak_k": 2,
+    "group_minutes": 1,
+    "group_min_flows": 1,
+    "allowlist": []
+  },
+  "filter_owner": "response module only when using detector --response-jsonl",
+  "raw_producer_preserves_benign_and_order": true,
+  "has_profile": true,
+  "has_alert_filter": false,
+  "physical_camera_registered": false,
+  "bundled_configuration": {
+    "block_seconds": 1800,
+    "repeat_multiplier": 2,
+    "max_block_seconds": 7200,
+    "actions_per_60s": 5,
+    "tier2_hits": 3,
+    "tier2_window_seconds": 60,
+    "login_connections_per_60s": 10,
+    "login_poll_seconds": 10,
+    "exposure_poll_seconds": 60,
+    "max_records": 500,
+    "max_state_entries": 4096,
+    "alert_grouping": {
+      "enabled": false,
+      "window_seconds": 600,
+      "min_hits": 3
+    },
+    "settings_note": "8번 설정 예시. 7번 채택값은 제공되지 않았으므로 알림 묶기는 기본 비활성. 차단 판단과 알림 묶기는 분리."
+  },
+  "interface_sha256": "ca2db937250598ca5b2259d464a0ef137aa8be156c97b9808070a343095fdef9",
+  "installation_performed": false,
+  "needs_update_before_response_install": true
+}

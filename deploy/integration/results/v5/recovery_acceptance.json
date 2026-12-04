@@ -1,0 +1,34 @@
+{
+  "scope": "single physical camera / dedicated OpenWrt recovery acceptance",
+  "checks": [
+    {
+      "check": "local private recovery code grants operator cookie; anonymous reconnect denied",
+      "passed": true
+    },
+    {
+      "check": "status refresh preserves failed-auth counts, alerts, active IP block and live normal video",
+      "passed": true
+    },
+    {
+      "check": "normal receiver reconnect succeeds while trial block, alerts and frozen ML baseline remain",
+      "passed": true
+    },
+    {
+      "check": "wrong normal camera credentials rejected without replacing saved account or interrupting live video",
+      "passed": true
+    },
+    {
+      "check": "camera-verified normal account saved privately; video recovers and block remains",
+      "passed": true
+    },
+    {
+      "check": "operator session reissue revokes old cookie while camera auth, trial blackout and block remain",
+      "passed": true
+    },
+    {
+      "check": "recovery status exposes no credentials or private operator recovery code",
+      "passed": true
+    }
+  ],
+  "completed_at": 1796397404.3660326
+}

@@ -1,0 +1,418 @@
+{
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.2.6"
+  },
+  "features": [
+    "Flow Pkts/s",
+    "Flow IAT Min",
+    "Fwd IAT Min",
+    "Pkt Len Max",
+    "SYN Flag Cnt",
+    "w60_flows",
+    "w60_dports"
+  ],
+  "main_probability_semantics": "class only; -1 unavailable",
+  "camera_A_diagnostics": {
+    "frozen_main_K100": {
+      "rows": 2,
+      "union_raw_flags": 2,
+      "head_raw_flags": {
+        "flood": 0,
+        "guess": 0,
+        "stage": 2
+      },
+      "labels": {
+        "flood": {
+          "Benign": 2
+        },
+        "guess": {
+          "Benign": 2
+        },
+        "stage": {
+          "Exfiltration": 2
+        }
+      }
+    },
+    "experimental_v3": {
+      "rows": 2,
+      "union_raw_flags": 1,
+      "head_raw_flags": {
+        "flood": 0,
+        "guess": 0,
+        "stage": 1
+      },
+      "labels": {
+        "flood": {
+          "Benign": 2
+        },
+        "guess": {
+          "Benign": 2
+        },
+        "stage": {
+          "Benign": 1,
+          "Exfiltration": 1
+        }
+      }
+    },
+    "adapted_v4_camera_A_in_training": {
+      "rows": 2,
+      "union_raw_flags": 0,
+      "head_raw_flags": {
+        "flood": 0,
+        "guess": 0,
+        "stage": 0
+      },
+      "labels": {
+        "flood": {
+          "Benign": 2
+        },
+        "guess": {
+          "Benign": 2
+        },
+        "stage": {
+          "Benign": 2
+        }
+      }
+    }
+  },
+  "development_options": {
+    "flood": [
+      "k7_dt4",
+      "k7_dt6",
+      "k7_dt10",
+      "k7_dt10leaf20",
+      "k7_rf16",
+      "k7_rf32",
+      "k7_extra16",
+      "k7_extra32"
+    ],
+    "guess": [
+      "k7_dt4",
+      "k7_dt6",
+      "k7_dt10",
+      "k7_dt10leaf20",
+      "k7_rf16",
+      "k7_rf32",
+      "k7_extra16",
+      "k7_extra32"
+    ],
+    "stage": [
+      "k7_dt10"
+    ]
+  },
+  "development_combination_count": 64,
+  "development_frontier_top10": [
+    {
+      "heads": {
+        "flood": "k7_extra16",
+        "guess": "k7_dt10leaf20",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.005457251529684141,
+        "late": 0.002149115556290296
+      },
+      "worst_fold_fpr": 0.005457251529684141,
+      "estimated_bytes": 39736
+    },
+    {
+      "heads": {
+        "flood": "k7_extra16",
+        "guess": "k7_rf16",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.005457251529684141,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.005457251529684141,
+      "estimated_bytes": 48576
+    },
+    {
+      "heads": {
+        "flood": "k7_extra16",
+        "guess": "k7_rf32",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.005457251529684141,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.005457251529684141,
+      "estimated_bytes": 56176
+    },
+    {
+      "heads": {
+        "flood": "k7_extra32",
+        "guess": "k7_dt10leaf20",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.005457251529684141,
+        "late": 0.002149115556290296
+      },
+      "worst_fold_fpr": 0.005457251529684141,
+      "estimated_bytes": 73456
+    },
+    {
+      "heads": {
+        "flood": "k7_extra32",
+        "guess": "k7_rf16",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.005457251529684141,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.005457251529684141,
+      "estimated_bytes": 82296
+    },
+    {
+      "heads": {
+        "flood": "k7_extra32",
+        "guess": "k7_rf32",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.005457251529684141,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.005457251529684141,
+      "estimated_bytes": 89896
+    },
+    {
+      "heads": {
+        "flood": "k7_extra16",
+        "guess": "k7_dt10",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.0059533653051099715,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.0059533653051099715,
+      "estimated_bytes": 39816
+    },
+    {
+      "heads": {
+        "flood": "k7_extra16",
+        "guess": "k7_dt6",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.0059533653051099715,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.0059533653051099715,
+      "estimated_bytes": 39816
+    },
+    {
+      "heads": {
+        "flood": "k7_extra32",
+        "guess": "k7_dt10",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.0059533653051099715,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.0059533653051099715,
+      "estimated_bytes": 73536
+    },
+    {
+      "heads": {
+        "flood": "k7_extra32",
+        "guess": "k7_dt6",
+        "stage": "k7_dt10"
+      },
+      "camera_A_train_only_raw_flags": 2,
+      "camera_A_rows": 2,
+      "fold_union_fpr": {
+        "early": 0.004298231112580592,
+        "middle": 0.0059533653051099715,
+        "late": 0.001487849231277897
+      },
+      "worst_fold_fpr": 0.0059533653051099715,
+      "estimated_bytes": 73536
+    }
+  ],
+  "adapted_candidate": {
+    "heads": {
+      "flood": {
+        "macro_f1": 0.9997598456125987,
+        "attack_recall": 1.0,
+        "fpr": 0.0006612663250123987,
+        "false_positive_count": 4,
+        "benign_count": 6049,
+        "attack_classes": {
+          "MQTT attack": {
+            "n": 13370,
+            "detected": 13370,
+            "detection_recall": 1.0,
+            "recall_wilson95": [
+              0.9997127632451362,
+              0.9999999999999999
+            ],
+            "class_recall": 1.0
+          }
+        },
+        "fit_seconds": 1.6887920680001116,
+        "estimated_c_bytes": 11952
+      },
+      "guess": {
+        "macro_f1": 0.9967328609865949,
+        "attack_recall": 1.0,
+        "fpr": 0.00016531658125309968,
+        "false_positive_count": 1,
+        "benign_count": 6049,
+        "attack_classes": {
+          "Server SSH guess": {
+            "n": 77,
+            "detected": 77,
+            "detection_recall": 1.0,
+            "recall_wilson95": [
+              0.9524815747175684,
+              1.0
+            ],
+            "class_recall": 1.0
+          }
+        },
+        "fit_seconds": 0.2381084250009735,
+        "estimated_c_bytes": 952
+      },
+      "stage": {
+        "macro_f1": 0.9868739237486064,
+        "attack_recall": 0.9997578859988931,
+        "fpr": 0.000991899487518598,
+        "false_positive_count": 6,
+        "benign_count": 6049,
+        "attack_classes": {
+          "Device PW guess": {
+            "n": 222,
+            "detected": 222,
+            "detection_recall": 1.0,
+            "recall_wilson95": [
+              0.9829904622439417,
+              1.0000000000000002
+            ],
+            "class_recall": 1.0
+          },
+          "Exfiltration": {
+            "n": 2630,
+            "detected": 2628,
+            "detection_recall": 0.9992395437262357,
+            "recall_wilson95": [
+              0.9972313746205962,
+              0.9997914306836361
+            ],
+            "class_recall": 0.9988593155893536
+          },
+          "Lateral movement": {
+            "n": 146,
+            "detected": 134,
+            "detection_recall": 0.9178082191780822,
+            "recall_wilson95": [
+              0.8618346176099954,
+              0.9523592707850044
+            ],
+            "class_recall": 0.910958904109589
+          },
+          "Reconnaissance": {
+            "n": 54826,
+            "detected": 54826,
+            "detection_recall": 1.0,
+            "recall_wilson95": [
+              0.9999299385386045,
+              1.0
+            ],
+            "class_recall": 1.0
+          }
+        },
+        "fit_seconds": 4.591011554999568,
+        "estimated_c_bytes": 9088
+      }
+    },
+    "validation_union_fpr": 0.001487849231277897,
+    "validation_union_false_positives": 9,
+    "validation_benign_n": 6049,
+    "train_only_reference_union_fpr": 0.001487849231277897,
+    "camera_A_used_in_fit": true,
+    "camera_A_sample_weight": 100,
+    "validation_role": "reused development validation; not independent",
+    "head_reference": {
+      "flood": {
+        "fpr": 0.0006612663250123987,
+        "attack_recall": 1.0,
+        "macro_f1": 0.9997598456125987
+      },
+      "guess": {
+        "fpr": 0.00016531658125309968,
+        "attack_recall": 1.0,
+        "macro_f1": 0.9967328609865949
+      },
+      "stage": {
+        "fpr": 0.000991899487518598,
+        "attack_recall": 0.9997578859988931,
+        "macro_f1": 0.9868739237486064
+      }
+    }
+  },
+  "adapted_original_recall_gates_pass": true,
+  "adapted_static_estimated_bytes": 21992,
+  "python_c_agreement": {
+    "rows": 1000,
+    "predictions": 3000,
+    "mismatches": 0,
+    "sampling": "fixed-seed stratified validation ABI check; at least10per present ground-truth label",
+    "class_coverage": {
+      "Reconnaissance": 653,
+      "MQTT attack": 179,
+      "Benign": 82,
+      "Exfiltration": 52,
+      "Device PW guess": 14,
+      "Lateral movement": 10,
+      "Server SSH guess": 10
+    },
+    "role": "ABI parity only; not accuracy validation"
+  },
+  "deployment_qualified": false,
+  "elapsed_seconds": 19.053692806999607,
+  "public_test_predictions": 0,
+  "lab_RunB_read": false,
+  "limits": [
+    "Camera-A has only two normal flows and was already used in v3 selection.",
+    "No independent labelled physical RTSP attack sessions available.",
+    "Original validation has already been reused for prior adaptive model choices.",
+    "Frozen main/v3 refit validation predictions would be in-sample and were not used for ranking.",
+    "Benign adaptation uses camera-A as training; its camera-A result is not generalization.",
+    "Original forward folds retain capture/label/attacker group timing overlap."
+  ]
+}
