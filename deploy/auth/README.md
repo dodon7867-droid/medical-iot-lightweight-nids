@@ -55,3 +55,5 @@ cd ../dashboard
 검증은 초기 검은 화면, 실제 실패 1/3회, ML 경보, 사전 차단, 올바른 계정 허용, 별도 수신기의 사후 차단, 정상 영상 유지, 자격 증명 미노출을 확인한다. 종료 시 자신이 만든 차단을 해제한다. 비공개 결과는 `STATE_DIR/results/auth_acceptance.json`에 남기며 공개 집계는 [검증 결과](results/acceptance.json)에 보관한다.
 
 기존 Flow 수집의 drop/late discard 한계와 과거 관측은 [이전 검증](../dashboard/VALIDATION.md)을 참고한다. 인증 중계 추가 후 과거 무손실 측정을 그대로 재사용하지 않는다. 다중 사용자 서비스, 원격 TLS 인증, 영속 감사 저장과 의료 현장 배포는 추가 검증이 필요하다.
+
+화면 새로고침·정상 영상 재연결·운영자 세션 복구는 [오류 복구 안내](RECOVERY_GUIDE.md)를 따른다.

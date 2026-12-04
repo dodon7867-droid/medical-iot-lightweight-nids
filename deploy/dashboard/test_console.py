@@ -190,11 +190,13 @@ class ConsoleTests(unittest.TestCase):
 
     def test_duplicate_port_does_not_rotate_live_operator_credentials(self):
         token=(Path(self.tmp.name)/'console/session_token').read_text()
+        recovery=(Path(self.tmp.name)/'console/recovery_code').read_text()
         result=subprocess.run([sys.executable,str(Path(__file__).with_name('server.py')),
                                '--state',self.tmp.name,'--no-video','--port',str(self.port)],
                               capture_output=True,text=True,timeout=5)
         self.assertNotEqual(result.returncode,0)
         self.assertEqual((Path(self.tmp.name)/'console/session_token').read_text(),token)
+        self.assertEqual((Path(self.tmp.name)/'console/recovery_code').read_text(),recovery)
         self.assertEqual(self.request('/api/demo-event',{},self.api())[0],200)
 
     def test_slow_firewall_poll_keeps_state_responsive(self):

@@ -23,5 +23,9 @@ STATE_DIR="$test_dir/receiver" bash deploy/physical-camera/test_receiver.sh
 gcc -O2 -Wall -Wextra -Werror deploy/extractor/flow_extractor.c -lpcap -lm -o "$test_dir/flow_extractor"
 "$PYTHON" deploy/extractor/regression_check.py "$test_dir/flow_extractor" "$test_dir/boundary"
 python3 deploy/runtime/fuzz_smoke.py --output "$test_dir/sanitizer.json"
-if command -v node >/dev/null; then node --check deploy/dashboard/static/app.js; fi
+if command -v node >/dev/null; then
+  node --check deploy/dashboard/static/app.js
+  node --check deploy/dashboard/static/recovery.js
+  node deploy/dashboard/test_recovery_ui.cjs
+fi
 printf 'Synthetic regression suite passed. No physical-camera action was applied.\n'

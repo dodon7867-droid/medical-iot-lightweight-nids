@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 
 from firewall import Firewall,PolicyError
 from video import VideoStream
+from recovery import Recovery
 
 ROOT=Path(__file__).resolve().parents[2]
 STATIC=Path(__file__).resolve().parent/'static'
@@ -47,6 +48,9 @@ class Console:
         self.ticket=secrets.token_urlsafe(32)
         self.ticket_used=False
         self.test_csrf=secrets.token_urlsafe(32)
+        self.recovery_code=secrets.token_urlsafe(32)
+        self.recovery_attempts=deque()
+        self.write_secret('recovery_code',self.recovery_code)
         fd=os.open(self.output/'session_token',os.O_CREAT|os.O_TRUNC|os.O_WRONLY,0o600)
         os.fchmod(fd,0o600)
         with os.fdopen(fd,'w') as target:target.write(self.token)
@@ -80,6 +84,7 @@ class Console:
         self.block_error=None
         self.last_firewall_refresh=0
         self.videos={role:VideoStream(role,port,self.state) for role,port in [('admin',18554),('remote',18555)]} if video else {}
+        self.recovery=Recovery(self)
         model_directory=Path(os.environ.get('MEDSEC_MODEL_DIR',ROOT/'deploy/runtime/models'))
         self.manifest=json.loads((model_directory/'meta.json').read_text())
         self.model_id=hashlib.sha256((model_directory/'model_bundle.c').read_bytes()).hexdigest()
@@ -99,6 +104,35 @@ class Console:
             for role,stream in self.videos.items():
                 if role=='admin':stream.start()
         threading.Thread(target=self.refresh_worker,daemon=True).start()
+
+    def write_secret(self,name,value):
+        import tempfile
+        descriptor,path=tempfile.mkstemp(prefix='.operator-',dir=self.output)
+        try:
+            with os.fdopen(descriptor,'w') as target:target.write(value)
+            os.replace(path,self.output/name)
+        finally:
+            if os.path.exists(path):os.unlink(path)
+
+    def recover_operator(self,code):
+        with self.lock:
+            now=time.monotonic()
+            while self.recovery_attempts and now-self.recovery_attempts[0]>60:self.recovery_attempts.popleft()
+            if len(self.recovery_attempts)>=5:raise PolicyError('복구 시도가 많습니다. 1분 후 다시 시도하세요.')
+            self.recovery_attempts.append(now)
+            if not token_matches(code,self.recovery_code):
+                self.log_action('operator_recovery',None,'denied','잘못된 운영자 복구 코드','local-recovery')
+                raise PolicyError('복구 코드가 맞지 않습니다. 이 PC의 복구 도우미에서 새로 복사해 주세요.')
+            new_code=secrets.token_urlsafe(32)
+            self.write_secret('recovery_code',new_code)
+            self.recovery_code=new_code;self.session=secrets.token_urlsafe(32);self.csrf=secrets.token_urlsafe(32)
+            self.ticket=secrets.token_urlsafe(32);self.ticket_used=True
+            try:self.write_secret('launch_url',f'http://127.0.0.1:{self.port}/operator/{self.ticket}')
+            except OSError:pass
+            else:self.ticket_used=False
+            self.recovery_attempts.clear()
+            self.log_action('operator_recovery',None,'success','로컬 비공개 복구 코드로 운영자 세션 재발급','local-recovery')
+            return self.session
 
     def ingest_worker(self):
         self.worker_status='connecting'
@@ -272,10 +306,11 @@ class Console:
                     'blocks':list(self.blocks_cache),'firewall_error':firewall_error,
                     'last_firewall_check_at':self.last_firewall_refresh,
                     'videos':{k:v.snapshot() for k,v in self.videos.items()},'model':self.manifest,
-                    'auth':self.auth.snapshot() if self.auth else {'enabled':False}}
+                    'auth':self.auth.snapshot() if self.auth else {'enabled':False},'recovery':self.recovery.snapshot()}
 
     def close(self):
         self.stop_event.set()
+        self.recovery.close()
         if self.auth:self.auth.close()
         if self.worker and self.worker.poll() is None:
             self.worker.terminate()
@@ -329,6 +364,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',kind)
         self.send_header('Content-Length',str(len(body)))
         self.send_header('Cache-Control','no-store')
+        if getattr(self,'operator_cookie',None):
+            self.send_header('Set-Cookie',f'medsec_operator={self.operator_cookie}; Path=/; HttpOnly; SameSite=Strict')
+            self.operator_cookie=None
         if getattr(self,'trial_cookie',None):
             self.send_header('Set-Cookie',f'medsec_trial={self.trial_cookie}; Path=/; HttpOnly; SameSite=Strict')
             self.trial_cookie=None
@@ -345,7 +383,8 @@ class Handler(BaseHTTPRequestHandler):
             ticket=path.rsplit('/',1)[1]
             with self.app.lock:
                 if self.app.ticket_used or not token_matches(ticket,self.app.ticket):
-                    return self.send(403,{'error':'운영자 링크가 만료되었습니다.'})
+                    body='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>운영자 연결 복구</title><link rel="stylesheet" href="/styles.css"></head><body><main class="panel"><h1>운영자 링크가 만료되었습니다.</h1><p>관제 화면의 연결·복구에서 새 복구 코드로 운영자 세션을 재발급하세요.</p><a href="/?recover=1">관제 화면으로 이동해 세션 복구</a></main></body></html>'
+                    return self.send(403,body.encode(),'text/html; charset=utf-8')
                 self.app.ticket_used=True
             self.send_response(303)
             self.send_header('Location','/')
@@ -380,7 +419,8 @@ class Handler(BaseHTTPRequestHandler):
             if image:return self.send(200,image,'image/jpeg')
             placeholder=b'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#000"/></svg>'
             return self.send(200,placeholder,'image/svg+xml')
-        files={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/styles.css':('styles.css','text/css; charset=utf-8')}
+        files={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),
+               '/recovery.js':('recovery.js','text/javascript; charset=utf-8'),'/styles.css':('styles.css','text/css; charset=utf-8')}
         if path in files:
             name,kind=files[path]
             return self.send(200,(STATIC/name).read_bytes(),kind)
@@ -389,7 +429,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.trusted():return self.send(403,{'error':'허용되지 않은 요청입니다.'})
         path=urlsplit(self.path).path
-        if path=='/api/test/login':
+        if path in ('/api/test/login','/api/operator/recover'):
             if not (token_matches(self.headers.get('X-Test-Token',''),self.app.test_csrf) or self.trusted(post=True)):
                 return self.send(403,{'error':'시험 세션 토큰을 확인할 수 없습니다.'})
         elif not self.trusted(post=True):return self.send(403,{'error':'조치 인증을 확인할 수 없습니다.'})
@@ -401,7 +441,11 @@ class Handler(BaseHTTPRequestHandler):
             body=json.loads(self.rfile.read(length))
             if not isinstance(body,dict):raise ValueError('Object required')
             path=urlsplit(self.path).path
-            if path=='/api/test/login':
+            if path=='/api/operator/recover':
+                self.operator_cookie=self.app.recover_operator(body.get('code'))
+                result={'ok':True}
+            elif path=='/api/recovery/normal':result=self.app.recovery.submit(body)
+            elif path=='/api/test/login':
                 if not self.app.auth:return self.send(503,{'error':'OpenWrt 인증 중계기가 활성화되지 않았습니다.'})
                 result,self.trial_cookie=self.app.auth.submit(body)
             elif path=='/api/demo-event':result=self.app.demo_event()
@@ -419,6 +463,7 @@ def serve(app,port):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.daemon_threads=True
     server.app=app
+    if app is not None:app.port=server.server_port
     return server
 
 
@@ -439,6 +484,7 @@ if __name__=='__main__':
         server.server_close()
         raise
     server.app=app
+    app.port=server.server_port
     pidfile=app.output/'server.pid'
     pidfile.write_text(str(os.getpid()))
     os.chmod(pidfile,0o600)
