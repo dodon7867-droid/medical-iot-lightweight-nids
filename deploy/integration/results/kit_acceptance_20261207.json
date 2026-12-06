@@ -1,0 +1,112 @@
+{
+  "scope": "Actual native KIT VM functionality; fixture policy tests are not ML attack effectiveness",
+  "checks": [
+    {
+      "check": "Dedicated KIT topology guard; response/profile daemons and both nft tables active",
+      "passed": true
+    },
+    {
+      "check": "OpenWrt-installed extractor and team-header detector hashes match SDK builds",
+      "passed": true
+    },
+    {
+      "check": "Real remote and protected admin KIT VMs can reach virtual camera FTP before enforcement",
+      "passed": true
+    },
+    {
+      "check": "Latest WBS7 first candidate cannot trigger a block or bypass streak with forged _qualified",
+      "passed": true
+    },
+    {
+      "check": "Benign verdict resets the source streak; one subsequent candidate remains unqualified",
+      "passed": true
+    },
+    {
+      "check": "Labeled fixture triggers tier3 external IP block; actual remote TCP denied while admin TCP continues",
+      "passed": true
+    },
+    {
+      "check": "Protected admin source is not blocked even on an injected attack label",
+      "passed": true
+    },
+    {
+      "check": "Manual responder release restores the actual remote KIT connection",
+      "passed": true
+    },
+    {
+      "check": "Real live KIT packets traverse extractor -> three frozen C heads -> response JSONL -> running controller",
+      "passed": true
+    }
+  ],
+  "physical_profile_modified": false,
+  "source_branch": "codex/wbs9-response-integration",
+  "main_commit": "7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4",
+  "failed_boot_attempt": "Initial forced TCG clones did not reach usable SSH; stopped, retained logs, restarted with available KVM",
+  "initial_pipeline_attempt": "KIT image lacked timeout utility; first live attempt failed and was not counted as pass. Replaced with PID-scoped SIGTERM and FIFO drain.",
+  "response_source_sha256": "18d5393b64354098fdb011bc765eca0a4f810532f7d4df9f39b8d05988078947",
+  "native_binary_sha256": {
+    "flow_extractor": "172873c4fd0904553f5d3b491bf3c710dac9e7e36077020c7990d11a49bb49a5",
+    "detector": "8a0ddbdb841d01e02ff0e9d220102ee17c81da3b095cededfd5d3c89c1c78a10"
+  },
+  "fixture_event": {
+    "ts": "2026-12-06T15:12:37Z",
+    "src": "203.0.113.50",
+    "dst": "10.0.30.21",
+    "dport": 21,
+    "tier": 3,
+    "label": "Recon",
+    "stage": "정찰",
+    "action": "block",
+    "until": "2026-12-06T15:42:46Z",
+    "why": {
+      "integration_fixture": 1
+    },
+    "msg": "진료실 카메라: 203.0.113.50 → 10.0.30.21:21, 정찰 추정 → 1800초 외부 출발지 차단",
+    "advice": "기기 설정·접속 기록 확인, 기본 비밀번호 변경, 불필요한 외부 관리 포트 해제"
+  },
+  "live_pipeline": {
+    "native_flow_verdicts": 33,
+    "controller_verdict_delta": 33,
+    "controller_reject_delta": 0,
+    "labels": {
+      "Benign": 19,
+      "Exfiltration": 1,
+      "Lateral movement": 2,
+      "Login guess": 4,
+      "Service flood": 7
+    },
+    "automatic_actions_delta": 0,
+    "schema_features": 7,
+    "head_count": 3,
+    "accuracy_measured": false,
+    "per_source_timestamp_regressions": 0,
+    "automatic_action_events": [],
+    "traffic_intent": "Harness generated legitimate TCP service reachability probes; background VM traffic is possible. No attack scenario or independent per-packet labels were supplied."
+  },
+  "wbs7_final_policy_aligned": true,
+  "qualification": "Latest shared WBS7 config/streak/reset and WBS9 runtime input verified; complete batch equivalence, independent ML effects and WBS16 policy approval remain separate gates",
+  "active_holds_after_cleanup": 0,
+  "finished_at_unix": 1796570023.2297127,
+  "default_observe_live": {
+    "native_flow_verdicts_on_stdout": 21,
+    "controller_input_delta": 0,
+    "automatic_action_delta": 0,
+    "holds_after": 0,
+    "runner_sha256": "65ff042d5aaa60c89a6ce0b0ff09e3b2682ba650db58951607b0e43ca32df1dd"
+  },
+  "installed_response_file_sha256": {
+    "controller.uc": "f6a811b0c82f6509e012521f13e58bc9c94dcfbac61a7b8575ef8613067970b3",
+    "alert_filter.uc": "c0124eeb977ad2352959d3ccf213b61559149b50f27e6734972f795f19a4f54e",
+    "setup.uc": "ec7bc8dbe5702eab00429f82fe2f3181cc3cfdd04b743634701824d75dfa4882",
+    "profile_setup.uc": "24c01fe42667db8a5a2e2566c2d6aef0f2da090eccf92739ac78f7cb104ee90b",
+    "profile.uc": "7b480fdf10d1b26ca275d9c77418311af92c023660bc17a4fb09bf3746ee198b",
+    "responder": "d428719a8e576078b5fc9a87d9af24de905ff12d1a37cf1f6283edd99f23065c"
+  },
+  "config_migration_backup_verified": true,
+  "unit_tests": {
+    "detector_contract": 9,
+    "preflight_safe_runner": 5,
+    "total": 14
+  },
+  "original_kit_checksums_verified": true
+}

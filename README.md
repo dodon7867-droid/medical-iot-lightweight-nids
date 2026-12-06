@@ -1,5 +1,7 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
+WBS9 integration draft: [common KIT response setup, validation and current limits](deploy/integration/README.md). Physical-camera work stays on its separate branch.
+
 A network intrusion detection system small enough to run on a clinic's router
 (OpenWrt, 1 vCPU, 128 MB RAM). Three small decision trees, named by behavior, check every flow
 (about 3.7 KB of C code in total); the device tier only decides the response.

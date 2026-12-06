@@ -1,0 +1,18 @@
+#!/bin/sh
+# 9번 판정 JSON Lines → 8번 daemon의 bounded inbox.
+set -eu
+inbox=/tmp/nids/inbox
+[ -d "$inbox" ] || { echo 'Start nids-response first' >&2; exit 1; }
+seq=0
+while IFS= read -r line || [ -n "$line" ]; do
+    [ -n "$line" ] || continue
+    [ "${#line}" -le 4096 ] || { echo 'Input line too long' >&2; exit 1; }
+    while [ "$(find "$inbox" -name '*.json' | wc -l)" -ge 256 ]; do
+        [ -f /var/run/nids-response.pid ] || { echo 'Responder unavailable' >&2; exit 1; }
+        sleep 1
+    done
+    seq=$((seq+1))
+    file="$inbox/$(date +%s)-$$-$(printf '%09d' "$seq")"
+    (umask 077; printf '%s\n' "$line" > "$file.tmp")
+    mv "$file.tmp" "$file.json"
+done

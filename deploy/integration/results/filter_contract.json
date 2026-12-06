@@ -1,0 +1,25 @@
+{
+  "scope": "Actual OpenWrt ucode module, fresh in-memory filter; no enforcement or model accuracy test",
+  "decision_cases": 9,
+  "date_cases": 3,
+  "passed": 12,
+  "config": {
+    "enabled": true,
+    "window_seconds": 60,
+    "min_hits": 1,
+    "streak_k": 2,
+    "allowlist": []
+  },
+  "checks": [
+    "source streak",
+    "Benign reset",
+    "cross-behavior streak",
+    "same-source/behavior deduplication",
+    "exact60sec quiet boundary",
+    "61sec re-alert",
+    "source separation",
+    "invalid calendar date",
+    "leap day",
+    "KST timezone"
+  ]
+}

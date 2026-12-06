@@ -1,0 +1,26 @@
+{
+  "block_seconds": 1800,
+  "repeat_multiplier": 2,
+  "max_block_seconds": 7200,
+  "actions_per_60s": 5,
+  "tier2_hits": 3,
+  "tier2_window_seconds": 60,
+  "login_connections_per_60s": 10,
+  "login_poll_seconds": 10,
+  "exposure_poll_seconds": 60,
+  "max_records": 500,
+  "max_state_entries": 4096,
+  "alert_grouping": {
+    "enabled": true,
+    "window_seconds": 60,
+    "min_hits": 1,
+    "streak_k": 2,
+    "allowlist": []
+  },
+  "settings_note": "WBS 8: configs/alert_config.json (6806f8d). 출발지+행동별 1분, 최소 1건, 연속 2회, 허용 목록 없음. login_ports 기본 21·22·23; 실물 RTSP 시험 시 554 추가.",
+  "login_ports": [
+    21,
+    22,
+    23
+  ]
+}
