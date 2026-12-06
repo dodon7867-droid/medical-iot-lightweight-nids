@@ -1,0 +1,46 @@
+{
+  "scope": "Actual original-attacker-address .7 VM, not the .50 trial-role substitute; controlled access-control acceptance, not ML attack accuracy",
+  "source_ip": "203.0.113.7",
+  "camera_ip": "192.168.219.184",
+  "checks": [
+    {
+      "check": "Original .7 attacker VM reaches actual camera through OpenWrt; unauthenticated DESCRIBE receives401",
+      "passed": true
+    },
+    {
+      "check": "Actual .7 authentication failures are audited on OpenWrt and generate an explicitly labeled rule warning",
+      "passed": true
+    },
+    {
+      "check": "Correct saved camera account permits actual attacker-VM video reception before blocking",
+      "passed": true
+    },
+    {
+      "check": "Approved camera-only .7 block stops an existing video stream; kernel drops increase and normal video continues",
+      "passed": true
+    },
+    {
+      "check": "Correct credentials cannot open a new attacker connection while the IP block is active",
+      "passed": true
+    },
+    {
+      "check": "Operator release restores actual attacker reception; protected normal receiver remains live",
+      "passed": true
+    }
+  ],
+  "camera_configuration_modified": false,
+  "raw_video_saved": false,
+  "school_hotspot_field_tested": false,
+  "attacker_qemu": {
+    "name": "medsec-physical-attacker",
+    "source_disk_modified": false,
+    "private_clone": true,
+    "memory_mib": 256
+  },
+  "alert_origin": "auth_rule",
+  "operator_to_block_readback_ms": 3985.875171999396,
+  "finished_at_unix": 1796572702.514411,
+  "normal_video_live_after": true,
+  "blocks_after": 0,
+  "trial_frames_after": 0
+}

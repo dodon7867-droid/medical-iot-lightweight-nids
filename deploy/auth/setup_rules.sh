@@ -15,6 +15,7 @@ uci -q delete firewall.medsec_auth_wan || true
 uci set firewall.medsec_auth_wan=rule
 uci set firewall.medsec_auth_wan.name='MedSec auth gateway WAN'
 uci set firewall.medsec_auth_wan.src=wan
+uci add_list firewall.medsec_auth_wan.src_ip=203.0.113.7
 uci add_list firewall.medsec_auth_wan.src_ip=203.0.113.50
 uci add_list firewall.medsec_auth_wan.src_ip=203.0.113.80
 uci set firewall.medsec_auth_wan.proto=tcp
@@ -37,5 +38,5 @@ fi
 nft -f - <<NFT
 add table inet medsec_auth_gate { comment "MedSec RTSP auth gate v1"; }
 add chain inet medsec_auth_gate prerouting { type nat hook prerouting priority -100; policy accept; }
-add rule inet medsec_auth_gate prerouting iifname { "eth0", "eth1" } ip saddr { 10.0.40.10, 203.0.113.50, 203.0.113.80 } ip daddr $camera tcp dport 554 counter redirect to :8554
+add rule inet medsec_auth_gate prerouting iifname { "eth0", "eth1" } ip saddr { 10.0.40.10, 203.0.113.7, 203.0.113.50, 203.0.113.80 } ip daddr $camera tcp dport 554 counter redirect to :8554
 NFT

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a camera-only route and a two-receiver firewall for a fresh lab clone."""
+"""Render a camera-only route and a bounded lab-client firewall for a fresh lab clone."""
 import argparse
 import ipaddress
 from pathlib import Path
@@ -84,6 +84,7 @@ config rule
 '''
     for name, zone, source in [('admin-rtsp', 'inside', '10.0.40.10'),
                                ('remote-rtsp', 'wan', '203.0.113.50'),
+                               ('attacker-rtsp', 'wan', '203.0.113.7'),
                                ('router-rtsp-check', None, None)]:
         firewall += f"\nconfig rule\n    option name '{name}'\n"
         if zone:

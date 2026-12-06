@@ -70,6 +70,13 @@ class ConsoleTests(unittest.TestCase):
     def action(self,event,action='block',**kwargs):
         return {'event_id':event['id'],'action':action,'reason':'authorized unit test',**kwargs}
 
+    def test_attacker_policy_remains_camera_only_and_protects_normal_user(self):
+        policy=Policy('192.168.219.184')
+        event={'src':'203.0.113.7','dst':'192.168.219.184','dport':554,'proto':6}
+        self.assertEqual(policy.validate(event,30),('203.0.113.7','192.168.219.184',30))
+        for change in [{'src':'10.0.40.10'},{'src':'203.0.113.8'},{'dport':23},{'dst':'192.168.219.185'}]:
+            with self.assertRaises(PolicyError):policy.validate({**event,**change},30)
+
     def test_read_only_bootstrap_cannot_act(self):
         status,_,data=self.request('/api/bootstrap')
         self.assertEqual(status,200)

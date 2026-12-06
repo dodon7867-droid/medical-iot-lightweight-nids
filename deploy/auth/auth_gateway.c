@@ -137,7 +137,7 @@ static int connect_camera(void) {
 }
 static void relay(int client,struct sockaddr_in *peer) {
     Session s={0};inet_ntop(AF_INET,&peer->sin_addr,s.source,sizeof(s.source));s.port=ntohs(peer->sin_port);
-    if(strcmp(s.source,"10.0.40.10")&&strcmp(s.source,"203.0.113.50")&&strcmp(s.source,"203.0.113.80"))return;
+    if(strcmp(s.source,"10.0.40.10")&&strcmp(s.source,"203.0.113.7")&&strcmp(s.source,"203.0.113.50")&&strcmp(s.source,"203.0.113.80"))return;
     int remote=connect_camera();if(remote<0)return;
     Parser parsers[2];memset(parsers,0,sizeof(parsers));struct pollfd fds[2]={{client,POLLIN,0},{remote,POLLIN,0}};
     struct timeval timeout={3,0};setsockopt(client,SOL_SOCKET,SO_SNDTIMEO,&timeout,sizeof(timeout));

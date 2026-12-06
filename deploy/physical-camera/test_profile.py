@@ -67,7 +67,7 @@ class ProfileTests(unittest.TestCase):
             self.assertIn("option target '192.168.219.184/32'", network)
             self.assertNotIn('config forwarding', firewall)
             self.assertIn("list masq_dest '192.168.219.184/32'", firewall)
-            self.assertEqual(firewall.count("option dest_port '554'"), 3)
+            self.assertEqual(firewall.count("option dest_port '554'"), 4)
             self.assertIn("option src_ip '10.0.40.10'", firewall)
             self.assertIn("option src_ip '203.0.113.50'", firewall)
 

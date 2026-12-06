@@ -154,3 +154,16 @@ CSV·수집 로그·모델 입력·양쪽 추론 결과는 `STATE_DIR/results/`�
 
 설정 근거: [QEMU user networking](https://www.qemu.org/docs/master/system/invocation.html),
 [OpenWrt firewall](https://openwrt.org/docs/guide-user/firewall/firewall_configuration).
+
+## Original attacker-VM acceptance (WBS11)
+
+The standalone `validate_attacker.py --apply` creates a private clone of attacker.qcow2 at source203.0.113.7, on the physical-profile multicast only. Install the updated auth gateway and restart the dedicated console first. It tests actual401/authentication audit/rule warning, valid-account video, operator-approved camera TCP554 blocking of existing/new connections, normal-video continuity, and release. It terminates only its owned attacker VM and clears its test block. No firmware, camera account, Wi-Fi or recording settings are changed. The normal viewer is protected.
+
+```sh
+bash deploy/auth/install_gateway.sh --install-lab
+# Restart the dedicated console, then in a separate shell:
+python3 deploy/physical-camera/validate_attacker.py --apply
+python3 notebooks/execute_results.py
+```
+
+Current six-check evidence: deploy/integration/results/v7/original_attacker_acceptance.json. The warning is auth_rule, not ML. School field testing remains pending.

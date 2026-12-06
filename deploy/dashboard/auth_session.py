@@ -62,7 +62,7 @@ wait "$p"
             self.stop_event.wait(1)
     def ingest(self,row):
         src=str(ipaddress.IPv4Address(row['src']))
-        if src not in ('10.0.40.10','203.0.113.50','203.0.113.80') or row['dst']!=self.camera or row.get('dport')!=554 or 'password' in row:
+        if src not in ('10.0.40.10','203.0.113.7','203.0.113.50','203.0.113.80') or row['dst']!=self.camera or row.get('dport')!=554 or 'password' in row:
             raise ValueError('Invalid auth source')
         if not isinstance(row.get('id'),str) or not isinstance(row.get('result'),str):raise ValueError('Invalid auth record')
         with self.lock:
@@ -84,7 +84,7 @@ wait "$p"
             self.failures+=1
             score=self.model.score(vector);self.latest_score=score
             if score:row['ml_score']=score['decision_score']
-        if src=='203.0.113.50' and vector[0]>=3:self.raise_alert(src,vector,score)
+        if src in ('203.0.113.7','203.0.113.50') and vector[0]>=3:self.raise_alert(src,vector,score)
     def raise_alert(self,src,vector,score):
         with self.app.lock:
             prior=[e for e in self.app.events.values() if e.get('origin')=='auth_rule' and e['src']==src and e['status'] in ('pending','blocked','unconfirmed')]

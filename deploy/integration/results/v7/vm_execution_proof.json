@@ -1,0 +1,45 @@
+{
+  "scope": "read-only live OpenWrt/QEMU execution and ABI provenance; not detection accuracy",
+  "qemu": {
+    "router": {
+      "running": true,
+      "memory_mib": 128
+    },
+    "admin": {
+      "running": true,
+      "memory_mib": 192
+    },
+    "remote": {
+      "running": true,
+      "memory_mib": 192
+    }
+  },
+  "openwrt": {
+    "distribution": "OpenWrt",
+    "release": "25.12.6",
+    "architecture": "x86_64",
+    "memory_kib": "107964",
+    "detector_pid": "10363",
+    "detector_exe": "/tmp/medsec-console-XXdmbaKg/nids_detector_openwrt",
+    "detector_sha256": "8a0ddbdb841d01e02ff0e9d220102ee17c81da3b095cededfd5d3c89c1c78a10",
+    "extractor_pid": "10362",
+    "extractor_exe": "/tmp/medsec-console-XXdmbaKg/flow_extractor_openwrt",
+    "extractor_sha256": "d778ce69e3cf5e6c678b79a7cfc99527ef1ed7f9e6854bac24cea3b5d2c6d6e2",
+    "auth_gateway_sha256": "df32faacecc29af1e75b4e1ef4130b6a98ef19a1e7824f0c69f60cebb4f6b06b",
+    "auth_gateway_running": "2"
+  },
+  "native_binary_hashes_match_host_build": true,
+  "api_model_id": "82c2e5315954c4f1e61b7b6ed35703a9211c4f066f29be4953be7e0040be5696",
+  "native_schema_features": 7,
+  "native_head_count": 3,
+  "observed_labels": {
+    "flood": "MQTT attack",
+    "guess": "Benign",
+    "stage": "Benign"
+  },
+  "captured_flow_count": 18,
+  "camera_ip": "192.168.219.184",
+  "auth_alert_mode": "rule_only",
+  "school_hotspot_field_tested": false,
+  "collected_at_unix": 1796573054.311153
+}

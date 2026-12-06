@@ -19,7 +19,7 @@ class PolicyError(ValueError):
 class Policy:
     def __init__(self,camera):
         self.camera=str(ipaddress.IPv4Address(camera))
-        self.sources={'203.0.113.50','203.0.113.80'}
+        self.sources={'203.0.113.7','203.0.113.50','203.0.113.80'}
 
     def validate(self,event,ttl=300):
         try:
