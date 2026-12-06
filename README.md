@@ -378,3 +378,5 @@ let through and the profile does not list to the response module, which records 
 ## 실제 IP 카메라 실험
 
 실제 카메라용 독립 실행 프로필과 검증 방법은 [deploy/physical-camera/README.md](deploy/physical-camera/README.md), 1차 검증 결과는 [VALIDATION.md](deploy/physical-camera/VALIDATION.md)를 참조한다.
+
+WBS9/11 update (2026-12-07): [branch comparison, actual KIT integration and management-port audit](docs/WBS_BRANCH_COMPARISON_20261207.md).

@@ -1,3 +1,5 @@
+> 2026-12-07 update: this is a historical 2026-12-04 snapshot. See [current branch comparison and actual KIT integration](WBS_BRANCH_COMPARISON_20261207.md). A newer shared ZIP with the final WBS7 filter has now been obtained and tested; earlier local-ZIP gaps are historical.
+
 # WBS 2.0/2.1 alignment — 2026-12-04
 
 물리 카메라 작업 브랜치는 **physical-camera-nids**다. main에는 직접 커밋·push·PR 병합하지 않는다.
