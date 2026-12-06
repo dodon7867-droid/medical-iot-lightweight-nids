@@ -1,0 +1,11 @@
+WBS assigned-work handoff — 2026-12-07 KST
+
+Authority: user-selected WBS gid854304711, main WBS sheet. Minwoo owns9,11,17. Recording18 is Geonsik on this explicitly selected sheet; old mapping/history conflicts no longer block this work. No shared spreadsheet edits were made.
+
+WBS9: current shared-source KIT resource measurement completed. Actual sample duration100.83s, guest CPU24.33% including sampling, minimum MemAvailable17448KiB. Detector maximum sampled RSS688KiB; extractor17492KiB. PCAP dropped561/17331 received (3.24% of that capture counter): capture quality is NOT qualified. Three fixture enqueue-to-nft times(ms): 522.7, 664.5, 1237.9. This excludes packet-to-Flow and actual ML attack-detection latency.
+
+WBS11: original attacker .7 is supported only on the physical-camera branch. Six actual-camera acceptance checks passed, including authentication, real video, existing/new connection block, protected normal reception and release. Controlled warning origin is auth_rule. Final normal reception=true, active blocks0, raw video saved=false. Test attacker VM was stopped. Camera firmware/Wi-Fi/account settings unchanged.
+
+WBS17: results_overview.ipynb now reads the current JSON evidence, renders engineering tables/PNG/SVG, and explicitly leaves WBS13/15 final results pending. Team RunB has not been opened. This is an updated executable handoff, not final research signoff.
+
+Still needs human/on-site or team input: school hotspot acceptance; WBS13 final one-time evaluation and WBS15 owner results; WBS16 policy decision; final presentation/recording handoff. FTP/Telnet activation is not an added requirement.

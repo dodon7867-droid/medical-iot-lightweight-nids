@@ -58,3 +58,14 @@ NIDS_RESPONSE_MODE=respond NIDS_ALLOW_AUTOMATIC_RESPONSE=1 sh /opt/nids-detector
 The exact response connection is `flow_extractor --live-multi ... | detector --response-jsonl | /opt/nids-response/responder`. One row produces one verdict, including Benign; source order/older timestamps are preserved and labels are normalized. Diagnostics go to stderr. This raw mode applies no duplicate WBS7 filter. The latest shared controller applies enabled final source streak2, source/behavior60sec grouping with minimum1 and no allowlist. The producer sends Benign rows and does not duplicate that filter. Twelve actual ucode cases cover key semantics; full batch/live equivalence under arbitrary late input is not claimed. Off-profile and kernel connection observations are separate from model evidence. Enabling only observe mode does not turn off the WBS8 daemon's independent kernel rules; stop that service in your isolated router when testing a detector-only baseline.
 
 The supplied source is attributed in deploy/response/SOURCE_MANIFEST.json. A precompiled admin-syslog binary was excluded; its C source is retained. Installer edits only add optional SSH identity/known-hosts arguments. The newest supplied WBS8 tier/response/filter logic is unchanged; optional SSH connection arguments are the only installer adaptation.
+
+## WBS9 resource and fixture timing handoff
+
+`results/combined_resources.json` records the actual combined extractor/detector/controller/profile sample. Capture dropped561/17331 packets in that measured interval; this is not a lossless-qualified path. Fixture enqueue-to-nft timing includes SSH and excludes Flow-completion/ML detection waiting.
+
+```sh
+python3 deploy/integration/measure_resources.py --seconds 90 --output deploy/integration/results/combined_resources.json
+python3 notebooks/execute_results.py
+```
+
+Use the configured analysis environment (pandas/matplotlib). The notebook retains executed tables and PNG/SVG. Sequential Python execution is explicitly recorded; no Jupyter-kernel compatibility claim is made. Independent attack effectiveness and team WBS13/15 results remain pending.
