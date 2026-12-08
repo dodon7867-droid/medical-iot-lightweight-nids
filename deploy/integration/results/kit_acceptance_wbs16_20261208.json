@@ -1,0 +1,104 @@
+{
+  "scope": "Actual native KIT VM functionality; fixture policy tests are not ML attack effectiveness",
+  "checks": [
+    {
+      "check": "Dedicated KIT topology guard; response/profile daemons and both nft tables active",
+      "passed": true
+    },
+    {
+      "check": "OpenWrt-installed extractor and team-header detector hashes match SDK builds",
+      "passed": true
+    },
+    {
+      "check": "Real remote and protected admin KIT VMs can reach virtual camera FTP before enforcement",
+      "passed": true
+    },
+    {
+      "check": "Latest WBS7 first candidate cannot trigger a block or bypass streak with forged _qualified",
+      "passed": true
+    },
+    {
+      "check": "Benign verdict resets the source streak; one subsequent candidate remains unqualified",
+      "passed": true
+    },
+    {
+      "check": "WBS16 same-stage repetition cannot block; distinct stages required",
+      "passed": true
+    },
+    {
+      "check": "Labeled fixture triggers tier3 external IP block; actual remote TCP denied while admin TCP continues",
+      "passed": true
+    },
+    {
+      "check": "Protected admin source is not blocked even on an injected attack label",
+      "passed": true
+    },
+    {
+      "check": "Manual responder release restores the actual remote KIT connection",
+      "passed": true
+    },
+    {
+      "check": "Real live KIT packets traverse extractor -> three frozen C heads -> response JSONL -> running controller",
+      "passed": true
+    }
+  ],
+  "physical_profile_modified": false,
+  "source_branch": "codex/wbs9-response-integration",
+  "main_commit": "7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4",
+  "response_source_sha256": "18d5393b64354098fdb011bc765eca0a4f810532f7d4df9f39b8d05988078947",
+  "native_binary_sha256": {
+    "flow_extractor": "172873c4fd0904553f5d3b491bf3c710dac9e7e36077020c7990d11a49bb49a5",
+    "detector": "8a0ddbdb841d01e02ff0e9d220102ee17c81da3b095cededfd5d3c89c1c78a10",
+    "gro_ctl": "3ef37dd248b6578dba37e6c8e2a34680ccb010c65acf69e79c371134c82a6c38"
+  },
+  "fixture_event": {
+    "ts": "2026-12-08T07:17:52Z",
+    "src": "203.0.113.50",
+    "dst": "10.0.30.21",
+    "dport": 21,
+    "tier": 3,
+    "label": "Login guess",
+    "stage": "초기 침투",
+    "action": "block",
+    "until": "2026-12-08T07:48:05Z",
+    "why": {
+      "integration_fixture": 1
+    },
+    "notify": true,
+    "qualified": true,
+    "msg": "진료실 카메라: 203.0.113.50 → 10.0.30.21:21, 로그인 반복 접속 추정 → 1800초 출발지 차단",
+    "advice": "기기 설정·접속 기록 확인, 기본 비밀번호 변경, 불필요한 외부 관리 포트 해제"
+  },
+  "live_pipeline": {
+    "native_flow_verdicts": 31,
+    "controller_verdict_delta": 31,
+    "controller_reject_delta": 0,
+    "labels": {
+      "Benign": 25,
+      "Exfiltration": 1,
+      "Lateral movement": 1,
+      "Login guess": 4
+    },
+    "automatic_actions_delta": 0,
+    "schema_features": 7,
+    "head_count": 3,
+    "accuracy_measured": false,
+    "per_source_timestamp_regressions": 0,
+    "automatic_action_events": [],
+    "traffic_intent": "Harness generated legitimate TCP service reachability probes; background VM traffic is possible. No attack scenario or independent per-packet labels were supplied."
+  },
+  "wbs7_final_policy_aligned": true,
+  "qualification": "WBS7 and WBS16 response integration verified with explicit fixtures; independent ML attack accuracy remains separate",
+  "active_holds_after_cleanup": 0,
+  "finished_at_unix": 1796714342.9235208,
+  "default_observe_live": {
+    "native_flow_verdicts_on_stdout": 19,
+    "controller_input_delta": 0,
+    "automatic_action_delta": 0,
+    "holds_after": 0,
+    "runner_sha256": "f05448915165159e370bbf407fefb66155768c2542ad3e6177ca50caa7e9796c"
+  },
+  "historical_failed_boot_attempt": "Initial forced TCG clones did not reach usable SSH; stopped, retained logs, restarted with available KVM",
+  "historical_initial_pipeline_attempt": "KIT image lacked timeout utility; first live attempt failed and was not counted as pass. Replaced with PID-scoped SIGTERM and FIFO drain.",
+  "historical_notes_scope": "Earlier integration attempts, not failures of this WBS16 regression run"
+}

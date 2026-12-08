@@ -26,18 +26,18 @@ def wait_probe(role,desired,after,timeout=35):
         if any(s==desired and t>after for s,t in rows):return
         time.sleep(1)
     raise RuntimeError('Missing actual '+role+' '+desired+' probe after '+str(after))
-report={'scope':'Actual native KIT VM functionality; fixture policy tests are not ML attack effectiveness','checks':checks,'physical_profile_modified':False,'source_branch':'codex/wbs9-response-integration','main_commit':subprocess.check_output(['git','-C',str(R),'rev-parse','origin/main'],text=True).strip(),'failed_boot_attempt':'Initial forced TCG clones did not reach usable SSH; stopped, retained logs, restarted with available KVM','initial_pipeline_attempt':'KIT image lacked timeout utility; first live attempt failed and was not counted as pass. Replaced with PID-scoped SIGTERM and FIFO drain.'}
+report={'scope':'Actual native KIT VM functionality; fixture policy tests are not ML attack effectiveness','checks':checks,'physical_profile_modified':False,'source_branch':'codex/wbs9-response-integration','main_commit':subprocess.check_output(['git','-C',str(R),'rev-parse','origin/main'],text=True).strip(),'historical_failed_boot_attempt':'Initial forced TCG clones did not reach usable SSH; stopped, retained logs, restarted with available KVM','historical_initial_pipeline_attempt':'KIT image lacked timeout utility; first live attempt failed and was not counted as pass. Replaced with PID-scoped SIGTERM and FIFO drain.'}
 report['response_source_sha256']=json.loads((R/'deploy/response/SOURCE_MANIFEST.json').read_text())['sha256']
 try:
     remote("set -eu\ntest ! -e /sys/class/net/eth6\nip -o -4 addr show eth2 | grep -q '10.0.30.1/'\ntest -f /opt/nids-response/controller.uc\n/etc/init.d/nids-response running\n/etc/init.d/nids-profile running\nnft list table inet nids >/dev/null\nnft list table inet nids_profile >/dev/null\n")
     passed('Dedicated KIT topology guard; response/profile daemons and both nft tables active')
     remote('mkdir -p /opt/nids-detector')
-    scp=['scp','-O']+ssh[1:-1]+[str(S/'build/flow_extractor'),str(S/'build/detector'),str(R/'deploy/integration/run_response_pipeline.sh'),'root@127.0.0.1:/opt/nids-detector/']
+    scp=['scp','-O']+ssh[1:-1]+[str(S/'build/flow_extractor'),str(S/'build/detector'),str(S/'build/gro_ctl'),str(R/'deploy/integration/run_response_pipeline.sh'),'root@127.0.0.1:/opt/nids-detector/']
     # scp uses uppercase -P for the SSH port option.
     scp[scp.index('-p')]='-P';subprocess.run(scp,check=True,capture_output=True)
     remote('chmod 755 /opt/nids-detector/*')
-    hashes={n:hashlib.sha256((S/'build'/n).read_bytes()).hexdigest() for n in ['flow_extractor','detector']}
-    actual=remote('sha256sum /opt/nids-detector/flow_extractor /opt/nids-detector/detector')
+    hashes={n:hashlib.sha256((S/'build'/n).read_bytes()).hexdigest() for n in ['flow_extractor','detector','gro_ctl']}
+    actual=remote('sha256sum /opt/nids-detector/flow_extractor /opt/nids-detector/detector /opt/nids-detector/gro_ctl')
     assert all(v in actual for v in hashes.values());report['native_binary_sha256']=hashes
     passed('OpenWrt-installed extractor and team-header detector hashes match SDK builds')
     now=int(remote('date +%s').strip());wait_probe('remote','OPEN',now-15);wait_probe('admin','OPEN',now-15)
@@ -49,6 +49,10 @@ try:
     feed({'ts':t,'src':'203.0.113.50','dst':'10.0.30.21','dport':21,'label':'Benign'});feed(fixture);assert not state()['held']
     passed('Benign verdict resets the source streak; one subsequent candidate remains unqualified')
     feed(fixture)
+    if state().get('policy_version')==16:
+        assert not state()['held'],'Same-stage repetition must remain alert-only under WBS16'
+        passed('WBS16 same-stage repetition cannot block; distinct stages required')
+        feed(dict(fixture,label='Login guess'))
     remote("nft get element inet nids blocklist '{ 203.0.113.50 }' >/dev/null")
     wait_probe('remote','DENIED',t);wait_probe('admin','OPEN',t)
     report['fixture_event']=[e for e in map(json.loads,remote('cat /tmp/nids/events.jsonl').splitlines()) if e.get('why',{}).get('integration_fixture')==1 and e['action']=='block'][-1]
@@ -64,6 +68,7 @@ try:
 set -o pipefail
 work=/tmp/nids-wbs9-verify
 mkdir -p "$work"
+/opt/nids-detector/gro_ctl off eth0 eth1 eth2 eth3 eth4 >&2
 test ! -e "$work/flows.pipe"
 mkfifo "$work/flows.pipe"
 (cat "$work/flows.pipe" | tee "$work/flows.csv" | /opt/nids-detector/detector --response-jsonl 2>"$work/detector.log" | tee "$work/verdicts.jsonl" | /opt/nids-response/responder) &
@@ -94,7 +99,7 @@ trap - EXIT
     (S/'native_verdicts.jsonl').write_text(raw);(S/'native_verdicts.jsonl').chmod(0o600)
     passed('Real live KIT packets traverse extractor -> three frozen C heads -> response JSONL -> running controller')
     report['wbs7_final_policy_aligned']=True
-    report['qualification']='Latest shared WBS7 config/streak/reset and WBS9 runtime input verified; complete batch equivalence, independent ML effects and WBS16 policy approval remain separate gates'
+    report['qualification']='WBS7 and WBS16 response integration verified with explicit fixtures; independent ML attack accuracy remains separate'
 finally:
     try:
         feed({'op':'release','ip':'all'});report['active_holds_after_cleanup']=len(state()['held'])

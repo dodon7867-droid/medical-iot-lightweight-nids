@@ -1,7 +1,8 @@
-// WBS 8 only: device-tier response, kernel observations and JSON event log.
+// WBS 8 + 16: stage accumulation, device protections and JSON event log.
 import * as fs from 'fs';
 import * as loop from 'uloop';
 import { create, timestamp } from './alert_filter.uc';
+import { create as create_policy } from './stage_policy.uc';
 const HOME = '/opt/nids-response', TMP = '/tmp/nids';
 const cfg = json(fs.readfile(HOME + '/config.json'));
 const boot = trim(fs.readfile('/proc/sys/kernel/random/boot_id'));
@@ -30,7 +31,7 @@ function iso(t) {
     return sprintf('%04d-%02d-%02dT%02d:%02d:%02dZ',d.year,d.mon,d.mday,d.hour,d.min,d.sec);
 }
 let devices={},held={},repeats={},filter_state={},seen_login={},seen_exposure={},action_times=[];
-let model_filter;
+let model_filter,stage_policy,stage_state={};
 let totals={verdicts:0,rejected:0,actions:0};
 let records=filter(split(fs.readfile(TMP+'/events.jsonl')||'','\n'),x=>length(x));
 for (let line in split(fs.readfile(HOME+'/devices.csv'),'\n')) {
@@ -44,6 +45,7 @@ function related(v) {
 }
 function save() {
     atomic(TMP+'/state.json',sprintf('%J',{boot:boot,held:held,repeats:repeats,filter_state:model_filter.state,filter_config:cfg.alert_grouping,
+        stage_state:stage_policy.state,stage_config:cfg.stage_accumulation,policy_version:16,
         seen_login:seen_login,seen_exposure:seen_exposure,action_times:action_times,totals:totals}));
 }
 function emit(v,tier,action,until,note) {
@@ -60,6 +62,8 @@ function emit(v,tier,action,until,note) {
     let stamp=action=='unblock'||v.ts==null ? iso(time()) : (type(v.ts)=='int'?iso(v.ts):v.ts);
     let e={ts:stamp,src:v.src,dst:v.dst,dport:v.dport,tier:tier,label:v.label,
         stage:stages[v.label]||'',action:action,until:until?iso(until):'',why:v.why||{},
+        notify:action!='alert'||!v._model||v._alert==true,
+        qualified:!v._model||v._qualified==true,
         msg:name+': '+v.src+' → '+v.dst+':'+v.dport+', '+(names[v.label]||v.label)+' → '+note,advice:advice};
     // Leave room for OpenWrt syslog headers. Trim optional feature pairs,
     // keeping the same complete JSON in both local and remote logs.
@@ -74,34 +78,36 @@ function emit(v,tier,action,until,note) {
     cmd(['logger','-t','nids',text]);
 }
 function alert(v,tier,note,immediate) {
-    if(v._model && !v._alert)return;
+    // Record even sub-streak and notification-suppressed attack verdicts.
+    // notify=false distinguishes an audit record from an operator notification.
     emit(v,tier,'alert',0,note);
 }
 function apply(v,from_kernel,evidence) {
     let src=devices[v.src],dst=devices[v.dst],asset=related(v),tier=asset?asset.tier:0,now=mono();
     let key=(from_kernel?'kernel|':'model|')+v.src+'|'+v.dst;
     if(v.label=='Benign') { delete repeats[key];return; }
-    // WBS 14: a new connection outside the learned communication profile (profile.uc). Alert only:
-    // blocking or quarantine on it is the team's response-policy decision (12/5, task 16).
-    if(v.label=='Off-profile') { alert(v,tier,'알림만',true);return; }
-    if(tier<1||tier>3) {totals.rejected++;warn('No registered device tier for verdict\n');return;}
-    if(protected(v.src) || (dst && dst.tier==1) || (internal(v.src) && src && src.tier==1)) {
+    let target=null;
+    // Explicit WBS16 exception: profile reports do not enter the model streak.
+    if(v.label=='Off-profile') {
+        if(internal(v.src) && src && src.tier==3 && !protected(v.src))target='quarantine';
+        else {alert(v,tier,'명세 밖 연결, 알림만',true);return;}
+    }
+    if(protected(v.src) || (v.label!='Off-profile' && dst && dst.tier==1)) {
         alert(v,tier,'차단 금지, 알림만',false);return;
     }
-    if(v.label=='Login guess' && !from_kernel) { alert(v,tier,'모델 대입 판정은 알림만',false);return; }
-    let target=null;
-    if(!internal(v.src) && dst && dst.tier==3) target='blocklist';
-    if(!internal(v.src) && dst && dst.tier==2) {
-        let r=repeats[key]||[]; r=filter(r,t=>now-t<cfg.tier2_window_seconds);
-        // Kernel evidence is a delta of distinct new over-limit connections.
-        if(from_kernel || v._candidate)for(let i=0;i<min(evidence||1,cfg.tier2_hits);i++) push(r,now);
-        repeats[key]=slice(r,-cfg.tier2_hits);
-        if(length(r)>=cfg.tier2_hits) target='blocklist';
+    // An external flow cannot establish an internal-source attack stage.
+    if(!internal(v.src) && index(['Lateral movement','Exfiltration'],v.label)>=0) {
+        alert(v,tier,'외부 출발 내부 확산·유출 판정, 알림만',false);return;
     }
-    if(internal(v.src) && src && src.tier==3 && index(['Lateral movement','Exfiltration'],v.label)>=0) target='quarantine';
-    // WBS7 streak qualifies model evidence; quiet time only deduplicates alerts.
-    if(!from_kernel && !v._qualified)return;
-    if(!target) { alert(v,tier,'등급 정책에 따라 알림만',false);return; }
+    if(tier<1||tier>3) {alert(v,tier,'미등록 기기, 기록만(자동 대응 없음)',false);return;}
+    if(v.label!='Off-profile') {
+        let progressed=stage_policy.evaluate(v.src,v.label,now);
+        if(!from_kernel && !v._qualified) {
+            alert(v,tier,'연속 2회 미달, 기록만(자동 대응 없음)',false);return;
+        }
+        if(!progressed) {alert(v,tier,'한 단계만 관측, 알림만',false);return;}
+        target='blocklist';
+    }
     action_times=filter(action_times,t=>now-t<60);
     if(length(action_times)>=cfg.actions_per_60s) { alert(v,tier,'60초 대응 상한 도달, 알림만',true);return; }
     let id=target+'|'+v.src,old=held[id];
@@ -114,12 +120,14 @@ function apply(v,from_kernel,evidence) {
     held[id]={set:target,ip:v.src,duration:duration,expires:mono()+duration,
         first_mono:old?old.first_mono:now,last_action_mono:now,tier:tier,v:v};
     emit(v,tier,target=='quarantine'?'quarantine':'block',time()+duration,
-        sprintf('%d초 %s%s',duration,target=='quarantine'?'카메라 격리':'외부 출발지 차단',old?'(재탐지 연장)':''));
+        sprintf('%d초 %s%s',duration,target=='quarantine'?'카메라 격리':'출발지 차단',old?'(재탐지 연장)':''));
 }
 function release(id,manual) {
     let a=held[id];if(!a)return;
     if(manual && !nft('destroy element inet nids '+a.set+' { '+a.ip+' }'))return;
     emit(a.v,a.tier,'unblock',0,manual?'수동 해제':'커널 timeout 만료, 자동 해제');delete held[id];
+    stage_policy.reset(a.ip);
+    delete model_filter.state[a.ip];
 }
 function elements(name) {
     let r=cmd(['nft','-j','list','set','inet','nids',name]);if(r.code)return null;
@@ -171,10 +179,13 @@ function ingest(v) {
         if(v.ip=='all') {
             for(let k in keys(held)) release(k,true);
             nft('flush set inet nids blocklist\nflush set inet nids quarantine');
+            for(let k in keys(stage_policy.state))stage_policy.reset(k);
+            for(let k in keys(model_filter.state))delete model_filter.state[k];
         }
         else if(ip(v.ip)) {
             release('blocklist|'+v.ip,true);release('quarantine|'+v.ip,true);
             nft('destroy element inet nids blocklist { '+v.ip+' }\ndestroy element inet nids quarantine { '+v.ip+' }');
+            stage_policy.reset(v.ip);delete model_filter.state[v.ip];
         }
         return;
     }
@@ -224,6 +235,8 @@ for(let k in ['block_seconds','repeat_multiplier','max_block_seconds','actions_p
     'exposure_poll_seconds','max_records','max_state_entries'])
     if(type(cfg[k])!='int'||cfg[k]<1||cfg[k]>86400)die('Invalid config: '+k);
 if(cfg.max_records>500||cfg.max_state_entries>4096||cfg.max_block_seconds<cfg.block_seconds)die('Invalid safety limits');
+if(type(cfg.stage_accumulation)!='object'||cfg.stage_accumulation.policy!='observed_stages')
+    die('Invalid stage_accumulation');
 let grouping=cfg.alert_grouping;
 if(type(grouping)!='object'||type(grouping.enabled)!='bool'||
    type(grouping.window_seconds)!='int'||grouping.window_seconds<1||grouping.window_seconds>86400||
@@ -237,10 +250,13 @@ if(old)try {
     if(s.boot==boot) {
         held=s.held||{};repeats=s.repeats||{};
         if(sprintf('%J',s.filter_config)==sprintf('%J',cfg.alert_grouping))filter_state=s.filter_state||{};
+        if(s.policy_version==16 && sprintf('%J',s.stage_config)==sprintf('%J',cfg.stage_accumulation))
+            stage_state=s.stage_state||{};
         seen_login=s.seen_login||{};seen_exposure=s.seen_exposure||{};action_times=s.action_times||[];
     }
 }catch(e){warn('Invalid previous state ignored\n');}
 model_filter=create(grouping,cfg.max_state_entries,filter_state);
+stage_policy=create_policy(cfg.stage_accumulation,cfg.max_state_entries,stage_state);
 fs.writefile('/var/run/nids-response.pid',fs.readlink('/proc/self')+'\n');
 loop.init();let timer;
 timer=loop.timer(100,function(){tick();timer.set(1000);});loop.run();

@@ -1,8 +1,26 @@
-# Team-model producer and supplied WBS8 KIT integration
+# Team-model producer and WBS8/16 KIT integration
 
 This is common code intended for main review, built from main7f7fbd9. Physical-camera authentication/UI/real-camera settings are kept on physical-camera-nids. See [branch comparison](../../docs/WBS_BRANCH_COMPARISON_20261207.md).
 
-## Evidence and limit
+## Current WBS16 integration
+
+The reviewed wbs16-stage-response commit1d3945d is integrated into this common
+branch, with the WBS9 GRO change83556b7. Main remains unchanged. See
+[WBS16 policy](../response/lab_16_README.md) and
+[current native KIT acceptance](results/kit_acceptance_wbs16_20261208.json).
+Ten integration checks passed:31 native verdicts accepted, zero automatic actions
+in that short probe run, same-stage repetition alert-only, distinct-stage fixture
+block and protected-admin/release. Observe mode emitted19 verdicts with no
+controller input or actions. [Five targeted policy/network checks](results/wbs16_policy_acceptance_20261208.json)
+passed the three chat requirements and real virtual-camera quarantine/release.
+These fixture checks do not measure ML attack-detection accuracy.
+
+The physical camera's RTSP proxy also required GSO/TSO off after GRO alone still
+produced32768-byte payloads. That physical fix is on physical-camera-nids. Generic
+Flow RTSP classification remains unqualified; correct packet sizes do not prove
+correct classes. WBS16 has not been installed into the physical HITL profile.
+
+## Earlier WBS8 evidence and limit
 
 [Actual KIT validation](results/kit_acceptance_20261207.json) passed9 checks: active OpenWrt response/profile services, native binary hashes, real virtual-camera reachability, explicit fixture block/protected-admin/release, and33 real native Flow verdicts accepted without rejection. Four separately cloned VMs were used. All original kit checksums match.
 
@@ -33,6 +51,7 @@ Prepare the original lab-v1 images and the OpenWrt25.12.6 x86_64 musl SDK. This 
 ```sh
 python3 deploy/integration/prepare_test_kit.py --apply --sdk-dir /path/to/openwrt-sdk --kit-dir "$HOME/nids-lab/lab-v1"
 python3 deploy/integration/verify_kit_live.py --apply
+python3 deploy/integration/verify_wbs16_policy.py
 python3 deploy/integration/validate_filter.py
 python3 deploy/integration/verify_observe_mode.py --apply
 ```
@@ -55,9 +74,9 @@ sh /opt/nids-detector/run_response_pipeline.sh eth0 eth1 eth2 eth3 eth4
 NIDS_RESPONSE_MODE=respond NIDS_ALLOW_AUTOMATIC_RESPONSE=1 sh /opt/nids-detector/run_response_pipeline.sh eth0 eth1 eth2 eth3 eth4
 ```
 
-The exact response connection is `flow_extractor --live-multi ... | detector --response-jsonl | /opt/nids-response/responder`. One row produces one verdict, including Benign; source order/older timestamps are preserved and labels are normalized. Diagnostics go to stderr. This raw mode applies no duplicate WBS7 filter. The latest shared controller applies enabled final source streak2, source/behavior60sec grouping with minimum1 and no allowlist. The producer sends Benign rows and does not duplicate that filter. Twelve actual ucode cases cover key semantics; full batch/live equivalence under arbitrary late input is not claimed. Off-profile and kernel connection observations are separate from model evidence. Enabling only observe mode does not turn off the WBS8 daemon's independent kernel rules; stop that service in your isolated router when testing a detector-only baseline.
+The exact response connection is `flow_extractor --live-multi ... | detector --response-jsonl | /opt/nids-response/responder`. One row produces one verdict, including Benign; source order/older timestamps are preserved and labels are normalized. Diagnostics go to stderr. This raw mode applies no duplicate WBS7 filter. The latest shared controller applies enabled final source streak2, source/behavior60sec grouping with minimum1 and no allowlist. The producer sends Benign rows and does not duplicate that filter. Twelve actual ucode cases cover key semantics; full batch/live equivalence under arbitrary late input is not claimed. Off-profile and kernel connection observations are separate from model evidence. Enabling only observe mode does not turn off the WBS16 daemon's independent kernel/profile rules or camera Off-profile quarantine; stop that service in your isolated router when testing a detector-only baseline.
 
-The supplied source is attributed in deploy/response/SOURCE_MANIFEST.json. A precompiled admin-syslog binary was excluded; its C source is retained. Installer edits only add optional SSH identity/known-hosts arguments. The newest supplied WBS8 tier/response/filter logic is unchanged; optional SSH connection arguments are the only installer adaptation.
+The supplied source is attributed in deploy/response/SOURCE_MANIFEST.json. A precompiled admin-syslog binary was excluded; its C source is retained. The WBS8 source attribution is retained. The current response/controller, stage module, setup and configuration migration are the reviewed WBS16 revision, recorded in WBS16_INTEGRATION.json; optional SSH identity arguments are preserved.
 
 ## WBS9 resource and fixture timing handoff
 

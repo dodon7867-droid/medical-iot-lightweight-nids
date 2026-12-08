@@ -26,7 +26,7 @@ let rules='destroy table inet nids\ntable inet nids {\n'+
  '  tcp dport { '+join(', ',c.login_ports)+' } ct state new tcp flags & (syn|ack) == syn ct mark & 0x40000000 == 0 ct mark set ct mark | 0x40000000 jump count_login\n'+
  '  ip saddr { '+join(', ',safe)+' } return\n'+
  '  ip daddr { '+join(', ',life)+' } return\n'+
- '  iifname "eth1" ip saddr @blocklist counter drop\n'+
+ '  ip saddr @blocklist counter drop\n'+
  '  iifname "eth2" oifname != "eth2" ip saddr @quarantine counter drop\n'+
  ' }\n}\n';
 let state=fs.readfile(TMP+'/state.json');

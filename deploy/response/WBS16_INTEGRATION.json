@@ -1,0 +1,11 @@
+{
+  "upstream_branch": "wbs16-stage-response",
+  "upstream_commit": "1d3945d5bfc104ff9447bf00b9a33970f21e9fcf",
+  "policy_version": 16,
+  "controller_sha256": "815e1f39bf07778440858cb73b311101560b344b8be5852630b5ef7f4fd53e7e",
+  "physical_profile_installed": false,
+  "response_scope": "isolated KIT clone automatic policy; physical-camera console remains manual HITL",
+  "reviewed_merge_conflicts": 6,
+  "required_chat_conditions_verified": 3,
+  "additional_policy_network_checks": 5
+}
