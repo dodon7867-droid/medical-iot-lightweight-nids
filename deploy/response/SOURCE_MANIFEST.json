@@ -1,0 +1,30 @@
+{
+  "source": "shared project lab_8_profile/lab_8_profile.zip",
+  "shared_modified_utc": "2026-12-05T05:18:45.659Z",
+  "bytes": 31748,
+  "sha256": "18d5393b64354098fdb011bc765eca0a4f810532f7d4df9f39b8d05988078947",
+  "superseded_local_zip_sha256": "ecd8e73ff896e2c46c162d78c35823b764867f60e13336c0ba8954c661fceb71",
+  "excluded": [
+    "precompiled admin-syslog",
+    "upstream historical 검증결과.json; retained privately, not our test evidence"
+  ],
+  "original_file_sha256": {
+    "deploy/response/admin-syslog.c": "19350d4eeac16bfcb0b64797cf2177d697634460dd4c0a0381805cbdb5d4190f",
+    "deploy/response/alert_filter.uc": "c0124eeb977ad2352959d3ccf213b61559149b50f27e6734972f795f19a4f54e",
+    "deploy/response/config.example.json": "0c9992237b1d0e6853ec3c91f218c6fa4b78ed916886dd7e374e03884155d53c",
+    "deploy/response/controller.uc": "f6a811b0c82f6509e012521f13e58bc9c94dcfbac61a7b8575ef8613067970b3",
+    "deploy/response/devices.csv": "cf83d7ba74047c85260bf77714855386f222ddab286bc7bf2150d01cb4bf93ec",
+    "deploy/response/enable-remote-log.sh": "94f080b09878cd4c8482c7c96506f3fc65f73c88fec1ccdf534a4bdeaac4cf26",
+    "deploy/response/install.sh": "aa9f0f2b9f0da4ef9f952a2d25dc9a91e63cb10c0747950402e580f3a9be0973",
+    "deploy/response/INTERFACE.md": "9c2789c72952af7684a176ae31f457161cedd8c7e98912656cc2c87ab17d215f",
+    "deploy/response/nids-profile.init": "7e240abc859ad8a272233188c4c9fadb28fbe16b190379baa30c5278e4d01d9f",
+    "deploy/response/nids-response.init": "a440c17d784b98950352e21852335ff8406bdf0e3a9a47aadcf500e5d23f4b0f",
+    "deploy/response/profile.json": "03b66b4c6e621142cac82737613241bcf3e2122e131e41343fe3bdef9e5871ff",
+    "deploy/response/profile.uc": "7b480fdf10d1b26ca275d9c77418311af92c023660bc17a4fb09bf3746ee198b",
+    "deploy/response/profile_setup.uc": "24c01fe42667db8a5a2e2566c2d6aef0f2da090eccf92739ac78f7cb104ee90b",
+    "deploy/response/release.sh": "c94a6e5509ac0d7aacf67b42a26aa6db0b0654222e42b391d639892af35c7705",
+    "deploy/response/responder": "d428719a8e576078b5fc9a87d9af24de905ff12d1a37cf1f6283edd99f23065c",
+    "deploy/response/setup.uc": "ec7bc8dbe5702eab00429f82fe2f3181cc3cfdd04b743634701824d75dfa4882",
+    "deploy/response/upgrade-config.uc": "9606685a3adc2662f8f47e034bd1e45e21a2de9bb0b5e6d2621d2bbeba6194f2"
+  }
+}

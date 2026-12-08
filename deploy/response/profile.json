@@ -1,0 +1,224 @@
+{
+ "learned_on": "run A, time log runA_v2_timelog_pcap.csv",
+ "learn_min": 90,
+ "external": "wildcard",
+ "keys": 7,
+ "inside": [
+  [
+   "10.0.40.10",
+   "10.0.10.33",
+   "tcp",
+   1883
+  ],
+  [
+   "10.0.40.10",
+   "10.0.20.10",
+   "tcp",
+   22
+  ],
+  [
+   "10.0.40.10",
+   "10.0.30.21",
+   "tcp",
+   21
+  ],
+  [
+   "10.0.40.10",
+   "10.0.30.21",
+   "tcp",
+   80
+  ]
+ ],
+ "from_outside": [
+  [
+   "10.0.30.21",
+   "tcp",
+   21
+  ],
+  [
+   "10.0.30.21",
+   "tcp",
+   23
+  ],
+  [
+   "10.0.30.21",
+   "tcp",
+   80
+  ]
+ ],
+ "to_outside": [],
+ "router_note": "checked on new connections only; the kit router has no FTP conntrack helper, so deploy/response/profile_setup.uc lets FTP data pass by a rule like this file's (both ports 32768+, after FTP commands between the same two addresses)",
+ "rest_of_run": {
+  "benign": 740,
+  "benign_out": 0,
+  "sessions_caught": 2,
+  "sessions": 4,
+  "stages": {
+   "Device PW guess": "0/2",
+   "Exfiltration": "2/3",
+   "Lateral movement": "1/2",
+   "Reconnaissance": "0/3"
+  },
+  "next_to_trees": {
+   "benign_flagged": 608,
+   "benign_flagged_either": 608,
+   "attack_flows": 10,
+   "attack_flows_trees": 6,
+   "attack_flows_only_profile": 1,
+   "sessions_trees": 4,
+   "sessions_either": 4,
+   "sessions": 4,
+   "sessions_only_profile": []
+  }
+ },
+ "grid": [
+  {
+   "learn_min": 10,
+   "external": "wildcard",
+   "keys": 5,
+   "benign": 3135,
+   "benign_out": 92,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "2/3"
+   }
+  },
+  {
+   "learn_min": 10,
+   "external": "exact",
+   "keys": 5,
+   "benign": 3135,
+   "benign_out": 92,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "3/3"
+   }
+  },
+  {
+   "learn_min": 30,
+   "external": "wildcard",
+   "keys": 5,
+   "benign": 2556,
+   "benign_out": 92,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "2/3"
+   }
+  },
+  {
+   "learn_min": 30,
+   "external": "exact",
+   "keys": 5,
+   "benign": 2556,
+   "benign_out": 92,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "3/3"
+   }
+  },
+  {
+   "learn_min": 60,
+   "external": "wildcard",
+   "keys": 5,
+   "benign": 1692,
+   "benign_out": 92,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "2/3"
+   }
+  },
+  {
+   "learn_min": 60,
+   "external": "exact",
+   "keys": 5,
+   "benign": 1692,
+   "benign_out": 92,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "3/3"
+   }
+  },
+  {
+   "learn_min": 90,
+   "external": "wildcard",
+   "keys": 7,
+   "benign": 740,
+   "benign_out": 0,
+   "sessions_caught": 2,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "0/2",
+    "Exfiltration": "2/3",
+    "Lateral movement": "1/2",
+    "Reconnaissance": "0/3"
+   }
+  },
+  {
+   "learn_min": 90,
+   "external": "exact",
+   "keys": 7,
+   "benign": 740,
+   "benign_out": 0,
+   "sessions_caught": 4,
+   "sessions": 4,
+   "stages": {
+    "Device PW guess": "2/2",
+    "Exfiltration": "3/3",
+    "Lateral movement": "2/2",
+    "Reconnaissance": "3/3"
+   }
+  }
+ ],
+ "check": {
+  "time_log": "timelog.csv",
+  "flows": 41667,
+  "run": "A",
+  "benign": 41605,
+  "benign_out": 0,
+  "sessions_caught": 2,
+  "sessions": 4,
+  "stages": {
+   "Device PW guess": "0/1",
+   "Exfiltration": "1/2",
+   "Lateral movement": "1/2",
+   "Reconnaissance": "0/3"
+  },
+  "next_to_trees": {
+   "benign_flagged": 40906,
+   "benign_flagged_either": 40906,
+   "attack_flows": 8,
+   "attack_flows_trees": 5,
+   "attack_flows_only_profile": 1,
+   "sessions_trees": 3,
+   "sessions_either": 4,
+   "sessions": 4,
+   "sessions_only_profile": [
+    "A|2|Lateral movement"
+   ]
+  }
+ }
+}
