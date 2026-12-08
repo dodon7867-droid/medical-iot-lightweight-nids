@@ -1,0 +1,1367 @@
+{
+  "source": "actual VM live packets",
+  "runtime": "OpenWrt native C",
+  "response_mode": "observe",
+  "verdicts": [
+    {
+      "ts": 1796733336,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 1582.27844,
+        "Flow IAT Min": 1264,
+        "Fwd IAT Min": 1264,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 3039.51367,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 9969.3252,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 1304,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 4566.20996,
+        "Flow IAT Min": 438,
+        "Fwd IAT Min": 438,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": 4826.89746,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 147,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 147,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 147,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "10.0.30.21",
+      "dst": "203.0.113.7",
+      "dport": 36754,
+      "proto": 6,
+      "label": "Recon",
+      "why": {
+        "Flow Pkts/s": 11235.9551,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 24,
+        "w60_dports": 21
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 3944.77319,
+        "Flow IAT Min": 507,
+        "Fwd IAT Min": 507,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 147,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733339,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 147,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 4342.31934,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.30.21",
+      "dst": "10.0.40.10",
+      "dport": 53198,
+      "proto": 6,
+      "label": "Recon",
+      "why": {
+        "Flow Pkts/s": 10262.7256,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 24,
+        "w60_dports": 21
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 15384.6152,
+        "Flow IAT Min": 130,
+        "Fwd IAT Min": 130,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": 5048.74658,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.30.21",
+      "dst": "203.0.113.7",
+      "dport": 36756,
+      "proto": 6,
+      "label": "Recon",
+      "why": {
+        "Flow Pkts/s": 5481.95508,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 24,
+        "w60_dports": 21
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 2270.14746,
+        "Flow IAT Min": 881,
+        "Fwd IAT Min": 881,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 666666.688,
+        "Flow IAT Min": 3,
+        "Fwd IAT Min": 3,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 3436.42603,
+        "Flow IAT Min": 582,
+        "Fwd IAT Min": 582,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 151,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 4556.41943,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 359,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.30.21",
+      "dst": "10.0.40.10",
+      "dport": 44948,
+      "proto": 6,
+      "label": "Recon",
+      "why": {
+        "Flow Pkts/s": 22123.8945,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 23,
+        "w60_dports": 20
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": 1859.88843,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 1049.57214,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 12386,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 2421.30762,
+        "Flow IAT Min": 826,
+        "Fwd IAT Min": 826,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 2469.13574,
+        "Flow IAT Min": 810,
+        "Fwd IAT Min": 810,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 153,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 3269.30933,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.30.21",
+      "dst": "10.0.40.10",
+      "dport": 44952,
+      "proto": 6,
+      "label": "Recon",
+      "why": {
+        "Flow Pkts/s": 7785.13037,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 23,
+        "w60_dports": 20
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 126,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": 4027.88525,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 9099.18066,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 2198,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 7874.01562,
+        "Flow IAT Min": 254,
+        "Fwd IAT Min": 254,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 156,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Benign",
+      "why": {
+        "Flow Pkts/s": 4459.79004,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 7299.27002,
+        "Flow IAT Min": 274,
+        "Fwd IAT Min": 274,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.40.10",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Login guess",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 125,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": 4909.61816,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Lateral movement",
+      "why": {
+        "Flow Pkts/s": 2000000,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "10.0.30.21",
+      "dst": "203.0.113.7",
+      "dport": 38002,
+      "proto": 6,
+      "label": "Recon",
+      "why": {
+        "Flow Pkts/s": 8264.46289,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 22,
+        "w60_dports": 20
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Service flood",
+      "why": {
+        "Flow Pkts/s": 6079.02734,
+        "Flow IAT Min": 329,
+        "Fwd IAT Min": 329,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    },
+    {
+      "ts": 1796733342,
+      "src": "203.0.113.7",
+      "dst": "10.0.30.21",
+      "dport": 80,
+      "proto": 6,
+      "label": "Exfiltration",
+      "why": {
+        "Flow Pkts/s": -1,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 0,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 161,
+        "w60_dports": 1
+      }
+    }
+  ]
+}

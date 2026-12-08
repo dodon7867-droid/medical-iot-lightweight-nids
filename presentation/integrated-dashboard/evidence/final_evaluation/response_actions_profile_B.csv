@@ -1,0 +1,4 @@
+time,action,ip,dst,dport,evidence,label,flow_y,sess,seconds,renewed
+1796296528.192514,block,10.0.30.21,203.0.113.80,40014,model,Login guess,Benign,,1800,False
+1796296762.0,quarantine,10.0.30.21,10.0.20.10,22,profile,Off-profile,Lateral movement,B|2|Lateral movement,1800,False
+1796296836.0,quarantine,10.0.30.21,203.0.113.7,9000,profile,Off-profile,Exfiltration,B|3|Exfiltration,3600,True

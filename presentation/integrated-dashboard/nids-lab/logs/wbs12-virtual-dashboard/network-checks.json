@@ -1,0 +1,129 @@
+{
+  "captured_at_utc": "2026-12-07T16:21:29.965122+00:00",
+  "topology": {
+    "router": {
+      "image": "repository OpenWrt router, writable snapshot",
+      "version": [
+        "25.12.6",
+        "6.12.112 x86_64"
+      ]
+    },
+    "camera": {
+      "image": "repository Alpine camera guest, writable snapshot",
+      "address": "10.0.30.21"
+    },
+    "regular_viewer": {
+      "image": "repository OpenWrt image, provisioned as an independent client guest",
+      "address": "10.0.40.10",
+      "network": "clinic management"
+    },
+    "test_viewer": {
+      "image": "repository OpenWrt image, provisioned as an independent client guest",
+      "address": "203.0.113.7",
+      "network": "external test segment"
+    },
+    "services": "Camera, regular viewer and test viewer use separate QEMU Unix-socket links to the router. Host management is loopback only."
+  },
+  "response_implementation": {
+    "repository": "medical-iot-lightweight-nids",
+    "commit": "a8c805a20bcea3562b8cc9655a75700dd13fc829",
+    "directory": "deploy/response",
+    "event_source": "OpenWrt /tmp/nids/events.jsonl",
+    "evidence_origin": "fresh virtual network traffic",
+    "network_ledger_file": "network-events.jsonl",
+    "network_ledger_sha256": "51d747016780c69b654c53b548e5a5047ffc5d0772d1f02b8babb49d8d4f25d4",
+    "real_network_rows": 4
+  },
+  "observations": {
+    "client_console": [
+      {
+        "utc": "2026-12-07T16:19:24.298097+00:00",
+        "guest": "probe-remote",
+        "check": "external_camera_stream_before",
+        "output": "HTTP/1.0 200 OK\nreceived\n1048807\nMon Dec  7 16:19:23 UTC 2026"
+      },
+      {
+        "utc": "2026-12-07T16:19:24.302988+00:00",
+        "guest": "probe-admin",
+        "check": "known_camera_stream_before",
+        "output": "HTTP/1.0 200 OK\nreceived\n1048807\nMon Dec  7 16:19:23 UTC 2026"
+      },
+      {
+        "utc": "2026-12-07T16:19:42.835270+00:00",
+        "guest": "probe-admin",
+        "check": "permitted_unprofiled_telnet_handshake",
+        "output": "greeting_bytes\n29\nMon Dec  7 16:19:41 UTC 2026"
+      },
+      {
+        "utc": "2026-12-07T16:20:03.139230+00:00",
+        "guest": "probe-remote",
+        "check": "eleven_credential_free_ftp_connections",
+        "output": "Mon Dec  7 16:19:39 UTC 2026\nftp_220_greetings=11/11\nMon Dec  7 16:20:01 UTC 2026"
+      },
+      {
+        "utc": "2026-12-07T16:20:46.969987+00:00",
+        "guest": "probe-remote",
+        "check": "external_camera_stream_after_block",
+        "output": "received\n0\nMon Dec  7 16:20:45 UTC 2026"
+      },
+      {
+        "utc": "2026-12-07T16:20:47.139911+00:00",
+        "guest": "probe-admin",
+        "check": "known_camera_stream_after_block",
+        "output": "HTTP/1.0 200 OK\nreceived\n1048807\nMon Dec  7 16:20:46 UTC 2026"
+      }
+    ],
+    "stream_resource": "HTTP GET /stream.bin; reported byte counts include HTTP response headers. Success was checked on independent fresh requests before and after the automatic rule-based block.",
+    "established_camera_exposure_ports": [
+      21,
+      80
+    ],
+    "login_connections": {
+      "target_port": 21,
+      "send_credentials": false,
+      "completed_server_greetings": 11,
+      "window_seconds": 60,
+      "threshold": 10,
+      "response": "block",
+      "firewall_set_snapshot": "table inet nids {\n\tset blocklist {\n\t\ttype ipv4_addr\n\t\tsize 4096\n\t\tflags timeout\n\t\telements = { 203.0.113.7 timeout 30m expires 28m32s690ms }\n\t}\n}"
+    },
+    "off_profile": {
+      "source": "10.0.40.10",
+      "target_port": 23,
+      "new_connections": 1,
+      "application_data_sent": 0,
+      "service_greeting_bytes": 29
+    },
+    "benign_control": {
+      "source": "10.0.40.10",
+      "target": "10.0.30.21:80",
+      "observed_alerts": 0,
+      "scope": "events with exactly this source, destination and port in the router ledger during this run"
+    }
+  },
+  "limits": [
+    "Camera file delivery tested; video decoding and interruption of an already-running video session were not measured.",
+    "The tested block came from the connection-count rule. No operator clicked a block command as part of these six observations.",
+    "This evidence file covers network rules. See model-provenance.json for the separate passive model feature replay."
+  ],
+  "cleanup": {
+    "at_utc": "2026-12-07T16:22:45.441179+00:00",
+    "guests_stopped": [
+      "probe-admin",
+      "probe-remote",
+      "camera",
+      "router"
+    ],
+    "management_ports_closed": [
+      31981,
+      31982
+    ],
+    "temporary_ssh_key_removed": true,
+    "base_images_verified_against_kit_sha256_manifest": {
+      "openwrt.img": "7097bf39935695a136390676d783d816a8448faf9b8a2608ae1d530c653a4131",
+      "camera.qcow2": "6af25ab4869ed003c093ce8549105dcb8dcf3ee17cce4ed23caf8ce6a7677a4a",
+      "admin.qcow2": "99792e78832486416fc1060506b72ed63aae0197462075c046c1662f53f9e8b2",
+      "remote.qcow2": "0097920ec1999f754123ad22547b54ec8e4c3fcec12cfc39a0dc7a392c576d8e"
+    }
+  }
+}

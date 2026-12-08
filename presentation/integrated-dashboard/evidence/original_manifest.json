@@ -1,0 +1,159 @@
+{
+  "source": "/mnt/d/Downloads/nids-dashboard.zip",
+  "zip_sha256": "e6141104409decebf103b03bd9bb5f662a67d331b39067388b5cf0c65d128327",
+  "uncompressed_bytes": 504618,
+  "entries": [
+    {
+      "path": "nids-dashboard/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/.DS_Store",
+      "bytes": 14340
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/._.DS_Store",
+      "bytes": 120
+    },
+    {
+      "path": "nids-dashboard/deploy/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/nids-lab/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/AI_SETUP_PROMPT.ko.md",
+      "bytes": 2680
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/._AI_SETUP_PROMPT.ko.md",
+      "bytes": 176
+    },
+    {
+      "path": "nids-dashboard/presentation/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/deploy/.DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/deploy/._.DS_Store",
+      "bytes": 120
+    },
+    {
+      "path": "nids-dashboard/deploy/response/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/nids-lab/.DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/nids-lab/._.DS_Store",
+      "bytes": 120
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/presentation/nids-presentation.html",
+      "bytes": 269237
+    },
+    {
+      "path": "nids-dashboard/presentation/.DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/presentation/._.DS_Store",
+      "bytes": 120
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/presentation/operator_relay.py",
+      "bytes": 19275
+    },
+    {
+      "path": "nids-dashboard/presentation/manual_relay.py",
+      "bytes": 22371
+    },
+    {
+      "path": "nids-dashboard/deploy/response/profile.json",
+      "bytes": 4183
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/.DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/nids-lab/logs/._.DS_Store",
+      "bytes": 120
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/.DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/presentation/lab/._.DS_Store",
+      "bytes": 120
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/response-a8c805a.tar",
+      "bytes": 51200
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/bin/",
+      "bytes": 0
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/heartbeat.sh",
+      "bytes": 991
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/scenario_probe.py",
+      "bytes": 7312
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/dashboard_lab.py",
+      "bytes": 13496
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/network-events.jsonl",
+      "bytes": 2102
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/model-verdicts.jsonl",
+      "bytes": 2612
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/model-features.csv",
+      "bytes": 1270
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/model-events.jsonl",
+      "bytes": 2642
+    },
+    {
+      "path": "nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/network-checks.json",
+      "bytes": 4987
+    },
+    {
+      "path": "__MACOSX/nids-dashboard/nids-lab/logs/wbs12-virtual-dashboard/._network-checks.json",
+      "bytes": 276
+    },
+    {
+      "path": "nids-dashboard/presentation/lab/bin/nids-replay-x86_64",
+      "bytes": 43768
+    }
+  ]
+}

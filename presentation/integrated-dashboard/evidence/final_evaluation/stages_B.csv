@@ -1,0 +1,5 @@
+stage,flows,trees,profile,either
+Device PW guess,3,1,0,1
+Exfiltration,5,0,3,3
+Lateral movement,4,1,1,2
+Reconnaissance,3,0,0,0

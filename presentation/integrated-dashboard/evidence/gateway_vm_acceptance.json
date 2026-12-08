@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "check": "Presentation gateway serves both views without granting anonymous actions or camera JPEG access",
+      "passed": true
+    },
+    {
+      "check": "Both separate VM clients receive the actual camera HTTP fixture",
+      "passed": true
+    },
+    {
+      "check": "All seven recorded diagnostics execute with current source-built model; original timestamps and endpoints retained; no replay becomes action candidate",
+      "passed": true
+    },
+    {
+      "check": "Actual live packets produce native C verdicts independently of saved replay",
+      "passed": true,
+      "rows": 80,
+      "labels": [
+        "Benign",
+        "Exfiltration",
+        "Lateral movement",
+        "Login guess",
+        "Recon",
+        "Service flood"
+      ],
+      "max_payload": 1448,
+      "negative_rate_rows": 38,
+      "accuracy_estimated": false
+    },
+    {
+      "check": "WBS16 correctly keeps real connection-count warning alert-only; it is not ML evidence",
+      "passed": true
+    },
+    {
+      "check": "Operator-approved actual VM alert blocks test HTTP path while normal VM receipt count grows",
+      "passed": true
+    },
+    {
+      "check": "Release restores both actual VM HTTP receivers",
+      "passed": true
+    }
+  ],
+  "started_at": 1796733340.1259356,
+  "physical_configuration_changed": false,
+  "native_sample": {
+    "rows": 80,
+    "labels": [
+      "Benign",
+      "Exfiltration",
+      "Lateral movement",
+      "Login guess",
+      "Recon",
+      "Service flood"
+    ],
+    "max_payload": 1448,
+    "negative_rate_rows": 38,
+    "accuracy_estimated": false
+  },
+  "actual_connection_rule_event": {
+    "src": "203.0.113.7",
+    "dst": "10.0.30.21",
+    "dport": 21,
+    "tier": 3,
+    "label": "Login guess",
+    "stage": "\ucd08\uae30 \uce68\ud22c",
+    "action": "alert",
+    "until": "",
+    "msg": "\uc9c4\ub8cc\uc2e4 \uce74\uba54\ub77c: 203.0.113.7 \u2192 10.0.30.21:21, \ub85c\uadf8\uc778 \ubc18\ubcf5 \uc811\uc18d \ucd94\uc815 \u2192 \ud55c \ub2e8\uacc4\ub9cc \uad00\uce21, \uc54c\ub9bc\ub9cc",
+    "advice": "\uae30\uae30 \uc124\uc815\u00b7\uc811\uc18d \uae30\ub85d \ud655\uc778, \uae30\ubcf8 \ube44\ubc00\ubc88\ud638 \ubcc0\uacbd, \ubd88\ud544\uc694\ud55c \uc678\ubd80 \uad00\ub9ac \ud3ec\ud2b8 \ud574\uc81c",
+    "ts": "2026-12-08T12:34:25Z",
+    "notify": true,
+    "qualified": true,
+    "why": {
+      "login_connections_in_60s_bucket": 12,
+      "over_limit_new_connections": 2,
+      "threshold": 10,
+      "window_seconds": 60
+    },
+    "id": "02344a6dec1f45c19296904e",
+    "source": "router",
+    "scenario": 2
+  },
+  "manual_review_event": {
+    "src": "203.0.113.7",
+    "dst": "10.0.30.21",
+    "dport": 21,
+    "tier": 3,
+    "label": "Exposure",
+    "stage": "\ub178\ucd9c",
+    "action": "alert",
+    "until": "",
+    "msg": "\uc9c4\ub8cc\uc2e4 \uce74\uba54\ub77c: 203.0.113.7 \u2192 10.0.30.21:21, \uad00\ub9ac \ud3ec\ud2b8 \uc678\ubd80 \ub178\ucd9c \u2192 \uc678\ubd80 \uad00\ub9ac \ud3ec\ud2b8 \ub178\ucd9c, \uacf5\uaca9 \uc804 \uc608\ubc29 \uc54c\ub9bc",
+    "advice": "\uae30\ubcf8 \uacc4\uc815\u00b7\ube44\ubc00\ubc88\ud638 \ubcc0\uacbd, \ud3ec\ud2b8\ud3ec\uc6cc\ub529\u00b7UPnP \ud574\uc81c, \uc678\ubd80 \uc720\uc9c0\ubcf4\uc218 \uacc4\uc815\u00b7\ubd88\ud544\uc694\ud55c Telnet\u00b7FTP \ube44\ud65c\uc131\ud654, \ud38c\uc6e8\uc5b4 \uac31\uc2e0",
+    "ts": "2026-12-08T12:34:44Z",
+    "notify": true,
+    "qualified": true,
+    "why": {
+      "established_connection": 1
+    },
+    "id": "64a1cc8a77498e0d20d97a4c",
+    "source": "router",
+    "scenario": 1
+  },
+  "passed": true,
+  "finished_at": 1796733368.10351
+}

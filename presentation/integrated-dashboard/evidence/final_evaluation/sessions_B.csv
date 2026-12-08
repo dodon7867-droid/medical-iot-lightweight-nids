@@ -1,0 +1,5 @@
+sess,label,flows,trees,filters,profile_only,profile
+B|1|Device PW guess,Device PW guess,3,True,False,False,False
+B|3|Exfiltration,Exfiltration,5,False,False,True,True
+B|2|Lateral movement,Lateral movement,4,True,False,True,True
+B|0|Reconnaissance,Reconnaissance,3,False,False,False,False

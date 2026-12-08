@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "check": "Presentation gateway serves both views without granting anonymous actions or camera JPEG access",
+      "passed": true
+    },
+    {
+      "check": "Both separate VM clients receive the actual camera HTTP fixture",
+      "passed": true
+    },
+    {
+      "check": "All seven recorded diagnostics execute with current source-built model; original timestamps and endpoints retained; no replay becomes action candidate",
+      "passed": true
+    },
+    {
+      "check": "Actual live packets produce native C verdicts independently of saved replay",
+      "passed": true,
+      "rows": 80,
+      "labels": [
+        "Benign",
+        "Exfiltration",
+        "Lateral movement",
+        "Login guess",
+        "Recon",
+        "Service flood"
+      ],
+      "max_payload": 1448,
+      "negative_rate_rows": 44,
+      "accuracy_estimated": false
+    },
+    {
+      "check": "Release restores both actual VM HTTP receivers",
+      "passed": true
+    }
+  ],
+  "started_at": 1796733115.08739,
+  "physical_configuration_changed": false,
+  "native_sample": {
+    "rows": 80,
+    "labels": [
+      "Benign",
+      "Exfiltration",
+      "Lateral movement",
+      "Login guess",
+      "Recon",
+      "Service flood"
+    ],
+    "max_payload": 1448,
+    "negative_rate_rows": 44,
+    "accuracy_estimated": false
+  },
+  "passed": false,
+  "error": "No actual connection-rule block observed",
+  "finished_at": 1796733169.2467551
+}
