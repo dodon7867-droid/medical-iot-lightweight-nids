@@ -1,0 +1,13 @@
+{
+  "source": "deploy/response/config.example.json + devices.csv on codex/wbs9-response-integration 6d74d09 (WBS 16 1d3945d)",
+  "block_seconds": 1800,
+  "repeat_multiplier": 2,
+  "max_block_seconds": 7200,
+  "actions_per_60s": 5,
+  "login_connections_per_60s": 10,
+  "login_ports": [
+    21,
+    22,
+    23
+  ]
+}

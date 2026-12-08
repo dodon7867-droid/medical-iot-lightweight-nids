@@ -10,8 +10,9 @@ stage 9). Three configurations on the same recording:
                  as profile.uc does on the router). Offline approximation: the router checks only connections
                  its firewall let through, while the recording also holds flows the firewall dropped.
                  The stage accumulation (WBS 16) decides the response (alert, block, quarantine), not what is
-                 alerted, so it does not change these counts. Once its rules are fixed, add its response levels
-                 (e.g. benign sources blocked) here, before the one run on recording B.
+                 alerted, so it does not change these counts. Its response levels are replayed by
+                 s11_response.py (rules fixed 12/8, configs/response_wbs16.json + configs/devices_lab.csv):
+                 benign-triggered blocks/quarantines and how fast each attack session's source was held.
 Per configuration: false alerts (and per day), attack sessions caught, delay of the first alert per session.
 Flow level: attack flows per stage flagged by the trees and by the profile, benign flows flagged.
 
@@ -26,6 +27,7 @@ import argparse, json, os, pickle
 import numpy as np, pandas as pd
 
 import alerts as AL
+import s11_response as RP
 from common import log
 from s09_profile import load, key
 
@@ -38,6 +40,7 @@ ap.add_argument('--flows', required=True); ap.add_argument('--timelog', required
 ap.add_argument('--margin', type=int, default=2); ap.add_argument('--clock-offset', type=float, default=None)
 ap.add_argument('--model', default='outputs/detectors_k7.pkl'); ap.add_argument('--config', default='configs/alert_config.json')
 ap.add_argument('--profile', default='configs/profile_lab.json'); ap.add_argument('--allow', default='configs/allowlist_lab.json')
+ap.add_argument('--response', default='configs/response_wbs16.json'); ap.add_argument('--devices', default='configs/devices_lab.csv')
 ap.add_argument('--final', action='store_true', help='only for the one final evaluation on recording B')
 a = ap.parse_args()
 isB = str(a.run).strip().upper().endswith('B')
@@ -131,4 +134,24 @@ log('[SESSIONS]\n' + per.to_string(index=False))
 table.to_csv(os.path.join(RES, f'three_configs_{a.run}.csv'), index=False)
 per.to_csv(os.path.join(RES, f'sessions_{a.run}.csv'), index=False)
 pd.DataFrame(stage_rows).to_csv(os.path.join(RES, f'stages_{a.run}.csv'), index=False)
+
+# response levels (WBS 16) for the full system with and without the profile
+F['end'] = d.sec.values + d['Flow Duration'].values / 1e6
+rcfg = dict(streak_k=cfg['streak_k'], response=json.load(open(a.response, encoding='utf-8')))
+dev = RP.devices(a.devices)
+rrows = []
+for tag, om in (('2 + filters -> WBS16 response', np.zeros(len(F), bool)), ('3 + profile -> WBS16 response', off)):
+    acts = RP.simulate(F, beh, om, rcfg, dev)
+    rr, RS, RA = RP.score(F, acts, hours)
+    rrows.append(dict(config=tag, actions=rr['actions'], wrong_actions=rr['wrong_actions'],
+                      wrong_per_day=round(rr['wrong_per_day'], 1), wrong_sources=' '.join(rr['wrong_sources']),
+                      sessions_held=f'{rr["held"]}/{rr["sessions"]}', delay_med_s=rr['delay_med'], delay_max_s=rr['delay_max']))
+    log(f'[RESPONSE {tag}] sessions\n' + RS.to_string(index=False))
+    if len(RA): log(f'[RESPONSE {tag}] actions\n' + RA.to_string(index=False))
+    n = 'profile' if tag.startswith('3') else 'filters'
+    RS.to_csv(os.path.join(RES, f'response_sessions_{n}_{a.run}.csv'), index=False)
+    RA.to_csv(os.path.join(RES, f'response_actions_{n}_{a.run}.csv'), index=False)
+R = pd.DataFrame(rrows)
+log(f'\n==== run {a.run}: response levels (WBS 16) ====\n' + R.to_string(index=False))
+R.to_csv(os.path.join(RES, f'response_{a.run}.csv'), index=False)
 log('[SAVED]', RES)

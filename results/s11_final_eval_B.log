@@ -1,0 +1,47 @@
+[FIXED] model outputs/detectors_k7.pkl (lab_K=100), alert settings N=1 M=1 k=2 allowlist=off, profile 7 keys
+[RUN B] 4255 flows, benign hours 2.21, attack flows {'Exfiltration': 5, 'Lateral movement': 4, 'Device PW guess': 3, 'Reconnaissance': 3}
+[FLOWS] benign flagged by the trees 129/4240, outside the profile 0/4240
+[FLOWS] attack flows by stage
+           stage  flows  trees  profile  either
+ Device PW guess      3      1        0       1
+    Exfiltration      5      0        3       3
+Lateral movement      4      1        1       2
+  Reconnaissance      3      0        0       0
+
+==== run B: three configurations (2.21 benign hours) ====
+     config  false_alerts  false_per_day sessions_caught  delay_med_s  delay_max_s
+    1 trees            20          216.8             2/4          9.5         10.0
+2 + filters             4           43.4             0/4          NaN          NaN
+3 + profile             4           43.4             2/4          3.5          4.0
+[SESSIONS]
+                sess            label  flows  trees  filters  profile_only  profile
+ B|1|Device PW guess  Device PW guess      3   True    False         False    False
+    B|3|Exfiltration     Exfiltration      5  False    False          True     True
+B|2|Lateral movement Lateral movement      4   True    False          True     True
+  B|0|Reconnaissance   Reconnaissance      3  False    False         False    False
+[RESPONSE 2 + filters -> WBS16 response] sessions
+                sess            label      source  held action evidence  delay_s
+  B|0|Reconnaissance   Reconnaissance 203.0.113.7 False                      NaN
+ B|1|Device PW guess  Device PW guess 203.0.113.7 False                      NaN
+B|2|Lateral movement Lateral movement  10.0.30.21  True  block    model      0.0
+    B|3|Exfiltration     Exfiltration  10.0.30.21  True  block    model      0.0
+[RESPONSE 2 + filters -> WBS16 response] actions
+        time action         ip          dst  dport evidence       label flow_y sess  seconds  renewed
+1.796297e+09  block 10.0.30.21 203.0.113.80  40014    model Login guess Benign          1800    False
+[RESPONSE 3 + profile -> WBS16 response] sessions
+                sess            label      source  held action evidence  delay_s
+  B|0|Reconnaissance   Reconnaissance 203.0.113.7 False                      NaN
+ B|1|Device PW guess  Device PW guess 203.0.113.7 False                      NaN
+B|2|Lateral movement Lateral movement  10.0.30.21  True  block    model      0.0
+    B|3|Exfiltration     Exfiltration  10.0.30.21  True  block    model      0.0
+[RESPONSE 3 + profile -> WBS16 response] actions
+        time     action         ip          dst  dport evidence       label           flow_y                 sess  seconds  renewed
+1.796297e+09      block 10.0.30.21 203.0.113.80  40014    model Login guess           Benign                          1800    False
+1.796297e+09 quarantine 10.0.30.21   10.0.20.10     22  profile Off-profile Lateral movement B|2|Lateral movement     1800    False
+1.796297e+09 quarantine 10.0.30.21  203.0.113.7   9000  profile Off-profile     Exfiltration     B|3|Exfiltration     3600     True
+
+==== run B: response levels (WBS 16) ====
+                       config  actions  wrong_actions  wrong_per_day wrong_sources sessions_held  delay_med_s  delay_max_s
+2 + filters -> WBS16 response        1              1           10.8    10.0.30.21           2/4          0.0          0.0
+3 + profile -> WBS16 response        3              1           10.8    10.0.30.21           2/4          0.0          0.0
+[SAVED] results/final
