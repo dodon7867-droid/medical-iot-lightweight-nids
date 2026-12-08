@@ -4,6 +4,7 @@ umask 077
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 source "$root/deploy/physical-camera/common.sh"
+bash "$HERE/configure_gro.sh" --apply eth0 eth1
 work=$("${SSH[@]}" mktemp -d /tmp/medsec-nat-audit.XXXXXXXX)
 [[ "$work" =~ ^/tmp/medsec-nat-audit\.[A-Za-z0-9]+$ ]] || die 'Bad audit workspace'
 output="$STATE_DIR/results/nat-audit-$(date -u +%Y%m%dT%H%M%SZ)"

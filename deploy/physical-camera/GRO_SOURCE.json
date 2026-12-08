@@ -1,0 +1,8 @@
+{
+  "origin_branch": "codex/wbs9-response-integration",
+  "origin_commit": "83556b78608551973b0749c9f8d6cc89e454d0f3",
+  "gro_ctl_sha256": "a6a8246f45eafb3a90ea910c458acfead5e8d6e846eb925725f68b124870d976",
+  "physical_extension": "offload_ctl.c; disable and verify TSO/GSO/GRO on captured eth0/eth1",
+  "camera_firmware_or_host_nic_modified": false,
+  "physical_human_approval_preserved": true
+}

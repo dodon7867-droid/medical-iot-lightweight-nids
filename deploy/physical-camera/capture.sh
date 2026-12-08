@@ -2,6 +2,7 @@
 # Finite capture; raw Flow records stay outside the Git repository.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
+bash "$HERE/configure_gro.sh" --apply eth0 eth1
 seconds=${1:-60}
 [[ "$seconds" =~ ^[0-9]+$ ]] && (( seconds >= 5 && seconds <= 300 )) || die '수집 시간은 5~300초입니다.'
 SDK_DIR=${SDK_DIR:-$HOME/medsec-lab/tools/openwrt-sdk/openwrt-sdk-25.12.6-x86-64_gcc-14.3.0_musl.Linux-x86_64}

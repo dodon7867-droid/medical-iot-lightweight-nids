@@ -13,8 +13,9 @@ flock -n 9 || die '이 실험 환경의 관제 서버가 이미 실행 중입니
 for binary in nids_detector_openwrt flow_extractor_openwrt; do
   [[ -x "$binary_dir/$binary" ]] || die '선택한 모델의 네이티브 빌드를 먼저 실행하세요.'
 done
+bash "$here/../physical-camera/build_gro.sh"
 work=$("${SSH[@]}" mktemp -d /tmp/medsec-console-XXXXXXXX)
 [[ "$work" =~ ^/tmp/medsec-console-[A-Za-z0-9]+$ ]] || die '잘못된 원격 작업 경로입니다.'
-"${SCP[@]}" "$binary_dir/nids_detector_openwrt" "$binary_dir/flow_extractor_openwrt" "root@127.0.0.1:$work/"
+"${SCP[@]}" "$binary_dir/nids_detector_openwrt" "$binary_dir/flow_extractor_openwrt" "$STATE_DIR/build/gro_ctl_openwrt" "$STATE_DIR/build/offload_ctl_openwrt" "$here/../physical-camera/gro_guard.sh" "root@127.0.0.1:$work/"
 python3 "$here/command.py" "$STATE_DIR" "$work" "$CAMERA_IP"
 exec "$PYTHON" -u "$here/server.py" --state "$STATE_DIR" --camera "$CAMERA_IP" --command-file "$STATE_DIR/console/live_command.json" "$@"

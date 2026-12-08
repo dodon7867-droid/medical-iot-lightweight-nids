@@ -17,7 +17,8 @@ def write(state,work,camera):
          '-o','ConnectTimeout=4','-p',os.environ.get('MGMT_SSH','2223'),'root@127.0.0.1']
     start=f'''set -eu
 cd {work}
-chmod +x nids_detector_openwrt flow_extractor_openwrt
+chmod +x nids_detector_openwrt flow_extractor_openwrt gro_ctl_openwrt gro_guard.sh offload_ctl_openwrt
+./gro_guard.sh eth0 eth1
 mkfifo flows.fifo
 flow=; detector=
 cleanup() {{ [ -z "$flow" ] || kill -INT "$flow" 2>/dev/null || true; [ -z "$detector" ] || kill -TERM "$detector" 2>/dev/null || true; }}
@@ -40,7 +41,7 @@ done
 '''
     output=state/'console/live_command.json'
     output.write_text(json.dumps({'start':ssh+['sh -c '+shlex.quote(start)],'stop':ssh+['sh -c '+shlex.quote(stop)],
-                                 'capture':{'mode':'nat-client-edges','peer':camera,'interfaces':['eth0','eth1']}}))
+                                 'capture':{'mode':'nat-client-edges','peer':camera,'interfaces':['eth0','eth1'],'gro_required_off':True,'segmentation_offload_required_off':True,'gro_readback_required':True}}))
     output.chmod(0o600)
 
 
