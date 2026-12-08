@@ -1,0 +1,29 @@
+{
+  "block_seconds": 1800,
+  "repeat_multiplier": 2,
+  "max_block_seconds": 7200,
+  "actions_per_60s": 5,
+  "tier2_hits": 3,
+  "tier2_window_seconds": 60,
+  "login_connections_per_60s": 10,
+  "login_poll_seconds": 10,
+  "exposure_poll_seconds": 60,
+  "max_records": 500,
+  "max_state_entries": 4096,
+  "alert_grouping": {
+    "enabled": true,
+    "window_seconds": 60,
+    "min_hits": 1,
+    "streak_k": 2,
+    "allowlist": []
+  },
+  "stage_accumulation": {
+    "policy": "observed_stages"
+  },
+  "settings_note": "WBS16 수위표 우선. 한 단계 반복은 알림만, 같은 출발지에서 서로 다른 단계 누적은 시간 제한 차단. 카메라 Off-profile 격리, 외부 확산·유출 알림만, 연속 미달도 기록. 판정 도착 순서로 단계를 버리지 않으며 임의의 누적 만료 시간을 추가하지 않음.",
+  "login_ports": [
+    21,
+    22,
+    23
+  ]
+}
