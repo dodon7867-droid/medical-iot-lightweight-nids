@@ -2776,7 +2776,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             </dl>
           </aside>
         </div>
-        <aside class="notes">In our proposed design, the patient monitor sends patient readings, the clinical server runs in its own zone, and the clinic owner can view the camera remotely. The service provider can connect for authorized maintenance. OpenWrt routes traffic between zones while the detector examines packet copies and connection records. The response policy checks the device’s role before changing the firewall. For a patient monitor, it records an alert and keeps the connection open. The operator can review those decisions in the dashboard.</aside>
+        <aside class="notes">This is the proposed clinical topology, not a hospital deployment. In the KIT policy, camera-origin off-profile activity may quarantine the camera. An external source labeled lateral movement or exfiltration is alert-only. The physical extension instead uses operator-approved viewer IP blocks, protecting the normal viewer. These policies are intentionally distinct.</aside>
       </section>
       <section class="slide ml-detection" id="slide-4" data-title="Three trees, seven features, 3.7 KB of C code" aria-labelledby="ml-heading">
         <div class="slide-body ml-layout">
@@ -2847,7 +2847,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             </section>
           </div>
         </div>
-        <aside class="notes">These are our results before we retrained with clinic-lab traffic. We corrected 31,921 labels in MedSec-25. From 28 flow features and four measures of recent source activity, we selected seven inputs for all three trees. We used a time-ordered split of 56 percent for training, 14 percent for validation and 30 percent for testing. The three compiled trees took up 3,667 bytes and matched scikit-learn on all 60,000 sampled predictions. That let us run the models in C on a router with about 57 MB free.</aside>
+        <aside class="notes">This slide reports the original MedSec-only baseline, before the final K=100 trees. Its 3,667-byte size and baseline metrics must not be presented as final Run B results. Current final trees have 105, 23 and 323 nodes, use 3,843 bytes of headers, and show Python/C prediction parity on 60,000 rows. Prediction parity is not attack accuracy. Final independent lab results are on slide seven.</aside>
       </section>
       <section class="slide device-profile" id="slide-5" data-notes-key="device-profile" data-title="A second opinion on who talks to whom" aria-labelledby="profile-title">
         <div class="slide-body profile-layout">
@@ -2961,7 +2961,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             </div>
           </div>
         </div>
-        <aside class="notes">The event log and receipt times use Korea Standard Time. Observe the two receivers. In a virtual lab their status comes from separate camera requests. Choose a scenario and press Enter to replay the recorded detection. Review the source in the access decision panel and confirm or keep streaming. A confirmed manual hold applies to the test viewer’s camera path. The normal receiver continues to be measured independently.</aside>
+        <aside class="notes">Select one environment. In VM mode, live receipt means an actual HTTP fixture received by separate guests; it is not physical camera video. Scenario replay re-infers saved features and retains recorded timestamps; REPLAY events do not become current response candidates. The virtual-probe page generates bounded real lab traffic. In physical mode the normal video is authenticated and live; the trial starts black. Correct camera ID/PW permits video. The authentication model completes after ten seconds idle. Review an ML-origin event, approve a trial-IP block, verify the existing receiver stops while normal video continues, then release and reauthenticate. Do not substitute a count-rule warning for ML evidence.</aside>
       </section>
       <section class="slide router-dashboard" id="slide-7" data-notes-key="virtual-alert-trends" data-title="Alerts per minute" aria-labelledby="dash-trends-title">
         <div class="slide-body op-layout">
@@ -2973,7 +2973,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
           </div>
           <details id="dash-chart-values"><summary>Minute-by-minute values</summary><div class="op-data-wrap"><table id="dash-chart-data"><caption>Alarm counts by scenario and minute in Korea Standard Time (KST)</caption><thead></thead><tbody></tbody></table></div></details>
         </div>
-        <aside class="notes">Each line connects one-minute alarm counts for a scenario in Korea Standard Time. Point to a minute to compare all seven values, including zeros. Select a scenario to isolate its count, or open the table for exact values. The connection-counter and model login alarms are counted separately. The movement and exfiltration labels share scenario six. An operator’s decision does not create another alarm.</aside>
+        <aside class="notes">The default view now shows immutable final Run B results from main 822c259: false alerts 20 to 4; sessions caught two of four, zero of four, then two of four with the device profile. Recon was missed. The benign recording lasts only 2.21 hours; 43.4 alerts per day is an extrapolation. The zero-second held-session response metric overlaps a prior benign-source block, so it is not instant detection. The WBS15 KIT report is separate team-reported evidence: 25 normal tasks had zero final-policy blocks, and fast camera quarantine was profile-driven. Our physical extension passed six fresh functional checks. These are three different scopes. The original scenario trend chart is available only as an appendix with trends=1.</aside>
       </section>
       <section class="slide reference-page" id="slide-8" data-notes-key="4" data-title="References" aria-labelledby="references-title">
         <div class="slide-body reference-layout">
@@ -2988,7 +2988,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
               <li><div class="citation"><a href="https://www.rfc-editor.org/rfc/rfc8520.html" target="_blank" rel="noopener noreferrer">Manufacturer Usage Description Specification</a><p>Internet Engineering Task Force · RFC 8520 · March 2019</p></div></li>
           </ol>
         </div>
-        <aside class="notes">The two Yonhap reports document the camera investigation and the monitoring figures. The hearing, pump study and product listing are the sources for our comparison of security options. The MedSec-25 entry links to the public training dataset. The Manufacturer Usage Description specification describes how vendors document expected device connections.</aside>
+        <aside class="notes">Sources include the original background references and newly linked source code, frozen results, dataset URL and reproduction guide. The original links do not establish clinical effectiveness of this prototype. Localhost pages require the prepared laptop and are not publicly reachable videos. Freeze the WBS18 recording and add a tested viewing URL before the final submission.</aside>
       </section>
     </div>
 

@@ -1,0 +1,29 @@
+MEDSEC · 5-MINUTE DELIVERY PLAN · ENGLISH DRAFT
+
+1. Protect access. Preserve monitoring. [15 s]
+Cues: Monitoring continuity / Access control / Healthcare-inspired prototype
+
+2. Traffic alone does not explain authentication. [25 s]
+Cues: Dataset shortcuts / Three traffic heads / Separate authentication model
+
+3. One access path. Traceable evidence. Selective response. [35 s]
+Cues: VM enforcement / Host boundaries / Human approval
+
+4. Run B: fewer false alerts, incomplete coverage. [40 s]
+Cues: 20 to 4 / Two of four / Recon missed
+
+5. A working chain is different from an accurate detector. [35 s]
+Cues: Offline / team / physical / Six live checks / Limits of evidence
+
+6. Demonstrate the service, then show its evidence. [90 s]
+Cues: One selected 90-second demo / Label live versus replay / Normal user protected
+
+7. The contribution is safer operation under uncertainty. [25 s]
+Cues: Evidence before action / Minimal privileges / Validate at school
+
+8. Code, data and viewing instructions. [10 s]
+Cues: English PDF / Code and dataset links / 25-second buffer
+
+Main content: 275 seconds. Buffer: 25 seconds. Appendices are Q&A only.
+
+Demo: choose one path. Team default is VM recording; physical substitution needs agreement. Show actual live traffic as LIVE, saved-feature re-inference as REPLAY. Never label an HTTP fixture as physical video. Leave the 10-second completion gap visible or mark any time cut. Freeze video and add its URL before submission.

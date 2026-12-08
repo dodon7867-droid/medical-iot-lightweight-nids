@@ -10,6 +10,9 @@ mkdir -p "$STATE_DIR/console"
 binary_dir=${MEDSEC_BINARY_DIR:-$STATE_DIR/build}
 exec 9>"$STATE_DIR/console/run.lock"
 flock -n 9 || die '이 실험 환경의 관제 서버가 이미 실행 중입니다.'
+if [[ ${MEDSEC_AUTH_MODE:-0} == 1 ]]; then
+  python3 "$here/../physical-camera/ensure_viewers.py" --camera "$CAMERA_IP" --state "$STATE_DIR" --run "$RUN" --repair || echo "Viewer recovery needs attention; use the connection recovery panel." >&2
+fi
 for binary in nids_detector_openwrt flow_extractor_openwrt; do
   [[ -x "$binary_dir/$binary" ]] || die '선택한 모델의 네이티브 빌드를 먼저 실행하세요.'
 done

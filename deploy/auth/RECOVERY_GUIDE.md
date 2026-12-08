@@ -43,4 +43,10 @@ bash deploy/integration/run_console.sh
 - `node deploy/dashboard/test_recovery_ui.cjs`: 강제 새로고침의 이전 조회 취소, 오래된 세션 응답 무시, 요청 제한 시간 검증.
 - `deploy/auth/validate_recovery.py`: 실제 카메라에서 차단 유지 중 재연결·계정 수정·세션 복구를 검증한다. 개인 결과는 `STATE_DIR/results/recovery_acceptance.json`에 보관한다.
 
-브라우저 배치는 자동 시각 검수하지 않았으며, JavaScript 문법·요청 취소와 실제 HTTP/카메라 동작으로 검증한다.
+초기 버전은 JavaScript 문법·요청 취소와 실제 HTTP/카메라 동작으로 검증했다. 2026-12-09에는 통합 게이트웨이의 운영자 화면에서 정상 실제 영상, 인증 전 시험 화면, 정상 IP 차단 보호 상태를 추가 시각 검수했다.
+
+## Overnight viewer relay expiry
+
+Viewer relays are bounded to six hours. QEMU guests may remain alive after the relay processes stop. A console restart now checks both RTSP relays after acquiring the console ownership lock. If the camera still returns an authentication challenge, the checkout is the physical-camera branch, and all three dedicated VM PIDs are verified, it restarts the two viewer guests and waits for their authentication challenges. Healthy viewers are untouched. Camera credentials are never sent by this preflight; password checks remain at the normal authentication gateway.
+
+If expiry occurs while the console is already open, stop and restart the owned console via `deploy/integration/run_console.sh`, then reopen the newly issued private operator link. A camera/network failure is reported without blindly restarting VMs. The normal-reconnect button only reconnects its decoder; it does not restart guests. Log and model evidence is not cleared by this recovery procedure.
