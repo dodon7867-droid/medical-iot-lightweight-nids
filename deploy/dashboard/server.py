@@ -308,7 +308,7 @@ class Console:
                     'videos':{k:v.snapshot() for k,v in self.videos.items()},'model':self.manifest,
                     'auth':self.auth.snapshot() if self.auth else {'enabled':False},'recovery':self.recovery.snapshot(),
                     'camera':self.camera,'alert_sources':{source:sum(e.get('origin')==source for e in self.events.values())
-                                                      for source in ('model','auth_rule','connection_rule','demo')},
+                                                      for source in ('model','auth_model','auth_rule','connection_rule','demo')},
                     'model_assessment':{'role':'traffic_classifier','rtsp_attack_qualified':False,
                                         'scope':'학습된 Flow 모델 판정; 실제 RTSP 공격 정확도 검증 미완료',
                                         'auth_shadow_qualified':False}}

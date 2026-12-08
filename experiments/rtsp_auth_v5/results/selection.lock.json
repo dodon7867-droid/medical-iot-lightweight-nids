@@ -1,0 +1,9 @@
+{
+  "family": "logistic",
+  "threshold": 0.9,
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "development_sha256": "3aa1cb79b4a2a578672fed7c88963b20233f9817c0bb17f404880057c81912c7",
+  "holdout_read": false,
+  "criterion": "minvalidationFPRsubjectrecall>=.75; tieLRthenhigherthreshold",
+  "utc": "2026-12-07T15:08:11Z"
+}

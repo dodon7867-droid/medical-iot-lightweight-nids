@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'deploy/auth'))
 from rtsp_auth import describe
 from auth_model import AuthBaseline,AuthWindow
+from rtsp_specialist import RtspSpecialist
 from video import VideoStream
 from firewall import PolicyError
 
@@ -28,6 +29,7 @@ class AuthSession:
         self.model=AuthBaseline(self.state);self.model_error=None;self.failures=0;self.successes=0;self.alerts=0
         self.latest_score=None;self.active_job=None;self.attempt_times=deque();self.current_cookie=None
         self.authorized=False;self.blocked=False;self.job_status='awaiting_credentials';self.username=None
+        self.specialist=RtspSpecialist(app,start_worker=start_workers)
         if start_workers:
             threading.Thread(target=self.watch,name='auth-router-log',daemon=True).start()
             # The historical 13-row baseline is a shadow diagnostic, not an
@@ -65,6 +67,7 @@ wait "$p"
         if src not in ('10.0.40.10','203.0.113.7','203.0.113.50','203.0.113.80') or row['dst']!=self.camera or row.get('dport')!=554 or 'password' in row:
             raise ValueError('Invalid auth source')
         if not isinstance(row.get('id'),str) or not isinstance(row.get('result'),str):raise ValueError('Invalid auth record')
+        self.specialist.ingest(row)
         with self.lock:
             if row['id'] in self.seen_set:return
             if len(self.seen)==self.seen.maxlen:self.seen_set.discard(self.seen[0])
@@ -191,8 +194,10 @@ wait "$p"
                                'failures':self.failures,'successes':self.successes,'alerts':self.alerts,'model':self.model.snapshot(),'model_error':self.model_error,
                                'latest_score':self.latest_score,'status':self.job_status,'busy':bool(self.active_job),'session_authorized':self.authorized,
                                'source_ip':'203.0.113.50','normal_source_ip':'10.0.40.10','failure_threshold':3,'window_seconds':60,
-                               'alert_mode':'rule_only','shadow_model_qualified':False}
+                               'alert_mode':'auth_model_and_rule' if self.specialist.qualified else 'rule_only',
+                               'rtsp_model':self.specialist.snapshot(),'shadow_model_qualified':False}
     def close(self):
+        self.specialist.close()
         self.stop_event.set()
         if self.reader and self.reader.poll() is None:
             self.reader.terminate()

@@ -1,0 +1,123 @@
+{
+  "scope": "post-lock descriptive interpretation; no fitting, selection, or tuning",
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "coefficients_standardized": [
+    {
+      "feature": "failure_count",
+      "coefficient": 0.8100062587784637
+    },
+    {
+      "feature": "success_count",
+      "coefficient": -0.4710001108713816
+    },
+    {
+      "feature": "challenge_count",
+      "coefficient": 0.699297012874709
+    },
+    {
+      "feature": "failure_ratio",
+      "coefficient": 0.5345672590998987
+    },
+    {
+      "feature": "max_failure_streak",
+      "coefficient": 0.8100062587784637
+    },
+    {
+      "feature": "distinct_users",
+      "coefficient": 0.37650216142013243
+    },
+    {
+      "feature": "duration_s",
+      "coefficient": 0.38118046003865763
+    },
+    {
+      "feature": "mean_failure_gap_s",
+      "coefficient": 0.28988538177833173
+    },
+    {
+      "feature": "successes_after_failure",
+      "coefficient": -0.6967838619243917
+    }
+  ],
+  "holdout_rows": [
+    {
+      "episode_id": "ep033",
+      "label": "normal",
+      "score": 0.06622409090521086,
+      "prediction": "typical"
+    },
+    {
+      "episode_id": "ep034",
+      "label": "normal",
+      "score": 0.009704011096754395,
+      "prediction": "typical"
+    },
+    {
+      "episode_id": "ep035",
+      "label": "normal",
+      "score": 0.012340470996959712,
+      "prediction": "typical"
+    },
+    {
+      "episode_id": "ep036",
+      "label": "controlled_guess",
+      "score": 0.9954977684709587,
+      "prediction": "guessing_pattern"
+    },
+    {
+      "episode_id": "ep037",
+      "label": "controlled_guess",
+      "score": 0.9515432078667564,
+      "prediction": "guessing_pattern"
+    },
+    {
+      "episode_id": "ep038",
+      "label": "controlled_guess",
+      "score": 0.9983759070658152,
+      "prediction": "guessing_pattern"
+    },
+    {
+      "episode_id": "ep039",
+      "label": "normal",
+      "score": 0.05383681466762089,
+      "prediction": "typical"
+    },
+    {
+      "episode_id": "ep040",
+      "label": "normal",
+      "score": 0.4972887401813842,
+      "prediction": "uncertain"
+    },
+    {
+      "episode_id": "ep041",
+      "label": "normal",
+      "score": 0.13318819553158026,
+      "prediction": "uncertain"
+    },
+    {
+      "episode_id": "ep042",
+      "label": "controlled_guess",
+      "score": 0.7559218641060866,
+      "prediction": "uncertain"
+    },
+    {
+      "episode_id": "ep043",
+      "label": "controlled_guess",
+      "score": 0.9710820922426076,
+      "prediction": "guessing_pattern"
+    },
+    {
+      "episode_id": "ep044",
+      "label": "controlled_guess",
+      "score": 0.9814711394428646,
+      "prediction": "guessing_pattern"
+    }
+  ],
+  "train_failure_count_equals_max_failure_streak": true,
+  "notes": [
+    "Coefficient signs describe this fitted score conditional on the other standardized features, not causal effects or intent.",
+    "Failure count and maximum failure streak are identical across all24 training observations, so individual contributions cannot be distinguished.",
+    "Counts-only LR matches the9-feature LR holdout confusion counts; these12 heldout episodes do not demonstrate added discrimination from the other8 features.",
+    "Only6 normal holdout episodes: observing0 false alerts does not establish a0% population false-alert rate."
+  ]
+}

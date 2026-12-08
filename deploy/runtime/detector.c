@@ -131,7 +131,7 @@ static int behavior(const char *label) {
     return 0;
 }
 static void event(const char *type,unsigned long long row,const char *src,const char *dst,unsigned sport,unsigned dport,unsigned proto,
-                  int64_t flow_time,int64_t decision,int which,int raw,int service,unsigned streak,unsigned count,NidsPrediction *pred) {
+                  int64_t flow_time,int64_t decision,int which,int raw,int service,unsigned streak,unsigned count,NidsPrediction *pred,const float *features) {
     printf("{\"type\":\"%s\",\"id\":\"%lld-%llu\",\"row\":%llu,\"src\":\"%s\",\"dst\":\"%s\",\"sport\":%u,\"dport\":%u,\"proto\":%u,"
            "\"flow_time_us\":%lld,\"decision_time_us\":%lld,\"raw_flag\":%s,\"allowed_service\":%s,\"streak\":%u,\"connection_count\":%u,\"behavior\":",
            type,(long long)flow_time,++sequence,row,src,dst,sport,dport,proto,(long long)flow_time,(long long)decision,
@@ -142,7 +142,12 @@ static void event(const char *type,unsigned long long row,const char *src,const 
         printf("{\"head\":");json_string(nids_head_names[h]);printf(",\"label\":");json_string(nids_class_name(h,pred[h].class_id));
         printf(",\"class_id\":%d,\"class_probability\":%.9g,\"attack_probability\":%.9g}",pred[h].class_id,pred[h].class_probability,pred[h].attack_probability);
     }
-    puts("]}");
+    printf("],\"model_id\":\"%s\",\"features\":{",MODEL_BUNDLE_ID);
+    for(int f=0;f<NIDS_N_FEATURES;f++) {
+        if(f) putchar(',');
+        json_string(nids_feature_names[f]);printf(":%.9g",features[f]);
+    }
+    puts("}}");
 }
 int main(int argc,char **argv) {
     int response_jsonl=0;
@@ -225,11 +230,11 @@ int main(int argc,char **argv) {
         if(proto==6 && syn>0 && (dport==21 || dport==22 || dport==23 || dport==554))
             count=connection_count(ntohl(src.s_addr),ntohl(dst.s_addr),dport,second,&hit);
         rows++;
-        event("verdict",rows,fields[src_i],fields[dst_i],sport,dport,proto,timestamp,decision,which,raw,service,state->streak,count,pred);
+        event("verdict",rows,fields[src_i],fields[dst_i],sport,dport,proto,timestamp,decision,which,raw,service,state->streak,count,pred,x);
         if(raw && !service && state->streak>=ALERT_STREAK_K && group(&state->groups[which],second)) {
-            event("alert",rows,fields[src_i],fields[dst_i],sport,dport,proto,timestamp,decision,which,raw,service,state->streak,count,pred);alerts++;
+            event("alert",rows,fields[src_i],fields[dst_i],sport,dport,proto,timestamp,decision,which,raw,service,state->streak,count,pred,x);alerts++;
         }
-        if(hit && !service) {event("alert",rows,fields[src_i],fields[dst_i],sport,dport,proto,timestamp,decision,6,raw,service,state->streak,count,pred);alerts++;}
+        if(hit && !service) {event("alert",rows,fields[src_i],fields[dst_i],sport,dport,proto,timestamp,decision,6,raw,service,state->streak,count,pred,x);alerts++;}
     }
     fprintf(stderr,"Detector rows=%llu alerts=%llu invalid=%llu negative_time=%llu state_evictions=%llu\n",rows,alerts,invalid,negative,evictions);
     return ferror(stdin) || ferror(stdout);

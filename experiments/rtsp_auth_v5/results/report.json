@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "features": [
+    "failure_count",
+    "success_count",
+    "challenge_count",
+    "failure_ratio",
+    "max_failure_streak",
+    "distinct_users",
+    "duration_s",
+    "mean_failure_gap_s",
+    "successes_after_failure"
+  ],
+  "score_semantics": "raw positive-class model score; not calibrated real-world malicious-intent probability",
+  "validation_candidates": [
+    {
+      "family": "logistic",
+      "threshold": 0.8,
+      "validation": {
+        "normal_n": 4,
+        "controlled_guess_n": 4,
+        "true_positive": 3,
+        "false_positive": 0,
+        "false_negative": 1,
+        "true_negative": 4,
+        "episode_fpr": 0.0,
+        "episode_recall": 0.75,
+        "uncertain_n": 2
+      }
+    },
+    {
+      "family": "logistic",
+      "threshold": 0.9,
+      "validation": {
+        "normal_n": 4,
+        "controlled_guess_n": 4,
+        "true_positive": 3,
+        "false_positive": 0,
+        "false_negative": 1,
+        "true_negative": 4,
+        "episode_fpr": 0.0,
+        "episode_recall": 0.75,
+        "uncertain_n": 2
+      }
+    },
+    {
+      "family": "tree",
+      "threshold": 0.8,
+      "validation": {
+        "normal_n": 4,
+        "controlled_guess_n": 4,
+        "true_positive": 4,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 4,
+        "episode_fpr": 0.0,
+        "episode_recall": 1.0,
+        "uncertain_n": 0
+      }
+    },
+    {
+      "family": "tree",
+      "threshold": 0.9,
+      "validation": {
+        "normal_n": 4,
+        "controlled_guess_n": 4,
+        "true_positive": 4,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 4,
+        "episode_fpr": 0.0,
+        "episode_recall": 1.0,
+        "uncertain_n": 0
+      }
+    }
+  ],
+  "fit_warnings": {
+    "logistic": [],
+    "tree": []
+  },
+  "selection": {
+    "family": "logistic",
+    "threshold": 0.9,
+    "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+    "development_sha256": "3aa1cb79b4a2a578672fed7c88963b20233f9817c0bb17f404880057c81912c7",
+    "holdout_read": false,
+    "criterion": "minvalidationFPRsubjectrecall>=.75; tieLRthenhigherthreshold",
+    "utc": "2026-12-07T15:08:11Z"
+  },
+  "holdout": {
+    "normal_n": 6,
+    "controlled_guess_n": 6,
+    "true_positive": 5,
+    "false_positive": 0,
+    "false_negative": 1,
+    "true_negative": 6,
+    "episode_fpr": 0.0,
+    "episode_recall": 0.8333333333333334,
+    "uncertain_n": 3
+  },
+  "baseline_holdout": {
+    "rule_failures_ge3": {
+      "normal_n": 6,
+      "controlled_guess_n": 6,
+      "true_positive": 6,
+      "false_positive": 1,
+      "false_negative": 0,
+      "true_negative": 5,
+      "episode_fpr": 0.16666666666666666,
+      "episode_recall": 1.0,
+      "uncertain_n": 0
+    },
+    "rule_failures_ge3_no_later_success": {
+      "normal_n": 6,
+      "controlled_guess_n": 6,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 6,
+      "episode_fpr": 0.0,
+      "episode_recall": 0.6666666666666666,
+      "uncertain_n": 0
+    },
+    "counts_only_logistic": {
+      "normal_n": 6,
+      "controlled_guess_n": 6,
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 6,
+      "episode_fpr": 0.0,
+      "episode_recall": 0.8333333333333334,
+      "uncertain_n": 3
+    }
+  },
+  "lab_qualified": true,
+  "development_sha256": "3aa1cb79b4a2a578672fed7c88963b20233f9817c0bb17f404880057c81912c7",
+  "no_automatic_promotion": true,
+  "no_automatic_blocking": true,
+  "holdout_used_for_selection": false,
+  "environment": {
+    "python": "3.10.12",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6"
+  },
+  "counts_only_validation": {
+    "features": [
+      "failure_count"
+    ],
+    "candidates": [
+      {
+        "family": "logistic",
+        "threshold": 0.8,
+        "validation": {
+          "normal_n": 4,
+          "controlled_guess_n": 4,
+          "true_positive": 4,
+          "false_positive": 0,
+          "false_negative": 0,
+          "true_negative": 4,
+          "episode_fpr": 0.0,
+          "episode_recall": 1.0,
+          "uncertain_n": 2
+        }
+      },
+      {
+        "family": "logistic",
+        "threshold": 0.9,
+        "validation": {
+          "normal_n": 4,
+          "controlled_guess_n": 4,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 4,
+          "true_negative": 4,
+          "episode_fpr": 0.0,
+          "episode_recall": 0.0,
+          "uncertain_n": 6
+        }
+      }
+    ],
+    "threshold": 0.8,
+    "validation_qualified": true
+  },
+  "parity": {
+    "rows": 44,
+    "maximum_absolute_score_error": 5.551115123125783e-17,
+    "label_mismatches": 0,
+    "tolerance": 1e-09,
+    "passed": true,
+    "binary_sha256": "7b84343ba01f1bd39a4569d9079c4e36a1bfb8989bb46e7da2a39fba579cce3d"
+  },
+  "status": "lab_gate_passed",
+  "holdout_retuned": false,
+  "elapsed_seconds": 0.8633499020006639,
+  "duplicate_observations": {
+    "exact_vectors": 0,
+    "cross_label_vectors": 0
+  }
+}

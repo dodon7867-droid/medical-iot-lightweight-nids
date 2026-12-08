@@ -1,0 +1,138 @@
+{
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "branch": "physical-camera-nids",
+  "main_modified": false,
+  "role": "additional RTSP authentication episode classifier; existing three Flow heads preserved",
+  "features": 9,
+  "training_episodes": 24,
+  "validation_episodes": 8,
+  "holdout_episodes": 12,
+  "holdout": {
+    "normal_n": 6,
+    "controlled_guess_n": 6,
+    "true_positive": 5,
+    "false_positive": 0,
+    "false_negative": 1,
+    "true_negative": 6,
+    "episode_fpr": 0.0,
+    "episode_recall": 0.8333333333333334,
+    "uncertain_n": 3
+  },
+  "baselines": {
+    "rule_failures_ge3": {
+      "normal_n": 6,
+      "controlled_guess_n": 6,
+      "true_positive": 6,
+      "false_positive": 1,
+      "false_negative": 0,
+      "true_negative": 5,
+      "episode_fpr": 0.16666666666666666,
+      "episode_recall": 1.0,
+      "uncertain_n": 0
+    },
+    "rule_failures_ge3_no_later_success": {
+      "normal_n": 6,
+      "controlled_guess_n": 6,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 6,
+      "episode_fpr": 0.0,
+      "episode_recall": 0.6666666666666666,
+      "uncertain_n": 0
+    },
+    "counts_only_logistic": {
+      "normal_n": 6,
+      "controlled_guess_n": 6,
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 1,
+      "true_negative": 6,
+      "episode_fpr": 0.0,
+      "episode_recall": 0.8333333333333334,
+      "uncertain_n": 3
+    }
+  },
+  "normal_three_way": {
+    "typical": 4,
+    "uncertain": 2,
+    "guessing_pattern": 0
+  },
+  "guess_three_way": {
+    "typical": 0,
+    "uncertain": 1,
+    "guessing_pattern": 5
+  },
+  "extra_features_outperform_count_only_demonstrated": false,
+  "inference_runtime": "OpenWrt native C",
+  "feature_aggregation_runtime": "WSL",
+  "native_parity": {
+    "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+    "actual_openwrt_native_c": true,
+    "rows": 44,
+    "host_native_class_parity": true,
+    "max_native_host_score_error": 0.0,
+    "binary_sha256": "3055e5047f7d5b1709bd26b5aeb384b36bfa28b8c83c95492ee2ec04ed503d0e",
+    "binary_bytes": 19280,
+    "aggregation_runtime": "WSL: real OpenWrt gateway audit rows",
+    "inference_runtime": "OpenWrt musl native C",
+    "field_qualified": false,
+    "automatic_blocking": false
+  },
+  "live_smoke": {
+    "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+    "actual_vm_gateway_logs": true,
+    "native_openwrt_inference": true,
+    "checks": {
+      "typo_then_success": {
+        "prediction": "typical",
+        "score": 0.015143825281131408,
+        "threshold": 0.9,
+        "features": {
+          "failure_count": 1,
+          "success_count": 1,
+          "challenge_count": 2,
+          "failure_ratio": 0.5,
+          "max_failure_streak": 1,
+          "distinct_users": 1,
+          "duration_s": 0.403,
+          "mean_failure_gap_s": 0.0,
+          "successes_after_failure": 1
+        },
+        "observed_wait_after_final_attempt_s": 11.07658980799988,
+        "normal_video_live": true
+      },
+      "repeated_invalid": {
+        "prediction": "guessing_pattern",
+        "score": 0.9865162197538606,
+        "threshold": 0.9,
+        "features": {
+          "failure_count": 6,
+          "success_count": 0,
+          "challenge_count": 6,
+          "failure_ratio": 1.0,
+          "max_failure_streak": 6,
+          "distinct_users": 1,
+          "duration_s": 1.926,
+          "mean_failure_gap_s": 0.38140000000003055,
+          "successes_after_failure": 0
+        },
+        "observed_wait_after_final_attempt_s": 10.875144544999785,
+        "normal_video_live": true
+      }
+    },
+    "normal_video_remained_live": true,
+    "automatic_blocking": false,
+    "live_smoke_used_for_tuning": false,
+    "firewall_action_not_retested": true
+  },
+  "school_field_qualified": false,
+  "malicious_intent_qualified": false,
+  "python_regression_tests_passed": 68,
+  "javascript_evidence_suites_passed": 2,
+  "operator_session_restored": true,
+  "operator_ml_alert_action_button_enabled": true,
+  "firewall_action_retested_this_iteration": false,
+  "minimum_idle_seconds": 10,
+  "automatic_blocking": false
+}

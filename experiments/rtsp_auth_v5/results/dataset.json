@@ -1,0 +1,731 @@
+{
+  "schema_version": 1,
+  "features": [
+    "failure_count",
+    "success_count",
+    "challenge_count",
+    "failure_ratio",
+    "max_failure_streak",
+    "distinct_users",
+    "duration_s",
+    "mean_failure_gap_s",
+    "successes_after_failure"
+  ],
+  "episodes": [
+    {
+      "episode_id": "ep001",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        1.0,
+        6.121,
+        2.0333333333334545,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep002",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        6.0,
+        1.0,
+        7.0,
+        0.8571428571428571,
+        6.0,
+        1.0,
+        2.575,
+        0.4282000000000153,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep003",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.012,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep004",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.025,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep005",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        1.0,
+        1.153,
+        0.37999999999995754,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep006",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.709,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep007",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        3.0,
+        1.0,
+        4.0,
+        0.75,
+        3.0,
+        1.0,
+        1.214,
+        0.39650000000006,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep008",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        1.0,
+        6.171,
+        2.053000000000035,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep009",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        6.0,
+        1.0,
+        7.0,
+        0.8571428571428571,
+        6.0,
+        1.0,
+        1.891,
+        0.31359999999995125,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep010",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.807,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep011",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        4.0,
+        0.938,
+        0.30833333333339397,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep012",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        1.0,
+        1.0,
+        2.0,
+        0.5,
+        1.0,
+        1.0,
+        0.352,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep013",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        6.0,
+        0.0,
+        6.0,
+        1.0,
+        6.0,
+        1.0,
+        1.684,
+        0.33400000000001456,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep014",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.007,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep015",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        1.0,
+        1.074,
+        0.3536666666665648,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep016",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.677,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep017",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        3.0,
+        1.0,
+        4.0,
+        0.75,
+        3.0,
+        1.0,
+        1.086,
+        0.3565000000000964,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep018",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        6.0,
+        0.0,
+        6.0,
+        1.0,
+        6.0,
+        1.0,
+        1.587,
+        0.3155999999999949,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep019",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        1.0,
+        1.0,
+        2.0,
+        0.5,
+        1.0,
+        1.0,
+        0.346,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep020",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        4.0,
+        0.926,
+        0.30633333333344126,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep021",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.015,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep022",
+      "split": "train",
+      "label": "normal",
+      "values": [
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.652,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep023",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        1.0,
+        1.129,
+        0.37066666666669335,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep024",
+      "split": "train",
+      "label": "controlled_guess",
+      "values": [
+        6.0,
+        0.0,
+        6.0,
+        1.0,
+        6.0,
+        1.0,
+        1.859,
+        0.3694000000000415,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep025",
+      "split": "validation",
+      "label": "controlled_guess",
+      "values": [
+        5.0,
+        0.0,
+        5.0,
+        1.0,
+        5.0,
+        1.0,
+        7.992,
+        1.9952500000000555,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep026",
+      "split": "validation",
+      "label": "controlled_guess",
+      "values": [
+        5.0,
+        0.0,
+        5.0,
+        1.0,
+        5.0,
+        5.0,
+        1.27,
+        0.3160000000000309,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep027",
+      "split": "validation",
+      "label": "normal",
+      "values": [
+        2.0,
+        1.0,
+        3.0,
+        0.6666666666666666,
+        2.0,
+        1.0,
+        0.65,
+        0.3160000000002583,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep028",
+      "split": "validation",
+      "label": "controlled_guess",
+      "values": [
+        5.0,
+        1.0,
+        6.0,
+        0.8333333333333334,
+        5.0,
+        1.0,
+        2.022,
+        0.40649999999993724,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep029",
+      "split": "validation",
+      "label": "controlled_guess",
+      "values": [
+        5.0,
+        0.0,
+        5.0,
+        1.0,
+        5.0,
+        1.0,
+        1.252,
+        0.3100000000000591,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep030",
+      "split": "validation",
+      "label": "normal",
+      "values": [
+        3.0,
+        1.0,
+        4.0,
+        0.75,
+        3.0,
+        1.0,
+        0.927,
+        0.29899999999997817,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep031",
+      "split": "validation",
+      "label": "normal",
+      "values": [
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.974,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep032",
+      "split": "validation",
+      "label": "normal",
+      "values": [
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.365,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep033",
+      "split": "holdout",
+      "label": "normal",
+      "values": [
+        2.0,
+        1.0,
+        3.0,
+        0.6666666666666666,
+        2.0,
+        1.0,
+        0.632,
+        0.30600000000004,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep034",
+      "split": "holdout",
+      "label": "normal",
+      "values": [
+        0.0,
+        5.0,
+        5.0,
+        0.0,
+        0.0,
+        1.0,
+        1.571,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep035",
+      "split": "holdout",
+      "label": "normal",
+      "values": [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.014,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep036",
+      "split": "holdout",
+      "label": "controlled_guess",
+      "values": [
+        7.0,
+        0.0,
+        7.0,
+        1.0,
+        7.0,
+        1.0,
+        2.041,
+        0.33733333333331456,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep037",
+      "split": "holdout",
+      "label": "controlled_guess",
+      "values": [
+        5.0,
+        0.0,
+        5.0,
+        1.0,
+        5.0,
+        1.0,
+        1.223,
+        0.3007500000001073,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep038",
+      "split": "holdout",
+      "label": "controlled_guess",
+      "values": [
+        6.0,
+        0.0,
+        6.0,
+        1.0,
+        6.0,
+        6.0,
+        2.013,
+        0.4,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep039",
+      "split": "holdout",
+      "label": "normal",
+      "values": [
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.848,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep040",
+      "split": "holdout",
+      "label": "normal",
+      "values": [
+        4.0,
+        1.0,
+        5.0,
+        0.8,
+        4.0,
+        1.0,
+        1.572,
+        0.37800000000000483,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep041",
+      "split": "holdout",
+      "label": "normal",
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.06,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "episode_id": "ep042",
+      "split": "holdout",
+      "label": "controlled_guess",
+      "values": [
+        5.0,
+        1.0,
+        6.0,
+        0.8333333333333334,
+        5.0,
+        1.0,
+        1.669,
+        0.33074999999996635,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep043",
+      "split": "holdout",
+      "label": "controlled_guess",
+      "values": [
+        7.0,
+        1.0,
+        8.0,
+        0.875,
+        7.0,
+        1.0,
+        2.236,
+        0.3138333333333018,
+        1.0
+      ]
+    },
+    {
+      "episode_id": "ep044",
+      "split": "holdout",
+      "label": "controlled_guess",
+      "values": [
+        4.0,
+        0.0,
+        4.0,
+        1.0,
+        4.0,
+        1.0,
+        6.065,
+        2.016999999999977,
+        0.0
+      ]
+    }
+  ],
+  "provenance": {
+    "source": "declared real OpenWrt authentication episodes",
+    "episode_inactivity_seconds": 10,
+    "labels_from_predeclared_scenarios": true,
+    "controlled_lab": true,
+    "one_camera": true,
+    "one_router": true,
+    "logical_client_paths": 2,
+    "client_disjoint_holdout": true,
+    "privacy": "derived numbers,scenario labels and split only; no address,user,credential or timestamp"
+  }
+}

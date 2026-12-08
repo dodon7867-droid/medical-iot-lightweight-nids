@@ -1,0 +1,333 @@
+{
+  "camera_or_credentials_modified": false,
+  "episode_inactivity_seconds": 10,
+  "features": [
+    "failure_count",
+    "success_count",
+    "challenge_count",
+    "failure_ratio",
+    "max_failure_streak",
+    "distinct_users",
+    "duration_s",
+    "mean_failure_gap_s",
+    "successes_after_failure"
+  ],
+  "labels_from_predeclared_scenarios": true,
+  "max_failed_auth_attempts": 133,
+  "minimum_idle_gap_seconds": 11,
+  "protocol": [
+    {
+      "episode_id": "ep001",
+      "interattempt_jitter": -0.03601183160200046,
+      "label": "controlled_guess",
+      "profile": "slow4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep002",
+      "interattempt_jitter": 0.029162464943018926,
+      "label": "controlled_guess",
+      "profile": "bad6_good",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep003",
+      "interattempt_jitter": -0.030343501157376565,
+      "label": "normal",
+      "profile": "valid1",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep004",
+      "interattempt_jitter": 0.038280509192920184,
+      "label": "normal",
+      "profile": "valid1",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep005",
+      "interattempt_jitter": 0.00328570049918582,
+      "label": "controlled_guess",
+      "profile": "bad4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep006",
+      "interattempt_jitter": 0.03017939847349216,
+      "label": "normal",
+      "profile": "challenge3",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep007",
+      "interattempt_jitter": 0.018583074368543923,
+      "label": "normal",
+      "profile": "typo3_good",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep008",
+      "interattempt_jitter": -0.01689639200272907,
+      "label": "controlled_guess",
+      "profile": "slow4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep009",
+      "interattempt_jitter": -0.037649960158425505,
+      "label": "controlled_guess",
+      "profile": "bad6_good",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep010",
+      "interattempt_jitter": 0.02155890810398249,
+      "label": "normal",
+      "profile": "valid3",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep011",
+      "interattempt_jitter": -0.043082149096429705,
+      "label": "controlled_guess",
+      "profile": "vary4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep012",
+      "interattempt_jitter": -0.009032565294307585,
+      "label": "normal",
+      "profile": "typo1_good",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep013",
+      "interattempt_jitter": 0.0007288567273140215,
+      "label": "controlled_guess",
+      "profile": "bad6",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep014",
+      "interattempt_jitter": 0.03587335830487197,
+      "label": "normal",
+      "profile": "valid1",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep015",
+      "interattempt_jitter": 0.014017537978534528,
+      "label": "controlled_guess",
+      "profile": "bad4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep016",
+      "interattempt_jitter": 0.009994272248154232,
+      "label": "normal",
+      "profile": "valid3",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep017",
+      "interattempt_jitter": 0.01826110840753037,
+      "label": "normal",
+      "profile": "typo3_good",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep018",
+      "interattempt_jitter": -0.009132594754265165,
+      "label": "controlled_guess",
+      "profile": "bad6",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep019",
+      "interattempt_jitter": 0.0006070069372467804,
+      "label": "normal",
+      "profile": "typo1_good",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep020",
+      "interattempt_jitter": -0.01636178492170997,
+      "label": "controlled_guess",
+      "profile": "vary4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep021",
+      "interattempt_jitter": -0.006721793582891801,
+      "label": "normal",
+      "profile": "typo1_only",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep022",
+      "interattempt_jitter": 0.0071702883032478265,
+      "label": "normal",
+      "profile": "challenge3",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep023",
+      "interattempt_jitter": 0.03968793954851839,
+      "label": "controlled_guess",
+      "profile": "bad4",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep024",
+      "interattempt_jitter": 0.023888712640584814,
+      "label": "controlled_guess",
+      "profile": "bad6",
+      "split": "train"
+    },
+    {
+      "episode_id": "ep025",
+      "interattempt_jitter": -0.03829104188321783,
+      "label": "controlled_guess",
+      "profile": "slow5",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep026",
+      "interattempt_jitter": -0.02861567440823304,
+      "label": "controlled_guess",
+      "profile": "vary5",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep027",
+      "interattempt_jitter": -0.02514302318772841,
+      "label": "normal",
+      "profile": "typo2_good",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep028",
+      "interattempt_jitter": 0.04573664244987653,
+      "label": "controlled_guess",
+      "profile": "bad5_good",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep029",
+      "interattempt_jitter": -0.0441887972748277,
+      "label": "controlled_guess",
+      "profile": "bad5",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep030",
+      "interattempt_jitter": -0.04357619972044999,
+      "label": "normal",
+      "profile": "typo3_good",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep031",
+      "interattempt_jitter": -0.022451532488504435,
+      "label": "normal",
+      "profile": "challenge4",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep032",
+      "interattempt_jitter": 0.02475227609567078,
+      "label": "normal",
+      "profile": "valid2",
+      "split": "validation"
+    },
+    {
+      "episode_id": "ep033",
+      "interattempt_jitter": -0.040588663586198725,
+      "label": "normal",
+      "profile": "typo2_good",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep034",
+      "interattempt_jitter": 0.007491323782760781,
+      "label": "normal",
+      "profile": "valid5",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep035",
+      "interattempt_jitter": 0.0282401429657472,
+      "label": "normal",
+      "profile": "valid1",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep036",
+      "interattempt_jitter": -0.01648883967864264,
+      "label": "controlled_guess",
+      "profile": "bad7",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep037",
+      "interattempt_jitter": -0.044937430505998854,
+      "label": "controlled_guess",
+      "profile": "bad5",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep038",
+      "interattempt_jitter": 0.04905334587991536,
+      "label": "controlled_guess",
+      "profile": "vary6",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep039",
+      "interattempt_jitter": -0.04807848672035419,
+      "label": "normal",
+      "profile": "challenge4",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep040",
+      "interattempt_jitter": 0.024464676732199625,
+      "label": "normal",
+      "profile": "typo4_good",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep041",
+      "interattempt_jitter": -0.002618892764224126,
+      "label": "normal",
+      "profile": "typo1_only",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep042",
+      "interattempt_jitter": -0.04460440521762932,
+      "label": "controlled_guess",
+      "profile": "bad5_good",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep043",
+      "interattempt_jitter": -0.030170994021156375,
+      "label": "controlled_guess",
+      "profile": "bad7_good",
+      "split": "holdout"
+    },
+    {
+      "episode_id": "ep044",
+      "interattempt_jitter": -0.024192365203030555,
+      "label": "controlled_guess",
+      "profile": "slow4",
+      "split": "holdout"
+    }
+  ],
+  "raw_video_recorded": false,
+  "scope": "one camera, one router, train and held-out client VM paths; no intent or clinical generalization",
+  "seed": 17,
+  "training_client_disjoint_from_holdout": true,
+  "version": 1
+}
