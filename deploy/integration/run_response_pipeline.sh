@@ -20,6 +20,10 @@ for iface in "$@"; do
   case "$iface" in ''|*[!a-zA-Z0-9_.:-]*) echo 'Invalid interface' >&2; exit 2;; esac
   [ -e "/sys/class/net/$iface" ] || { echo "Missing interface: $iface" >&2; exit 2; }
 done
+# WBS 15: with GRO on, live capture sees merged packets (Pkt Len Max up to ~37 KB; training pcaps max 1,448)
+# and normal remote viewing was blocked as Exfiltration. Turn GRO off on every captured interface first.
+[ -x "$bin/gro_ctl" ] || { echo 'Copy gro_ctl too: live capture needs GRO off (WBS 15)' >&2; exit 1; }
+"$bin/gro_ctl" off "$@" >&2 || { echo 'Could not turn GRO off; refusing to start' >&2; exit 1; }
 if [ "$mode" = observe ]; then
   "$bin/flow_extractor" --live-multi "$@" | "$bin/detector" --response-jsonl
 else

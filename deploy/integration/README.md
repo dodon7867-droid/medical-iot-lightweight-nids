@@ -46,7 +46,7 @@ bash deploy/response/install.sh root@127.0.0.1 2222
 
 ## Native execution inside the KIT router
 
-Copy the SDK-built `flow_extractor`, `detector`, and `run_response_pipeline.sh` to `/opt/nids-detector` and make them executable. Run inside OpenWrt:
+Copy the SDK-built `flow_extractor`, `detector`, `gro_ctl` and `run_response_pipeline.sh` to `/opt/nids-detector` and make them executable. The runner turns GRO off on every captured interface before capture and refuses to start without `gro_ctl` (OpenWrt has no ethtool by default). With GRO on, the live capture saw merged packets up to ~37 KB while the training pcaps never exceed 1,448 bytes, and normal remote viewing was blocked as Exfiltration in the WBS 15 KIT run. Run inside OpenWrt:
 
 ```sh
 # Default: JSONL observations on stdout, without feeding ML verdicts to response:

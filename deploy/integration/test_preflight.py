@@ -12,11 +12,19 @@ class Preflight(unittest.TestCase):
     def test_runner_observes_without_responder_or_policy_side_effect(self):
         with tempfile.TemporaryDirectory() as folder:
             folder=Path(folder)
-            for name in ['flow_extractor','detector']:
-                f=folder/name;f.write_text('#!/bin/sh\n'+('echo fixture\n' if name=='flow_extractor' else 'cat\n'));f.chmod(0o700)
+            for name in ['flow_extractor','detector','gro_ctl']:
+                f=folder/name;f.write_text('#!/bin/sh\n'+{'flow_extractor':'echo fixture\n','detector':'cat\n','gro_ctl':'echo "$2: generic-receive-offload off"\n'}[name]);f.chmod(0o700)
             env=dict(os.environ,NIDS_BINARY_DIR=str(folder),NIDS_RESPONSE_MODE='observe')
             r=subprocess.run(['bash',str(R/'deploy/integration/run_response_pipeline.sh'),'lo'],env=env,capture_output=True,text=True)
             self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(r.stdout.strip(),'fixture')
+    def test_runner_refuses_without_gro_ctl(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder=Path(folder)
+            for name in ['flow_extractor','detector']:
+                f=folder/name;f.write_text('#!/bin/sh\necho fixture\n');f.chmod(0o700)
+            env=dict(os.environ,NIDS_BINARY_DIR=str(folder),NIDS_RESPONSE_MODE='observe')
+            r=subprocess.run(['bash',str(R/'deploy/integration/run_response_pipeline.sh'),'lo'],env=env,capture_output=True,text=True)
+            self.assertEqual(r.returncode,1);self.assertIn('GRO',r.stderr);self.assertEqual(r.stdout,'')
     def test_runner_rejects_automatic_response_without_opt_in(self):
         env=dict(os.environ,NIDS_RESPONSE_MODE='respond',NIDS_ALLOW_AUTOMATIC_RESPONSE='0')
         r=subprocess.run(['bash',str(R/'deploy/integration/run_response_pipeline.sh'),'lo'],env=env,capture_output=True,text=True)
