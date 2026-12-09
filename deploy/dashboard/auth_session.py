@@ -87,18 +87,6 @@ wait "$p"
             self.failures+=1
             score=self.model.score(vector);self.latest_score=score
             if score:row['ml_score']=score['decision_score']
-        if src in ('203.0.113.7','203.0.113.50') and vector[0]>=3:self.raise_alert(src,vector,score)
-    def raise_alert(self,src,vector,score):
-        with self.app.lock:
-            prior=[e for e in self.app.events.values() if e.get('origin')=='auth_rule' and e['src']==src and e['status'] in ('pending','blocked','unconfirmed')]
-            if prior:return
-            event={'type':'alert','id':uuid.uuid4().hex[:24],'src':src,'dst':self.camera,'sport':0,'dport':554,'proto':6,
-                   'behavior':'Repeated authentication failures','origin':'auth_rule','received_at':time.time(),'demo':False,
-                   'failure_count':int(vector[0]),'failure_window_s':60,'shadow_model':score,'models':[],
-                   'rule_id':'auth_failures_3_in_60','evidence_type':'rule','model_qualified':False}
-            self.app.alert_count+=1;self.app.add_event(event)
-        with self.lock:self.alerts+=1
-        self.line(f'RULE 경고 · 인증 실패 {int(vector[0])}회/60초 · 학습 모델 경보와 별도','error')
     def calibrate(self):
         if self.model.snapshot()['ready']:return
         if not self.ready.wait(30):self.model_error='OpenWrt 인증 로그 수집 준비 실패';return
@@ -207,8 +195,8 @@ wait "$p"
         with self.lock:return {'enabled':True,'reader_status':self.reader_status,'logs':list(self.rows),'terminal':list(self.terminal),
                                'failures':self.failures,'successes':self.successes,'alerts':self.alerts,'model':self.model.snapshot(),'model_error':self.model_error,
                                'latest_score':self.latest_score,'status':self.job_status,'busy':bool(self.active_job),'session_authorized':self.authorized,
-                               'source_ip':'203.0.113.50','normal_source_ip':'10.0.40.10','failure_threshold':3,'window_seconds':60,
-                               'alert_mode':'auth_model_and_rule' if self.specialist.qualified else 'rule_only',
+                               'source_ip':'203.0.113.50','normal_source_ip':'10.0.40.10',
+                               'alert_mode':'auth_model_only' if self.specialist.qualified else 'no_qualified_auth_model',
                                'rtsp_model':self.specialist.snapshot(),'shadow_model_qualified':False}
     def close(self):
         self.specialist.close()

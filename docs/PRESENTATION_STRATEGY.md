@@ -1,5 +1,14 @@
 # Five minute presentation strategy
 
+## Current demonstration controls
+
+The physical authentication count rule has been removed from event generation and the monitor. Failure counts remain audit/model features, and the laboratory request-rate limit remains a resource bound; neither is an alert rule. If the qualified authentication model is unavailable, no count-rule fallback creates an alert.
+
+Slide six now offers **Camera access** and **Repeat ML scenarios** in the same page. Switching preserves the scenario workspace. Select 03/06 (Stage), 04 (Flood) or 05 (Guess), then press Enter or **Run again**. Each explicit run re-infers saved feature rows using the native C detector inside the disposable OpenWrt VM and records a distinct REPLAY run. Repeat 04 to compare two executions. Inspect the event evidence or the recorded-trend appendix. This is genuine model execution on saved inputs, not a fresh physical-camera attack or a new accuracy evaluation. Old connection-count example 02 is retired from the visible workflow; device-profile policy examples remain separate.
+
+The real camera authentication model remains available under Camera access. It consumes current RTSP audit episodes and supports operator-approved selective response. The separate virtual KIT's team response policy has not been rewritten as an ML model.
+
+
 The service proposition is evidence-based access control that preserves legitimate monitoring. The presentation should answer three questions: whose harm matters, what the dataset changed in the design, and what the working prototype actually proves. Preserve the supplied eight-slide paper design and use the integrated monitor as the demonstration, not a separate unrelated application.
 
 ## Timing and argument

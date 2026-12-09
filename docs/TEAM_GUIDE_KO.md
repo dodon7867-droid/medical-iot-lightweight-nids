@@ -1,5 +1,14 @@
 # 최종 발표와 시연 환경 안내
 
+## Current demonstration controls
+
+The physical authentication count rule has been removed from event generation and the monitor. Failure counts remain audit/model features, and the laboratory request-rate limit remains a resource bound; neither is an alert rule. If the qualified authentication model is unavailable, no count-rule fallback creates an alert.
+
+Slide six now offers **Camera access** and **Repeat ML scenarios** in the same page. Switching preserves the scenario workspace. Select 03/06 (Stage), 04 (Flood) or 05 (Guess), then press Enter or **Run again**. Each explicit run re-infers saved feature rows using the native C detector inside the disposable OpenWrt VM and records a distinct REPLAY run. Repeat 04 to compare two executions. Inspect the event evidence or the recorded-trend appendix. This is genuine model execution on saved inputs, not a fresh physical-camera attack or a new accuracy evaluation. Old connection-count example 02 is retired from the visible workflow; device-profile policy examples remain separate.
+
+The real camera authentication model remains available under Camera access. It consumes current RTSP audit episodes and supports operator-approved selective response. The separate virtual KIT's team response policy has not been rewritten as an ML model.
+
+
 발표용 HTML의 8장 흐름과 종이 배색을 유지하면서 실물 카메라 시연을 같은 영어 화면에 연결했다. 발표의 핵심은 **의심 접근을 근거에 따라 제한하면서 정상 모니터링을 유지하는 운영 서비스**다. 모델 성능 순위만을 결론으로 삼지 않는다.
 
 ## 먼저 열어 볼 곳
@@ -72,7 +81,7 @@ bash deploy/integration/run_console.sh
 1. 정상 영상 수신, 시험 검은 화면, 활성 차단 상태를 확인한다. 이전 시연의 시험 영상이 남아 있으면 `Connection & recovery` → `End trial viewing session`으로 시험 세션만 종료한다. 로그·정상 영상·IP 차단은 유지된다. 잘못된 새 인증이 별도로 성공했던 RTSP 세션까지 종료시키는 것은 아니다.
 2. 시험 입력칸에 의도적으로 잘못된 계정을 넣고 `Try this account 6×`를 누른다. 서버의 기존 제한을 지키는 **3회씩 두 배치**다. 자동으로 반복 공격하지 않는다.
 3. OpenWrt 로그의 `Authentication rejected`를 확인한다. 첫 401 challenge는 비밀번호 실패가 아니다.
-4. 10초 idle 구간이 끝난 뒤 `Authentication ML alert`와 `OpenWrt native C`, 실제 점수·임계값·실패 특징을 확인한다. 횟수 규칙 경고는 별도다.
+4. 10초 idle 구간이 끝난 뒤 `Authentication ML alert`와 `OpenWrt native C`, 실제 점수·임계값·실패 특징을 확인한다. 횟수 규칙 경고는 생성하지 않는다.
 5. 화면의 lab cooldown이 끝나면 올바른 계정으로 `Attempt access`를 누른다. 경보가 존재해도 올바른 인증은 영상 접근을 허용한다. 아직 운영자가 차단하지 않았기 때문이다.
 6. 새 ML 경보를 검토하고 `Approve trial IP block` → 사유 확인 → 승인한다. 실제 방화벽 확인을 기다린다. 시험 영상이 멈추는 동안 정상 프레임은 계속 증가해야 한다.
 7. `Release trial IP`를 승인하고 다시 올바른 계정으로 인증한다. 시험 영상이 돌아오는 것을 확인한다.
@@ -81,7 +90,7 @@ bash deploy/integration/run_console.sh
 
 ## 왜 조건문만으로 만든 시연이 아닌가
 
-* `3회/60초` 같은 횟수 규칙은 별도 경고다. 영어 화면의 ML 승인 버튼을 이 규칙이나 기록 재생으로 활성화하지 않는다.
+* 인증 실패 횟수 규칙 경고는 제거했다. 실패 횟수는 로그와 ML 특징으로만 사용하며 기록 재생으로 실물 차단 승인을 활성화하지 않는다.
 * 인증 모델은 실제 카메라 인증 결과를 구간으로 모아 9개 특징을 만들고, OpenWrt의 C 로지스틱 모델에서 점수를 얻는다. 특징 집계와 영상 디코딩은 노트북에서 실행한다.
 * 모델은 자동으로 차단하지 않는다. 정상 사용자 보호와 승인·TTL·커널 재확인을 통과한 조치만 수행한다.
 * 기존 Flow 모델이 비밀번호 시도를 lateral movement로 분류할 수 있는 문제를 일반적으로 해결했다고 주장하지 않는다. 트래픽 패턴과 인증 의미를 분리한 것이 이번 확장의 핵심이다.

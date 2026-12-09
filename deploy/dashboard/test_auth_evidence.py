@@ -17,31 +17,25 @@ class EvidenceTests(unittest.TestCase):
     def ingest(self,n,result='auth_failure',src='203.0.113.50'):
         self.session.ingest({'id':str(n),'boot':'fixture','mono_ms':n*1000,'src':src,'dst':self.app.camera,'dport':554,
                              'username':'fixture','result':result,'status':401,'authorization_present':result=='auth_failure'})
-    def test_warning_is_a_rule_even_without_an_authentication_model(self):
-        self.assertFalse(self.session.model.snapshot()['ready'])
-        self.ingest(1,'challenge');self.ingest(2);self.ingest(3);self.assertFalse(self.events)
-        self.ingest(4);event=next(iter(self.events.values()))
-        self.assertEqual(event['origin'],'auth_rule');self.assertEqual(event['failure_count'],3)
-        self.assertIsNone(event['shadow_model']);self.assertFalse(event['model_qualified'])
-        self.assertEqual(self.session.snapshot()['alert_mode'],'rule_only')
-    def test_shadow_model_cannot_turn_rule_warning_into_ml_evidence(self):
-        self.session.model.score=lambda vector:{'prediction':1,'decision_score':.5}
-        for n in [1,2,3]:self.ingest(n)
-        event=next(iter(self.events.values()))
-        self.assertEqual(event['origin'],'auth_rule');self.assertEqual(event['shadow_model']['prediction'],1)
-        self.assertEqual(event['models'],[])
-    def test_shadow_anomaly_does_not_generate_a_traffic_model_alert(self):
-        self.session.model.score=lambda vector:{'prediction':-1,'decision_score':-.5}
-        self.ingest(1);self.assertFalse(self.events)
-
-    def test_original_attacker_has_an_independent_failure_window(self):
-        self.ingest(1,src='203.0.113.50')
-        self.ingest(2,src='203.0.113.7');self.ingest(3,src='203.0.113.7')
+    def test_many_failures_never_create_a_count_rule_alert(self):
+        for n in range(1,10):self.ingest(n)
         self.assertFalse(self.events)
-        self.ingest(4,src='203.0.113.7')
-        self.assertEqual(len(self.events),1)
-        event=next(iter(self.events.values()));self.assertEqual(event['src'],'203.0.113.7')
-        self.assertEqual(event['failure_count'],3);self.assertEqual(event['origin'],'auth_rule')
-        self.ingest(5,src='203.0.113.50');self.assertEqual(len(self.events),1)
+        self.assertEqual(self.session.failures,9)
+        self.assertEqual(self.session.alerts,0)
+
+    def test_shadow_score_cannot_generate_an_auth_rule(self):
+        self.session.model.score=lambda vector:{'prediction':-1,'decision_score':-.5}
+        for n in range(1,7):self.ingest(n)
+        self.assertFalse(self.events)
+        self.assertNotIn('failure_threshold',self.session.snapshot())
+        self.assertNotEqual(self.session.snapshot()['alert_mode'],'rule_only')
+
+    def test_actual_auth_records_still_reach_the_learned_specialist(self):
+        from unittest.mock import Mock
+        self.session.specialist.ingest=Mock()
+        self.ingest(1,'challenge');self.ingest(2)
+        self.assertEqual(self.session.specialist.ingest.call_count,2)
+        self.assertEqual(self.session.failures,1)
+        self.assertFalse(self.events)
 
 if __name__=='__main__':unittest.main()

@@ -67,7 +67,7 @@ function renderDecision(state){
   const panel=document.querySelector('.decision');panel.classList.toggle('alert',!!chosen||uncertain);
   if(uncertain){put('decision-title','Router state needs confirmation');put('decision-evidence','Refresh state before another action. An unconfirmed response is not treated as a successful block.');}
   else if(chosen){put('decision-title',blocked?'Trial IP blocked · normal viewer protected':`Authentication ML alert · score ${chosen.score.toFixed(3)}`);put('decision-evidence',`${source(chosen.src,state)} → Camera RTSP · ${clock(chosen.received_at)} KST · OpenWrt native C · ${blocked?'release, then reauthenticate to restore trial video':'review the actual router log before approving a block'}.`);}
-  else{put('decision-title','Waiting for a fresh authentication-model alert');put('decision-evidence','Rules and raw traffic labels remain visible as separate evidence. Only a fresh, actionable authentication-model event enables this approval.');}
+  else{put('decision-title','Waiting for a fresh authentication-model alert');put('decision-evidence','Raw traffic labels remain visible as separate model evidence. Only a fresh, actionable authentication-model event enables this approval.');}
   put('feature-evidence',chosen?`failure_count=${num(chosen.features?.failure_count)} · failure_ratio=${num(chosen.features?.failure_ratio).toFixed(2)} · max_failure_streak=${num(chosen.features?.max_failure_streak)}`:'10-second idle boundary · 9 episode features · no automatic model block');
   if(!actionBusy)put('action-status',!bootstrap.authenticated?'Restore operator session to approve actions':blocked?'Block verified in router state':'Explicit operator approval required');
 }
@@ -75,7 +75,7 @@ function render(state){
   current=state;const auth=state.auth||{},model=auth.rtsp_model||{};
   put('operator-status',bootstrap.authenticated?'Operator session':'View only');$('operator-status').classList.toggle('ready',!!bootstrap.authenticated);
   put('connection-status',auth.reader_status==='watching'?'OpenWrt audit feed connected':'Router audit feed reconnecting');
-  put('success-count',num(auth.successes));put('failure-count',num(auth.failures));put('rule-count',num(auth.alerts));put('ml-count',num(model.alerts));put('block-count',state.firewall_error?'?':(state.blocks||[]).length);
+  put('success-count',num(auth.successes));put('failure-count',num(auth.failures));put('ml-count',num(model.alerts));put('block-count',state.firewall_error?'?':(state.blocks||[]).length);
   put('last-observed',`Observed ${clock(state.at)} KST · counts include retained router observations`);
   const terminalNames={awaiting_credentials:'AWAITING CREDENTIALS',authenticating:'AUTHENTICATING',authenticated:'AUTHENTICATED',authentication_failed:'AUTHENTICATION FAILED',blocked:'IP BLOCKED'};
   const cooldown=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));

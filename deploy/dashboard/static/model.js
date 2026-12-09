@@ -28,7 +28,7 @@ function renderModelEvidence(state){
   const source=state.alert_sources||{},model=state.model||{};
   $('traffic-alert-count').textContent=(source.auth_model||0).toLocaleString();
   const specialist=state.auth?.rtsp_model||{};
-  $('model-status').textContent=specialist.enabled?'인증 ML + 별도 횟수 규칙 · 운영자 승인':'인증 ML 미활성 · 횟수 규칙 경고';
+  $('model-status').textContent=specialist.enabled?'인증 ML · 운영자 승인':'인증 ML 미활성 · 모델을 확인하세요';
   if($('rtsp-model-info'))$('rtsp-model-info').textContent=specialist.enabled?`통제 실험 검증 · ${specialist.model_id} · 특징 집계 WSL / 추론 ${specialist.runtime} · 완료 구간 ${specialist.scored} · 진행 구간 ${specialist.pending_episodes}`:`미활성 · ${specialist.error||'후보 모델 검증 기준 미충족'} · 미검증 모델로 경보를 만들지 않습니다.`;
   const latest=specialist.latest?.[0],names={guessing_pattern:'비밀번호 추측 패턴',typical:'일반 인증 패턴',uncertain:'불확실 · 판단 보류'};
   if($('rtsp-model-latest'))$('rtsp-model-latest').textContent=latest?`${latest.src} · ${names[latest.prediction]||latest.prediction} · 점수 ${latest.score.toFixed(3)} · ${Object.entries(latest.features).map(([k,v])=>`${k}=${Number(v).toFixed(2)}`).join(' · ')}`:'완료된 인증 구간 판정 대기';
