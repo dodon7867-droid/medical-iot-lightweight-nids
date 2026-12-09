@@ -1,0 +1,5 @@
+sess,label,source,held,action,evidence,delay_s
+B|0|Reconnaissance,Reconnaissance,203.0.113.7,False,,,
+B|1|Device PW guess,Device PW guess,203.0.113.7,False,,,
+B|2|Lateral movement,Lateral movement,10.0.30.21,True,block,model,0.0
+B|3|Exfiltration,Exfiltration,10.0.30.21,True,block,model,0.0

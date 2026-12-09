@@ -1,0 +1,42 @@
+{
+  "scope": "single physical camera, actual OpenWrt gateway and native C learned authentication model",
+  "source": "fresh controlled lab traffic, not replay",
+  "checks": [
+    {
+      "check": "Anonymous browser cannot obtain normal or trial camera JPEG",
+      "passed": true
+    },
+    {
+      "check": "Correct ID/PW opens real video and an independent RTSP receiver",
+      "passed": true
+    },
+    {
+      "check": "Six fresh invalid authentications generate an actionable learned-model alert",
+      "passed": true,
+      "origin": "auth_model",
+      "score": 0.9854448706822759,
+      "threshold": 0.9,
+      "wait_after_final_attempt_s": 10.157
+    },
+    {
+      "check": "ML-linked operator block stops existing independent video; normal frames continue",
+      "passed": true,
+      "independent_frame_count": 366
+    },
+    {
+      "check": "IP block denies a new correct-password login and records actual kernel drops",
+      "passed": true
+    },
+    {
+      "check": "Release plus reauthentication restores trial video while normal video remains live",
+      "passed": true
+    }
+  ],
+  "started_at": 1796732777.6023405,
+  "school_hotspot_tested": false,
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "event_id": "7d1d6f769a474df0aa1a217e",
+  "passed": true,
+  "finished_at": 1796732835.4858303,
+  "active_blocks_after_cleanup": 0
+}

@@ -1,0 +1,14 @@
+{
+  "at": 1796384107.3207033,
+  "passed": true,
+  "checks": {
+    "eth6_address": true,
+    "camera_host_route": true,
+    "remote_camera_firewall": true,
+    "rtsp_via_remote_vm": true
+  },
+  "rtsp_status": "RTSP/1.0 200 OK",
+  "scope": "isolated physical-camera-nids, SSH 2223; no setup, login guessing or firewall mutation",
+  "meaning": "network/RTSP reachability only; does not establish attack detection or final Plan A decision",
+  "official_kit_reference": "kit-v2-realcam a2d764d; adapted to isolated eth6 10.0.60.15 rather than kit 10.0.3.15"
+}

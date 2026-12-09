@@ -16,3 +16,6 @@ c/*.o
 __pycache__/
 *.pyc
 .DS_Store
+
+# isolated experiment environments
+.venv*/

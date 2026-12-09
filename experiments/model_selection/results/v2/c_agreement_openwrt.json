@@ -1,0 +1,8 @@
+{
+  "platform": "OpenWrt 25.12.6 x86/64 musl",
+  "rows": 10000,
+  "predictions": 30000,
+  "mismatches": 0,
+  "expected_sha256": "58e7df0d0da5f7c5ca52ff3a478526caf0967d60d50baccb3248177d5c533395",
+  "actual_sha256": "58e7df0d0da5f7c5ca52ff3a478526caf0967d60d50baccb3248177d5c533395"
+}

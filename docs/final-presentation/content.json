@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "deck_title": "Protect Access. Preserve Monitoring.",
+  "subtitle": "A data-informed camera-access security service prototype",
+  "status": "Draft — home-lab prototype; independent attack effectiveness and school field test pending",
+  "language": "en",
+  "audience": "Undergraduate AI and Security Technology final presentation",
+  "planned_main_seconds": 275,
+  "transition_buffer_seconds": 25,
+  "total_target_seconds": 300,
+  "delivery_guidance": [
+    "Use the three cue prompts per slide; do not read a script.",
+    "Spend the longest section on the real service path, not model rankings.",
+    "Use the offline presentation if the live lab or school network is unavailable."
+  ],
+  "design_context": {
+    "format": "1920 × 1080",
+    "lecture_colors": [
+      "#628CF5",
+      "#201D30"
+    ],
+    "emphasis": "Evidence, selective enforcement and social implications"
+  },
+  "verification_snapshot": {
+    "supplied_by": "Coordinating agent's completed checks plus recorded development experiment",
+    "current_vm": "OpenWrt 25.12.6 x86_64, QEMU 128 MiB; normal and trial VMs running",
+    "native_model": "Seven inputs / three C heads; deployed binary identities checked; real native verdict observed",
+    "access_scenarios": "Nine rerun scenarios passed after explicit rule labeling",
+    "recovery_scenarios": "Seven historical checks passed; current rerun in progress at drafting",
+    "home_profile": "Same-IP home network-profile apply passed",
+    "school_hotspot": "iPhone 14 Pro / KT MVNO, shared hotspot planned; physical school run not performed",
+    "model_qualification": "No automatic model promotion; adapted v4 remains unqualified",
+    "privacy": "Public sources contain no camera passwords or private video recordings",
+    "recovery_current_rerun": "PASS: 7 actual-camera recovery scenarios",
+    "v4_openwrt_abi": "PASS: 3000/3000 classes; deployment qualification remains false"
+  },
+  "main_slides": [
+    {
+      "id": "s1",
+      "title": "Protect Access. Preserve Monitoring.",
+      "seconds": 25,
+      "kind": "opening",
+      "headline": "Who should keep receiving video when access becomes suspicious?",
+      "body": [
+        "Permit authenticated viewing.",
+        "Review model signals and login evidence.",
+        "Block one source while keeping authorized monitoring available."
+      ],
+      "callout": "Healthcare-inspired home lab — a consumer camera is the test device, not a clinical deployment.",
+      "source_notes": [
+        {
+          "label": "HHS: voluntary healthcare cybersecurity goals",
+          "url": "https://hhscyber.hhs.gov/cybersecurity-performance-goals.html"
+        },
+        {
+          "label": "NIST: security with reliability and safety requirements",
+          "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+        }
+      ],
+      "speaker_cues": [
+        "Access and continuity",
+        "One normal, one trial client",
+        "Prototype scope"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "High Accuracy Can Hide a Bad Service",
+      "seconds": 40,
+      "kind": "data-insight",
+      "headline": "An always-alert classifier would score 92.18% accuracy.",
+      "body": [
+        "The validation set is dominated by attack-labelled flows.",
+        "Flagging every flow would also flag every legitimate flow.",
+        "Evaluate false alarms, missed episodes and monitoring continuity—not accuracy alone."
+      ],
+      "metrics": [
+        {
+          "label": "Always-attack accuracy",
+          "value": "92.18%",
+          "context": "Computed from the original validation class mix"
+        },
+        {
+          "label": "Always-attack false-positive rate",
+          "value": "100%",
+          "context": "Every benign flow is flagged"
+        }
+      ],
+      "table": {
+        "columns": [
+          "Validation population",
+          "Rows",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Attack-labelled",
+            "71,271",
+            "92.18%"
+          ],
+          [
+            "Benign",
+            "6,049",
+            "7.82%"
+          ],
+          [
+            "Total",
+            "77,320",
+            "100%"
+          ]
+        ]
+      },
+      "qualification": "Reused MedSec development validation; these proportions are not a hospital's real attack prevalence.",
+      "source_notes": [
+        {
+          "label": "Class counts and sensitivity evidence",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/feature_analysis.json"
+        },
+        {
+          "label": "Dataset and preprocessing",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/data/README.md"
+        }
+      ],
+      "speaker_cues": [
+        "Majority-class trap",
+        "False alarms matter",
+        "Service-level evaluation"
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Learned Patterns Depend on Operating Context",
+      "seconds": 45,
+      "kind": "feature-insight",
+      "headline": "Connection counts and packet timing dominate key learned boundaries.",
+      "body": [
+        "Recent traffic context strongly influences the Flood head.",
+        "Minimum inter-arrival time dominates the Guess head.",
+        "The frozen model flagged both normal camera flows in our two-row development diagnostic; this is not a population false-alarm rate."
+      ],
+      "metrics": [
+        {
+          "label": "Flood head: recent flow count",
+          "value": "75.3%",
+          "context": "Impurity importance of w60_flows"
+        },
+        {
+          "label": "Guess head: minimum packet interval",
+          "value": "93.6%",
+          "context": "Impurity importance of Flow IAT Min"
+        }
+      ],
+      "callout": "Domain-gap check: the frozen model flagged 2 of 2 audited normal camera flows.",
+      "qualification": "The two flows had already been used in development. n = 2 is a diagnostic, not an operational error-rate estimate. Feature importance is noncausal.",
+      "source_notes": [
+        {
+          "label": "Measured feature dependencies",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/feature_analysis.json"
+        },
+        {
+          "label": "Camera-domain diagnostic and limitations",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md"
+        }
+      ],
+      "speaker_cues": [
+        "Counts and timing",
+        "A legitimate-video counterexample",
+        "No intent or causality claim"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Separate Inference, Observation and Decision",
+      "seconds": 45,
+      "kind": "evidence-separation",
+      "headline": "A model label is an inference. A failed login is an observed event.",
+      "body": [
+        "Flow ML: seven features → three trained C heads → visible verdicts, including Benign.",
+        "Authentication audit: real camera outcomes; the first 401 challenge is not a failure.",
+        "Three failures in 60 seconds are explicitly a rule warning.",
+        "An operator approves an IP block; neither lane blocks automatically."
+      ],
+      "table": {
+        "columns": [
+          "Evidence lane",
+          "What it establishes"
+        ],
+        "rows": [
+          [
+            "Flow ML",
+            "A learned traffic-pattern classification; not verified malicious intent"
+          ],
+          [
+            "RTSP audit / count rule",
+            "Actual authentication outcomes and a transparent count condition"
+          ],
+          [
+            "Operator decision",
+            "Review, reason and a time-limited selective action"
+          ]
+        ]
+      },
+      "qualification": "The 13-row OneClassSVM is unqualified shadow evidence only. It is not presented as the team's validated attack detector.",
+      "source_notes": [
+        {
+          "label": "Actual Flow and rule event handling",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/deploy/dashboard/server.py"
+        },
+        {
+          "label": "Authentication log aggregation",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/deploy/dashboard/auth_session.py"
+        },
+        {
+          "label": "Model/rule interpretation",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md"
+        }
+      ],
+      "speaker_cues": [
+        "Observation versus inference",
+        "The rule is labelled honestly",
+        "Human approval"
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "One Selective Security Service",
+      "seconds": 60,
+      "kind": "architecture",
+      "headline": "Authenticate → observe → review → enforce → recover.",
+      "body": [
+        "Correct camera ID/PW is required before the trial stream opens.",
+        "OpenWrt25.12.6 runs authentication audit and three native Flow heads; executable hashes matched. Nine access checks passed.",
+        "An approved IP/TTL rule stops new and existing trial video connections.",
+        "The authorized normal stream continues; recovery controls preserve the decision record."
+      ],
+      "diagram": {
+        "type": "node-edge",
+        "nodes": [
+          {
+            "id": "normal",
+            "label": "Normal client VM",
+            "role": "authorized"
+          },
+          {
+            "id": "trial",
+            "label": "Trial client VM",
+            "role": "trial"
+          },
+          {
+            "id": "gateway",
+            "label": "OpenWrt VM\nRTSP gateway + nftables",
+            "role": "enforcement"
+          },
+          {
+            "id": "camera",
+            "label": "Physical camera\nID/PW validation",
+            "role": "device"
+          },
+          {
+            "id": "console",
+            "label": "Local console\nFlow ML + auth audit + approval",
+            "role": "operator"
+          }
+        ],
+        "edges": [
+          {
+            "from": "normal",
+            "to": "gateway",
+            "label": "Authenticated video path",
+            "bidirectional": true
+          },
+          {
+            "from": "trial",
+            "to": "gateway",
+            "label": "Trial access; IP block applies",
+            "bidirectional": true
+          },
+          {
+            "from": "gateway",
+            "to": "camera",
+            "label": "Real RTSP requests / video",
+            "bidirectional": true
+          },
+          {
+            "from": "gateway",
+            "to": "console",
+            "label": "Flow verdicts + authentication logs",
+            "kind": "evidence"
+          },
+          {
+            "from": "console",
+            "to": "gateway",
+            "label": "Operator-approved IP / TTL control",
+            "kind": "control"
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "label": "Current access-check rerun",
+          "value": "9 scenarios passed",
+          "context": "Local camera/VM functional checks; not attack-accuracy evaluation"
+        }
+      ],
+      "qualification": "Real OpenWrt 25.12.6 x86_64 VM, seven-feature / three-head native inference. School hotspot field operation is still unverified.",
+      "source_notes": [
+        {
+          "label": "Access acceptance protocol",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/deploy/auth/validate_live.py"
+        },
+        {
+          "label": "Selective nftables enforcement",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/deploy/dashboard/firewall.py"
+        },
+        {
+          "label": "System and network diagrams",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/docs/architecture/README.md"
+        }
+      ],
+      "speaker_cues": [
+        "Real VM path",
+        "Selective before-and-after blocking",
+        "Normal stream stays available"
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "The Outcome Is an Accountable Service",
+      "seconds": 40,
+      "kind": "impact",
+      "headline": "Security controls should preserve authorized monitoring.",
+      "body": [
+        "Confidentiality: verify viewing rights and keep credentials out of public artifacts.",
+        "Availability: preserve the authorized path while isolating the reviewed source.",
+        "Accountability: retain evidence, approval reasons and recoverable access controls.",
+        "Validated on a consumer camera; clinical benefit and stakeholder adoption have not been measured."
+      ],
+      "table": {
+        "columns": [
+          "Intended social value",
+          "What this prototype demonstrates"
+        ],
+        "rows": [
+          [
+            "Reduce unauthorized viewing",
+            "Authentication-gated access and selective IP enforcement"
+          ],
+          [
+            "Avoid unnecessary monitoring interruption",
+            "Separate normal/trial paths and operator-approved blocking"
+          ],
+          [
+            "Support understandable decisions",
+            "Visible model/rule provenance and recovery controls"
+          ]
+        ]
+      },
+      "callout": "A classifier is one input to a security service—not the final security outcome.",
+      "qualification": "No patient study, hospital deployment, adoption survey or measured clinical benefit. Independent attack effectiveness and field reproducibility remain open.",
+      "source_notes": [
+        {
+          "label": "HHS: access, segmentation and log collection goals",
+          "url": "https://hhscyber.hhs.gov/cybersecurity-performance-goals.html"
+        },
+        {
+          "label": "NIST: performance, reliability and safety requirements",
+          "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+        },
+        {
+          "label": "Readiness limits and gates",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md"
+        }
+      ],
+      "speaker_cues": [
+        "Privacy, continuity, accountability",
+        "Measured prototype limits",
+        "Service—not a model ranking"
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Inspect the Evidence. Reproduce the Prototype.",
+      "seconds": 20,
+      "kind": "reproduce",
+      "headline": "Protect access while preserving authorized monitoring.",
+      "body": [
+        "Offline: extract the supplied presentation package and open index.html.",
+        "Live: start the prepared local WSL/OpenWrt lab, then open 127.0.0.1:8765.",
+        "Next gate: verify the school hotspot path and independent labelled sessions."
+      ],
+      "links": [
+        {
+          "label": "Source code: physical-camera-nids",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids"
+        },
+        {
+          "label": "MedSec-25 dataset · CC BY-SA 4.0",
+          "url": "https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset"
+        },
+        {
+          "label": "Paper DOI",
+          "url": "https://doi.org/10.1109/BCCA66705.2025.11229535"
+        }
+      ],
+      "access_instructions": {
+        "offline": [
+          "Download the provided ZIP or the repository presentation folder.",
+          "Extract all files and open docs/final-presentation/index.html locally.",
+          "Use presentation.pdf for a static offline copy."
+        ],
+        "live": [
+          "Use the lab laptop with its prepared WSL, QEMU/OpenWrt VMs and camera profile.",
+          "Start the local console and open http://127.0.0.1:8765.",
+          "Use the local operator recovery workflow. This localhost URL is not an externally hosted demo."
+        ]
+      },
+      "source_notes": [
+        {
+          "label": "GitHub source",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids"
+        },
+        {
+          "label": "Dataset download and license",
+          "url": "https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset"
+        },
+        {
+          "label": "MedSec-25 publication",
+          "url": "https://doi.org/10.1109/BCCA66705.2025.11229535"
+        }
+      ],
+      "speaker_cues": [
+        "Offline first",
+        "Local live demo",
+        "Remaining field-validation gate"
+      ]
+    }
+  ],
+  "appendix_slides": [
+    {
+      "id": "a1",
+      "title": "Appendix — Data, Code and Provenance",
+      "kind": "appendix-sources",
+      "headline": "Reproduction uses public data or explicitly disclosed derived inputs.",
+      "body": [
+        "MedSec-25.csv: 84 columns, 248,987,757 bytes; official Kaggle metadata confirms CC BY-SA 4.0.",
+        "The public camera-calibration file contains two numeric seven-feature vectors and Benign labels only.",
+        "Those camera rows were used for development/training; they are not an independent test.",
+        "No lab RunB evaluation or new public-test prediction was performed in this bounded study.",
+        "Code: https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids",
+        "Data: https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset",
+        "Publication: https://doi.org/10.1109/BCCA66705.2025.11229535"
+      ],
+      "metrics": [
+        {
+          "label": "CSV SHA-256",
+          "value": "8e9d838eb0a06f1a1c08f5d4a36b07fb9c11af7e81b6c8bf9dc59bceea3cfa94",
+          "context": "Verified against the repository's data reference"
+        }
+      ],
+      "links": [
+        {
+          "label": "Complete source repository",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids"
+        },
+        {
+          "label": "Official dataset",
+          "url": "https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset"
+        },
+        {
+          "label": "Derived calibration inputs",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/camera_calibration_features.json"
+        },
+        {
+          "label": "Experiment and reproduction instructions",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md"
+        }
+      ],
+      "citation": "W. Almobaideen, M. Abdullah, U. Alam, S. B. Hussain and A. Bouharrat, “MedSec-25: Creating an IoMT Dataset for a Healthcare IoT Environment,” BCCA 2025. DOI: 10.1109/BCCA66705.2025.11229535.",
+      "qualification": "The repository and Crossref disagree on the page range; the DOI-only citation intentionally omits pages. Dataset licensing is separate from paper licensing.",
+      "source_notes": [
+        {
+          "label": "Dataset metadata verification",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/source_verification.json"
+        },
+        {
+          "label": "Crossref metadata",
+          "url": "https://api.crossref.org/works/10.1109/BCCA66705.2025.11229535"
+        }
+      ],
+      "speaker_cues": [
+        "Exact inputs and hashes",
+        "Privacy-preserving derived data",
+        "Training-use disclosure"
+      ]
+    },
+    {
+      "id": "a2",
+      "title": "Appendix — What Is Verified, and What Is Pending",
+      "kind": "appendix-readiness",
+      "headline": "Home-lab execution is evidence; school operation needs its own run.",
+      "table": {
+        "columns": [
+          "Check",
+          "Status at this draft"
+        ],
+        "rows": [
+          [
+            "Router / client VMs",
+            "Running; OpenWrt 25.12.6 x86_64, router 128 MiB"
+          ],
+          [
+            "Native ML contribution",
+            "Seven features / three C heads; binary identities checked and real verdict observed"
+          ],
+          [
+            "Access control rerun",
+            "Nine scenarios passed with explicit rule labeling"
+          ],
+          [
+            "Recovery rerun",
+            "Historical seven checks passed; current rerun in progress"
+          ],
+          [
+            "Home profile apply",
+            "Same-IP apply passed; not proof of migration to a new subnet"
+          ],
+          [
+            "School hotspot",
+            "Not field-tested: iPhone 14 Pro shared by laptop and YI Dome Camera 1080p"
+          ],
+          [
+            "Attack-effectiveness claim",
+            "Not established by normal-only checks or two calibration rows"
+          ]
+        ]
+      },
+      "body": [
+        "At school, confirm compatible Wi-Fi and laptop-to-camera TCP 554 reachability.",
+        "Confirm the newly assigned camera IP and apply the matching local VM profile.",
+        "Then rerun normal-video continuity, controlled login and selective-block checks."
+      ],
+      "qualification": "Hotspot client-to-client reachability and new addressing must be measured on site. Existing capture loss/late-discard limits remain relevant.",
+      "source_notes": [
+        {
+          "label": "Recovery procedure and scope",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/deploy/auth/RECOVERY_GUIDE.md"
+        },
+        {
+          "label": "Apple: 2.4 GHz/WPA2 compatibility mode",
+          "url": "https://support.apple.com/en-asia/guide/security/secfd166f620/web"
+        },
+        {
+          "label": "Readiness gates",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md"
+        }
+      ],
+      "speaker_cues": [
+        "Home evidence versus school evidence",
+        "No silent readiness promotion",
+        "Capture health matters"
+      ]
+    },
+    {
+      "id": "a3",
+      "title": "Appendix — Learning Evidence and Its Limits",
+      "kind": "appendix-analysis",
+      "headline": "Calibration improved; independent effectiveness is still a separate question.",
+      "body": [
+        "One fixed adaptation used original MedSec training rows plus two normal camera examples, weight 100.",
+        "Reused validation union false flags stayed at 9/6,049; camera calibration errors became 0/2 in training.",
+        "Fixed-seed stratified Python/OpenWrt ABI checking matched3,000/3,000 class outputs; this is not accuracy validation.",
+        "None of these results qualifies a new model for automatic promotion or blocking."
+      ],
+      "table": {
+        "columns": [
+          "Dependence probe",
+          "Observed result",
+          "Interpretation"
+        ],
+        "rows": [
+          [
+            "Flood impurity importance",
+            "w60_flows: 75.27%",
+            "Strong recent-context dependence"
+          ],
+          [
+            "Guess impurity importance",
+            "Flow IAT Min: 93.58%",
+            "Strong timing dependence"
+          ],
+          [
+            "Stage impurity importance",
+            "Fwd IAT Min: 32.03%; w60_dports: 22.17%",
+            "Timing and port-context dependence"
+          ]
+        ]
+      },
+      "qualification": "Noncausal, domain-specific analysis. Original validation was reused; source-based windows and testbed-derived labels retain artifacts despite excluding raw IP inputs. A same-session rule-only / model-only / combined ablation remains necessary. “Flood” is a code head name; this does not demonstrate camera DoS detection.",
+      "source_notes": [
+        {
+          "label": "Feature analysis",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/feature_analysis.json"
+        },
+        {
+          "label": "Development comparison and limitations",
+          "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md"
+        }
+      ],
+      "speaker_cues": [
+        "Calibration is not generalization",
+        "ABI is not accuracy",
+        "Independent session ablation"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "code",
+      "label": "Project source — physical-camera-nids branch",
+      "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids",
+      "role": "Implementation and reproducible experiment code"
+    },
+    {
+      "id": "dataset",
+      "label": "MedSec-25: IoMT Cybersecurity Dataset",
+      "url": "https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset",
+      "role": "Original dataset URL",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "paper",
+      "label": "Almobaideen et al., MedSec-25, BCCA 2025",
+      "url": "https://doi.org/10.1109/BCCA66705.2025.11229535",
+      "role": "Dataset paper DOI; page range omitted"
+    },
+    {
+      "id": "model_report",
+      "label": "Development-only model and feature analysis",
+      "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/REPORT.md",
+      "role": "Measured results and limitations"
+    },
+    {
+      "id": "data_verification",
+      "label": "Official dataset/DOI verification",
+      "url": "https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/physical-camera-nids/experiments/model_validation_v4/source_verification.json",
+      "role": "License, source and local file hash"
+    },
+    {
+      "id": "hhs",
+      "label": "HHS Healthcare and Public Health Cybersecurity Performance Goals",
+      "url": "https://hhscyber.hhs.gov/cybersecurity-performance-goals.html",
+      "role": "Voluntary access/segmentation/logging context, not evidence of clinical benefit"
+    },
+    {
+      "id": "nist",
+      "label": "NIST SP 800-82 Rev. 3",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "role": "Security with operational reliability and safety requirements"
+    },
+    {
+      "id": "apple",
+      "label": "Apple Platform Security — Wi-Fi and hotspot compatibility",
+      "url": "https://support.apple.com/en-asia/guide/security/secfd166f620/web",
+      "role": "Compatibility setting only; does not prove peer reachability or school operation"
+    }
+  ]
+}

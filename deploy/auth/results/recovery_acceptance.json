@@ -1,0 +1,52 @@
+{
+  "scope": "single physical camera / dedicated OpenWrt recovery acceptance",
+  "checks": [
+    {
+      "check": "local private recovery code grants operator cookie; anonymous reconnect denied",
+      "passed": true
+    },
+    {
+      "check": "status refresh preserves failed-auth counts, alerts, active IP block and live normal video",
+      "passed": true
+    },
+    {
+      "check": "normal receiver reconnect succeeds while trial block, alerts and frozen ML baseline remain",
+      "passed": true
+    },
+    {
+      "check": "wrong normal camera credentials rejected without replacing saved account or interrupting live video",
+      "passed": true
+    },
+    {
+      "check": "camera-verified normal account saved privately; video recovers and block remains",
+      "passed": true
+    },
+    {
+      "check": "operator session reissue revokes old cookie while camera auth, trial blackout and block remain",
+      "passed": true
+    },
+    {
+      "check": "recovery status exposes no credentials or private operator recovery code",
+      "passed": true
+    }
+  ],
+  "completed_at": 1796393490.3213818,
+  "final_smoke": {
+    "operator_code_and_link_rotated": true,
+    "expired_link_has_recovery_page": true,
+    "operator_cookie_authenticated": true,
+    "normal_live": true,
+    "trial_initial_black": true,
+    "active_blocks": 0
+  },
+  "unit_tests": {
+    "console_existing": 24,
+    "transport_existing": 2,
+    "recovery_backend": 7,
+    "authentication_existing": 10,
+    "total_python": 43,
+    "refresh_javascript": 3
+  },
+  "windows_helper": "CheckOnly PASS; private code available, clipboard unchanged",
+  "visual_layout_verified": false
+}

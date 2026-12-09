@@ -1,0 +1,38 @@
+{
+  "model": "team frozen main K=100, not experimental v3",
+  "upstream_commit": "7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4",
+  "benchmark": {
+    "rows": 10000,
+    "rounds": 5,
+    "flows_per_round": 100000,
+    "ns_per_flow_all_heads_mean": 1405.602,
+    "min": 185.448,
+    "max": 3129.989,
+    "checksum": 2141900
+  },
+  "detector_size_tool_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  12991\t    784\t 604320\t 618095\t  96e6f\t/home/medsec/nids-lab/physical-camera/team-main-build/detector\n",
+  "host_openwrt_predictions": 30000,
+  "mismatches": 0,
+  "python_parity": "not independently rerun; upstream log reports 60000",
+  "scope": "Model inference only, excludes extraction, alert latency, networking and response; static BSS is not RSS",
+  "header_sha256": {
+    "flood": "673aa2e1d827a5596052d1567e4569ef30d0ec4181170c01f7313bae034926dd",
+    "guess": "ea36d481f821797a1d2801ee1923b5a87987ae6ec559f0b1ad005a032b9a93b7",
+    "stage": "dd2cf6a983e2099f4aa53586d2f425aedaf0d89b2b03adca2b8326d9120dbbde"
+  },
+  "settings": {
+    "chosen_on": "lab recording A: false alerts on benign last 30%, recall on all attack flows",
+    "model": "detectors_k7.pkl",
+    "group_by": "source + behavior",
+    "group_minutes": 1,
+    "group_min_flows": 1,
+    "streak_k": 2,
+    "allowlist": [],
+    "false_alerts": 0,
+    "false_per_day": 0.0,
+    "benign_hours": 1.06,
+    "sessions_caught": "3/4",
+    "delay_max_s": 10.0
+  },
+  "settings_sha256": "9324eecfb7f84e773bc6a2bc740849e07c6ae5d8bceb38c8dd72f19366706faa"
+}

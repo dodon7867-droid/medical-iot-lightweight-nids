@@ -1,0 +1,23 @@
+{
+  "rows": 2,
+  "predictions_per_platform": 6,
+  "python_host_agreement": true,
+  "python_openwrt_agreement": true,
+  "model_bundle_sha256": "02c62ff283e1db598aba39313f85c557a0841ab8a36634273bd799e34219fed1",
+  "capture_csv_sha256": "13acfeaa6f081d014a081b179e79cd52a696b5f329fdc5848b55997dc458a832",
+  "predictions": {
+    "flood": [
+      "Benign",
+      "Benign"
+    ],
+    "guess": [
+      "Benign",
+      "Benign"
+    ],
+    "stage": [
+      "Benign",
+      "Exfiltration"
+    ]
+  },
+  "context": "known benign real video; inference and input-path check, not attack accuracy"
+}

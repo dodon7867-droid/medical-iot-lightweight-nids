@@ -1,0 +1,44 @@
+{
+  "scope": "single physical camera isolated OpenWrt acceptance; no attack-accuracy benchmark",
+  "checks": [
+    {
+      "check": "initial trial black and anonymous HTTP cannot read normal or trial video",
+      "passed": true
+    },
+    {
+      "check": "traffic model identity verified by native health; authentication warnings explicitly labeled as rules",
+      "passed": true
+    },
+    {
+      "check": "one wrong login logged but no alert; initial challenge excluded",
+      "passed": true
+    },
+    {
+      "check": "three failed logins generate a rule warning, never misrepresented as traffic-model evidence",
+      "passed": true,
+      "failure_count": 3
+    },
+    {
+      "check": "pre-auth IP block denies correct credentials; kernel drops logged; normal video continues",
+      "passed": true
+    },
+    {
+      "check": "correct credentials open trial video; anonymous HTTP still black",
+      "passed": true
+    },
+    {
+      "check": "independent authenticated RTSP receiver obtains real frames",
+      "passed": true
+    },
+    {
+      "check": "post-auth block stops independent receiver and revokes video cookie; normal stream continues",
+      "passed": true,
+      "independent_frames_at_stop": 405
+    },
+    {
+      "check": "OpenWrt JSONL export works; no password field or Digest Authorization header",
+      "passed": true
+    }
+  ],
+  "completed_at": 1796397247.357706
+}

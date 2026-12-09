@@ -1,0 +1,95 @@
+{
+  "flood": {
+    "macro_f1": 0.9874398592970046,
+    "attack_recall": 1.0,
+    "fpr": 0.034264546997993514,
+    "false_positive_count": 444,
+    "benign_count": 12958,
+    "attack_classes": {
+      "MQTT attack": {
+        "n": 28649,
+        "detected": 28649,
+        "detection_recall": 1.0,
+        "recall_wilson95": [
+          0.9998659309644311,
+          1.0
+        ],
+        "class_recall": 1.0
+      }
+    }
+  },
+  "guess": {
+    "macro_f1": 1.0,
+    "attack_recall": 1.0,
+    "fpr": 0.0,
+    "false_positive_count": 0,
+    "benign_count": 12958,
+    "attack_classes": {
+      "Server SSH guess": {
+        "n": 122,
+        "detected": 122,
+        "detection_recall": 1.0,
+        "recall_wilson95": [
+          0.9694738216109888,
+          1.0
+        ],
+        "class_recall": 1.0
+      }
+    }
+  },
+  "stage": {
+    "macro_f1": 0.9574882055782437,
+    "attack_recall": 0.9978217550200479,
+    "fpr": 0.005942275042444821,
+    "false_positive_count": 77,
+    "benign_count": 12958,
+    "attack_classes": {
+      "Device PW guess": {
+        "n": 520,
+        "detected": 520,
+        "detection_recall": 1.0,
+        "recall_wilson95": [
+          0.9926667529726607,
+          1.0
+        ],
+        "class_recall": 1.0
+      },
+      "Exfiltration": {
+        "n": 5637,
+        "detected": 5623,
+        "detection_recall": 0.9975164094376442,
+        "recall_wilson95": [
+          0.99583523359255,
+          0.9985199598563101
+        ],
+        "class_recall": 0.9959198155047011
+      },
+      "Lateral movement": {
+        "n": 313,
+        "detected": 287,
+        "detection_recall": 0.9169329073482428,
+        "recall_wilson95": [
+          0.881071771528314,
+          0.9426840619773779
+        ],
+        "class_recall": 0.8881789137380192
+      },
+      "Reconnaissance": {
+        "n": 117483,
+        "detected": 117253,
+        "detection_recall": 0.9980422699454389,
+        "recall_wilson95": [
+          0.9977727037829554,
+          0.9982792672032315
+        ],
+        "class_recall": 0.9967229301260608
+      }
+    }
+  },
+  "union_benign_fpr": 0.040206822040438336,
+  "union_false_positive_count": 521,
+  "benign_n": 12958,
+  "test_used_to_retune": false,
+  "test_was_already_reported_by_original_main": true,
+  "estimated_c_bytes_after_refit": 11584
+}

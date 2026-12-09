@@ -1,0 +1,47 @@
+{
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "actual_vm_gateway_logs": true,
+  "native_openwrt_inference": true,
+  "checks": {
+    "typo_then_success": {
+      "prediction": "typical",
+      "score": 0.01520165951071068,
+      "threshold": 0.9,
+      "features": {
+        "failure_count": 1,
+        "success_count": 1,
+        "challenge_count": 2,
+        "failure_ratio": 0.5,
+        "max_failure_streak": 1,
+        "distinct_users": 1,
+        "duration_s": 0.419,
+        "mean_failure_gap_s": 0.0,
+        "successes_after_failure": 1
+      },
+      "observed_wait_after_final_attempt_s": 11.115191412000058,
+      "normal_video_live": true
+    },
+    "repeated_invalid": {
+      "prediction": "guessing_pattern",
+      "score": 0.9866987757885811,
+      "threshold": 0.9,
+      "features": {
+        "failure_count": 6,
+        "success_count": 0,
+        "challenge_count": 6,
+        "failure_ratio": 1.0,
+        "max_failure_streak": 6,
+        "distinct_users": 1,
+        "duration_s": 1.968,
+        "mean_failure_gap_s": 0.38819999999998345,
+        "successes_after_failure": 0
+      },
+      "observed_wait_after_final_attempt_s": 10.583797269000115,
+      "normal_video_live": true
+    }
+  },
+  "normal_video_remained_live": true,
+  "automatic_blocking": false,
+  "live_smoke_used_for_tuning": false,
+  "firewall_action_not_retested": true
+}

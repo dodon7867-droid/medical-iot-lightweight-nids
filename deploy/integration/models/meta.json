@@ -1,0 +1,37 @@
+{
+  "n_rows": 20000,
+  "n_features": 7,
+  "features": [
+    "Flow Pkts/s",
+    "Flow IAT Min",
+    "Fwd IAT Min",
+    "Pkt Len Max",
+    "SYN Flag Cnt",
+    "w60_flows",
+    "w60_dports"
+  ],
+  "classes": {
+    "flood": [
+      "Benign",
+      "MQTT attack"
+    ],
+    "guess": [
+      "Benign",
+      "Server SSH guess"
+    ],
+    "stage": [
+      "Benign",
+      "Device PW guess",
+      "Exfiltration",
+      "Lateral movement",
+      "Reconnaissance"
+    ]
+  },
+  "probability_semantics": "-1 means unavailable; frozen upstream class-only C headers",
+  "upstream_commit": "7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4",
+  "header_sha256": {
+    "flood": "673aa2e1d827a5596052d1567e4569ef30d0ec4181170c01f7313bae034926dd",
+    "guess": "ea36d481f821797a1d2801ee1923b5a87987ae6ec559f0b1ad005a032b9a93b7",
+    "stage": "dd2cf6a983e2099f4aa53586d2f425aedaf0d89b2b03adca2b8326d9120dbbde"
+  }
+}

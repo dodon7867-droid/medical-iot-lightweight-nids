@@ -1,0 +1,12 @@
+{
+  "main_slides": 7,
+  "appendix_slides": 3,
+  "main_seconds": 275,
+  "buffer_seconds": 25,
+  "language": "English",
+  "pdf_pages": 10,
+  "source": "content.json",
+  "style_reference": "1920x1080 lecture HTML, blue628CF5/navy201D30; new project content",
+  "clinical_impact_verified": false,
+  "school_field_tested": false
+}

@@ -1,0 +1,13 @@
+{
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "actual_openwrt_native_c": true,
+  "rows": 44,
+  "host_native_class_parity": true,
+  "max_native_host_score_error": 0.0,
+  "binary_sha256": "3055e5047f7d5b1709bd26b5aeb384b36bfa28b8c83c95492ee2ec04ed503d0e",
+  "binary_bytes": 19280,
+  "aggregation_runtime": "WSL: real OpenWrt gateway audit rows",
+  "inference_runtime": "OpenWrt musl native C",
+  "field_qualified": false,
+  "automatic_blocking": false
+}

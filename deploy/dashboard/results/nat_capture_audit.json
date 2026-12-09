@@ -1,0 +1,35 @@
+{
+  "native_camera_packets": 8784,
+  "reference_camera_packets": 9153,
+  "extractor_drops": 0,
+  "reference_drops": 0,
+  "unmatched_or_duplicate_native_packets": 0,
+  "interior_missing": 0,
+  "interior_extra": 0,
+  "maximum_camera_ipv4_length": 1480,
+  "flows": [
+    {
+      "src": "10.0.40.10",
+      "sport": 47617,
+      "dst": "192.168.219.184",
+      "dport": 554,
+      "forward_packets": 1981,
+      "backward_packets": 2396,
+      "forward_payload_bytes": 1530,
+      "backward_payload_bytes": 1293836,
+      "syn_flags": 2
+    },
+    {
+      "src": "203.0.113.50",
+      "sport": 48483,
+      "dst": "192.168.219.184",
+      "dport": 554,
+      "forward_packets": 1994,
+      "backward_packets": 2413,
+      "forward_payload_bytes": 1530,
+      "backward_payload_bytes": 1293969,
+      "syn_flags": 2
+    }
+  ],
+  "passed": true
+}

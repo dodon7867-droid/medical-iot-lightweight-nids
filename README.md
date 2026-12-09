@@ -1,5 +1,44 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
+## Unified presentation and demonstration
+
+Start with [the Korean team guide](docs/TEAM_GUIDE_KO.md), [reproduction instructions](docs/REPRODUCTION.md), [the five-minute strategy](docs/PRESENTATION_STRATEGY.md), and [architecture and decision flow](docs/ARCHITECTURE.md).
+
+The team's paper-style eight-slide deck now embeds a real physical-camera monitor. Authentication-model alerts, count rules, raw flow verdicts and saved replay remain distinct. An operator reviews a fresh qualified model alert before a bounded trial-IP block; the normal viewer stays protected. The physical profile and separate virtual KIT retain their own state and response policies.
+
+For slides only, run `python presentation/doctor.py --profile slides` and `python presentation/start_integration.py`, then open `http://127.0.0.1:8883/`. Live operation needs the approved images, local dependencies, SDK builds and camera setup in the reproduction guide. Private camera footage and credentials are not included. Final English PDF/video publication and the school-site rehearsal remain team tasks.
+
+
+Physical-camera prototype update (2026-12-05, dedicated branch): [current model/rule evidence](docs/MODEL_EVIDENCE.md), [VM/acceptance results](deploy/integration/results/v5/), [school hotspot guide](docs/SCHOOL_REPRO_GUIDE.md), [English HTML/PDF presentation](docs/final-presentation/README.md). Authentication count-rule warnings are explicitly separate from trained Flow ML; independent camera-attack and school-field qualification remain open.
+
+## WBS 2.1 integration on this branch
+
+Physical-camera changes remain on **physical-camera-nids**; no changes are pushed to main and no PR is merged into main by this task.
+The team integration uses the frozen **main K=100 headers** through [deploy/integration](deploy/integration/README.md).
+The 18-candidate/v3 study below is a separate experiment, not the team's final-model replacement.
+See [WBS roles and contracts](docs/WBS_ALIGNMENT.md) and the executed [results notebook](notebooks/results_overview.ipynb).
+Operational video/HITL tests passed; the capture session had packet loss and is not qualified as lossless capture.
+The supplied response/profile ZIP still needs final filtering and physical-device mapping before automatic response installation.
+
+## Physical-camera prototype on this branch
+
+`physical-camera-nids` now includes a [local operator console](deploy/dashboard/README.md)
+with two **real decoded camera streams**, native OpenWrt flow inference, and explicit human approval
+for a receiver-specific TCP 554 block/unblock with a 5–600 second kernel timeout.
+T1/admin targets cannot be blocked through this console. Predictions never apply firewall actions automatically.
+
+The [18-candidate model study](experiments/model_selection/REPORT.md) selected a 7-input hybrid
+(ExtraTrees Flood, DT10 Guess, DT10 Stage), after a real-camera diagnostic rejected v2's Guess head. Its public-test union benign FPR
+was 84/12,958 (0.648%), compared with the original baseline's reported 1.94%.
+That public test was already exposed and the development protocol changed after a failed first candidate;
+this is **not independent attack validation**. Real benign camera traffic still produces some raw flags.
+Client-edge ingress plus camera-origin post-NAT egress restores complete camera flows; earlier ingress-only observations are superseded.
+[Integration evidence and limitations](deploy/dashboard/VALIDATION.md) distinguish model scores,
+actual video continuity, capture drops and manually approved response tests.
+
+The sections below retain the original main baseline and tier-response design. The new prototype uses
+`deploy/runtime/models/`; the existing `c/models/` remains the original fallback.
+
 A network intrusion detection system small enough to run on a clinic's router
 (OpenWrt, 1 vCPU, 128 MB RAM). Three small decision trees, named by behavior, check every flow
 (about 3.7 KB of C code in total); the device tier only decides the response.
@@ -344,3 +383,9 @@ let through and the profile does not list to the response module, which records 
 - SHAP: S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," NeurIPS 2017; TreeSHAP: Lundberg et al., Nature Machine Intelligence 2, 2020
 - emlearn: https://github.com/emlearn/emlearn
 - CICFlowMeter: https://github.com/ahlashkari/CICFlowMeter
+
+## 실제 IP 카메라 실험
+
+실제 카메라용 독립 실행 프로필과 검증 방법은 [deploy/physical-camera/README.md](deploy/physical-camera/README.md), 1차 검증 결과는 [VALIDATION.md](deploy/physical-camera/VALIDATION.md)를 참조한다.
+
+WBS9/11 update (2026-12-07): [branch comparison, actual KIT integration and management-port audit](docs/WBS_BRANCH_COMPARISON_20261207.md).

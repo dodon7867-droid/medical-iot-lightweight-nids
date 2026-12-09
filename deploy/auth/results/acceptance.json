@@ -1,0 +1,61 @@
+{
+  "scope": "single physical camera isolated OpenWrt acceptance; no attack-accuracy benchmark",
+  "checks": [
+    {
+      "check": "initial trial black and anonymous HTTP cannot read normal or trial video",
+      "passed": true
+    },
+    {
+      "check": "model trained from real OpenWrt normal auth logs",
+      "passed": true,
+      "baseline_rows": 13
+    },
+    {
+      "check": "one wrong login logged but no alert; initial challenge excluded",
+      "passed": true
+    },
+    {
+      "check": "three actual failed logins produce ML alert",
+      "passed": true,
+      "failure_count": 3,
+      "decision_score": -0.2000899322662865
+    },
+    {
+      "check": "pre-auth IP block denies correct credentials; kernel drops logged; normal video continues",
+      "passed": true
+    },
+    {
+      "check": "correct credentials open trial video; anonymous HTTP still black",
+      "passed": true
+    },
+    {
+      "check": "independent authenticated RTSP receiver obtains real frames",
+      "passed": true
+    },
+    {
+      "check": "post-auth block stops independent receiver and revokes video cookie; normal stream continues",
+      "passed": true,
+      "independent_frames_at_stop": 489
+    },
+    {
+      "check": "OpenWrt JSONL export works; no password field or Digest Authorization header",
+      "passed": true
+    }
+  ],
+  "completed_at": 1796389163.4139237,
+  "unit_tests": {
+    "auth_gateway": 7,
+    "auth_model": 3,
+    "console_access_and_policy": 24,
+    "total": 34
+  },
+  "main_reviewed": "7f7fbd9758e71f9dfffc33465e3bb353ddad3dc4",
+  "branch": "physical-camera-nids",
+  "limits": [
+    "Single physical-camera functional acceptance, not an independent attack-accuracy benchmark",
+    "Normal-only OneClassSVM baseline: 12 real normal auth observations plus one quiet vector",
+    "Existing Flow capture loss limits remain; no new lossless-capture claim",
+    "Browser layout not visually inspected by automation; JavaScript syntax and HTTP contracts checked",
+    "Router /tmp audit storage is volatile and bounded; persistent audit backend not configured"
+  ]
+}

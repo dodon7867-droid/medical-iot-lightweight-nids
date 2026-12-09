@@ -1,0 +1,201 @@
+{
+  "before_gro_only": [
+    {
+      "features": {
+        "Flow Pkts/s": 107.513412,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 32768,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 21,
+        "w60_dports": 3
+      },
+      "labels": [
+        {
+          "head": "flood",
+          "label": "MQTT attack",
+          "class_id": 1,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "guess",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "stage",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        }
+      ]
+    },
+    {
+      "features": {
+        "Flow Pkts/s": 77.9910736,
+        "Flow IAT Min": 1,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 32768,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 19,
+        "w60_dports": 3
+      },
+      "labels": [
+        {
+          "head": "flood",
+          "label": "MQTT attack",
+          "class_id": 1,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "guess",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "stage",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        }
+      ]
+    },
+    {
+      "features": {
+        "Flow Pkts/s": 93.9718323,
+        "Flow IAT Min": 2,
+        "Fwd IAT Min": 2,
+        "Pkt Len Max": 32768,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 2,
+        "w60_dports": 2
+      },
+      "labels": [
+        {
+          "head": "flood",
+          "label": "MQTT attack",
+          "class_id": 1,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "guess",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "stage",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        }
+      ]
+    }
+  ],
+  "before_scope": "Normal video samples with GRO off, before disabling GSO/TSO; not a classifier accuracy test",
+  "model_unchanged": true,
+  "inference_accuracy_measured": false,
+  "after_gro_gso_tso_off": [
+    {
+      "features": {
+        "Flow Pkts/s": 139.576202,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 1,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 0,
+        "w60_flows": 19,
+        "w60_dports": 3
+      },
+      "labels": [
+        {
+          "head": "flood",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "guess",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "stage",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        }
+      ]
+    },
+    {
+      "features": {
+        "Flow Pkts/s": 139.368011,
+        "Flow IAT Min": 0,
+        "Fwd IAT Min": 0,
+        "Pkt Len Max": 1448,
+        "SYN Flag Cnt": 2,
+        "w60_flows": 2,
+        "w60_dports": 2
+      },
+      "labels": [
+        {
+          "head": "flood",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "guess",
+          "label": "Benign",
+          "class_id": 0,
+          "class_probability": -1,
+          "attack_probability": -1
+        },
+        {
+          "head": "stage",
+          "label": "Exfiltration",
+          "class_id": 2,
+          "class_probability": -1,
+          "attack_probability": -1
+        }
+      ]
+    }
+  ],
+  "after_sample_count": 2,
+  "normal_video_live": true,
+  "native_auth_model_active": true,
+  "new_capture_guard_required_off": [
+    "gro",
+    "gso",
+    "tso"
+  ],
+  "input_packet_feature_corrected": true,
+  "generic_flow_rtsp_accuracy_qualified": false,
+  "generic_flow_false_flag_still_observed": true,
+  "capture_loss_remeasured": false,
+  "cpu_cost_remeasured": false,
+  "automatic_blocking": false,
+  "native_readback": [
+    "eth0: tso off",
+    "eth0: gso off",
+    "eth0: gro off",
+    "eth1: tso off",
+    "eth1: gso off",
+    "eth1: gro off"
+  ]
+}

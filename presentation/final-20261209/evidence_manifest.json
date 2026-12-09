@@ -1,0 +1,27 @@
+{
+  "date_kst": "2026-12-09",
+  "main_revision": "822c259c7419e91f95c237cc6da7e1d38327c420",
+  "run_B_reexecuted": false,
+  "main_model_headers_changed": false,
+  "main_slide_seconds": [
+    15,
+    25,
+    35,
+    40,
+    35,
+    90,
+    25,
+    10
+  ],
+  "main_total_seconds": 275,
+  "buffer_seconds": 25,
+  "sources_sha256": {
+    "three_configs_B.csv": "a24b91743f81e2eedff5c6bb5d34143bb5815cb0e71ce39f6b7eb858eafae31b",
+    "response_B.csv": "58b1df04d27332454f148b603020f51dc2687a1a2c779573a3b7948579ecac31",
+    "stages_B.csv": "2910beee855dbadb9d1c083abea5742692961c317205e9a2c639a6e7191b2985",
+    "physical_ml_acceptance.json": "9a0562e192efe3a99ac2b665add35fb6fc32846aa70b34d6bfcb5b243633c0cb",
+    "gateway_vm_acceptance.json": "e0a841a9345d1a546c31c597c2db6a02ea708d8fc236e1c95cf86572066b68d2"
+  },
+  "recording_pending": true,
+  "school_field_test_pending": true
+}

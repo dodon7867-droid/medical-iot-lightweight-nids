@@ -1,0 +1,20 @@
+{
+  "response_revision": "6d74d09c619624d0332979443131c95c4a817de3",
+  "virtual_addresses": {
+    "normal": "10.0.40.10",
+    "test": "203.0.113.7",
+    "camera": "10.0.30.21"
+  },
+  "physical_modified": false,
+  "ml_response_mode": "observe (native verdicts do not feed the automatic controller)",
+  "independent_profile_and_connection_rules": "active WBS16",
+  "native_binaries": {
+    "flow_extractor": "172873c4fd0904553f5d3b491bf3c710dac9e7e36077020c7990d11a49bb49a5",
+    "detector": "8a0ddbdb841d01e02ff0e9d220102ee17c81da3b095cededfd5d3c89c1c78a10",
+    "gro_ctl": "3ef37dd248b6578dba37e6c8e2a34680ccb010c65acf69e79c371134c82a6c38",
+    "offload_ctl_openwrt": "723967395c1094c7ab10fb2f2bc2bf0d1d2ebcf655e3efe937c390679e76101a",
+    "gro_guard.sh": "3c8afa0fd5aed46a35d4d33046ed87b3cc8a581e28aad701d315507b387257da"
+  },
+  "offload_readback": "",
+  "recorded_replay_uses_source_built_current_detector": true
+}

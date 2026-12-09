@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "model_id": "db163d891618c0c55e3c45ab36bf3eda0178b60aeddb7318184ee576e2c69a97",
+  "family": "logistic",
+  "threshold": 0.9,
+  "features": [
+    "failure_count",
+    "success_count",
+    "challenge_count",
+    "failure_ratio",
+    "max_failure_streak",
+    "distinct_users",
+    "duration_s",
+    "mean_failure_gap_s",
+    "successes_after_failure"
+  ],
+  "score_semantics": "raw positive-class model score; not calibrated real-world malicious-intent probability",
+  "prediction_labels": [
+    "guessing_pattern",
+    "typical",
+    "uncertain"
+  ],
+  "completed_episode_inactivity_seconds": 10,
+  "lab_qualified": true,
+  "field_qualified": false,
+  "malicious_intent_qualified": false,
+  "no_automatic_promotion": true,
+  "qualification_scope": "44scriptedepisodes,onecamera/router,twoownedclientpaths",
+  "development_sha256": "3aa1cb79b4a2a578672fed7c88963b20233f9817c0bb17f404880057c81912c7",
+  "holdout_sha256": "41773180221b799baef97ad2bfd1f3bdfb8c41e5c13d61fbd265cf5ded63e533",
+  "model_header_sha256": "2936b91824697cbd7bad6544fb9379ddfe62eb45709d719fa71094e50621554b"
+}

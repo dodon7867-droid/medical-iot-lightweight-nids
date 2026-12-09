@@ -1,0 +1,14 @@
+{
+  "gateway_regressions_passed": 10,
+  "physical_ml_acceptance_passed": 6,
+  "gateway_vm_acceptance_passed": 7,
+  "recorded_scenarios_verified": 7,
+  "original_archive_preserved": true,
+  "physical_branch_only": true,
+  "main_model_headers_modified": false,
+  "run_B_inputs_reopened_or_evaluation_reexecuted": false,
+  "latest_final_result_commit": "822c259c7419e91f95c237cc6da7e1d38327c420",
+  "school_hotspot_tested": false,
+  "public_video_recorded": false,
+  "public_wbs15_raw_events_received": false
+}

@@ -1,0 +1,72 @@
+{
+  "split": {
+    "train": 309289,
+    "validation": 77320,
+    "test": 165682
+  },
+  "class_counts": {
+    "train": {
+      "Reconnaissance": 219303,
+      "MQTT attack": 53479,
+      "Benign": 24196,
+      "Exfiltration": 10525,
+      "Device PW guess": 1052,
+      "Lateral movement": 587,
+      "Server SSH guess": 147
+    },
+    "validation": {
+      "Reconnaissance": 54826,
+      "MQTT attack": 13370,
+      "Benign": 6049,
+      "Exfiltration": 2630,
+      "Device PW guess": 222,
+      "Lateral movement": 146,
+      "Server SSH guess": 77
+    },
+    "test": {
+      "Reconnaissance": 117483,
+      "MQTT attack": 28649,
+      "Benign": 12958,
+      "Exfiltration": 5637,
+      "Device PW guess": 520,
+      "Lateral movement": 313,
+      "Server SSH guess": 122
+    }
+  },
+  "feature_vector_overlap": {
+    "k7": 0.006867563372995344,
+    "k32": 0.0028970512157268495
+  },
+  "capture_time_overlap": {
+    "Benign": {
+      "training_end": 1653969618,
+      "validation_start": 1653969620,
+      "validation_rows_not_after_all_training_rows": 0,
+      "validation_n": 1580
+    },
+    "Exfiltration": {
+      "training_end": 1745493952,
+      "validation_start": 1745410793,
+      "validation_rows_not_after_all_training_rows": 2630,
+      "validation_n": 3609
+    },
+    "Initial access": {
+      "training_end": 1744905169,
+      "validation_start": 1744904701,
+      "validation_rows_not_after_all_training_rows": 13951,
+      "validation_n": 14250
+    },
+    "Lateral movement": {
+      "training_end": 1745510139,
+      "validation_start": 1745509554,
+      "validation_rows_not_after_all_training_rows": 1628,
+      "validation_n": 1713
+    },
+    "Reconnaissance": {
+      "training_end": 1744729817,
+      "validation_start": 1744729115,
+      "validation_rows_not_after_all_training_rows": 2247,
+      "validation_n": 56168
+    }
+  }
+}

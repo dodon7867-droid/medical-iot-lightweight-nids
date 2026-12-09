@@ -1,0 +1,52 @@
+{
+  "scope": "WSL-host TCP checks during actual OpenWrt/receiver-VM camera streaming",
+  "camera": "192.168.219.184",
+  "samples": [
+    {
+      "at_unix": 1796568716.251121,
+      "normal_live": true,
+      "normal_frames": 3292,
+      "test_frames": 0,
+      "ports": {
+        "21": "connection_refused",
+        "23": "connection_refused",
+        "80": "open",
+        "554": "open"
+      }
+    },
+    {
+      "at_unix": 1796568721.3467155,
+      "normal_live": true,
+      "normal_frames": 3356,
+      "test_frames": 0,
+      "ports": {
+        "21": "connection_refused",
+        "23": "connection_refused",
+        "80": "open",
+        "554": "open"
+      }
+    },
+    {
+      "at_unix": 1796568726.4306772,
+      "normal_live": true,
+      "normal_frames": 3453,
+      "test_frames": 0,
+      "ports": {
+        "21": "connection_refused",
+        "23": "connection_refused",
+        "80": "open",
+        "554": "open"
+      }
+    }
+  ],
+  "management_authentication_attempted": false,
+  "camera_settings_modified": false,
+  "internet_exposure_tested": false,
+  "saved_firmware_service_configuration_verified": false,
+  "normal_video_continuity": true,
+  "ftp_telnet_reachable_during_observation": false,
+  "ftp_telnet_conclusively_refused": true,
+  "source": "https://github.com/alienatedsec/yi-hack-v5",
+  "source_note": "Upstream documents FTP enabled and Telnet disabled by default; actual installation must be measured.",
+  "limit": "No camera power-cycle or school hotspot test. HTTP config endpoint required authentication (401); saved flags and running daemon processes were not inspected."
+}

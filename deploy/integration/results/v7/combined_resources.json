@@ -1,0 +1,55 @@
+{
+  "scope": "Actual dedicated KIT VM; observed diagnostic workload, not worst-case throughput or independent ML accuracy",
+  "sample_seconds_observed": 100.82999999999993,
+  "guest_vcpus": 1,
+  "guest_assigned_mib": 128,
+  "guest_cpu_percent_including_sampling": 24.331311524311428,
+  "mem_available_kib_min": 17448,
+  "processes": {
+    "flow_extractor": {
+      "samples": 46,
+      "rss_kib_max": 17492,
+      "hwm_kib_max": 17492,
+      "cpu_percent_of_one_guest_vcpu": 7.198965894401909
+    },
+    "detector": {
+      "samples": 46,
+      "rss_kib_max": 688,
+      "hwm_kib_max": 688,
+      "cpu_percent_of_one_guest_vcpu": 0.009943323058566173
+    },
+    "controller": {
+      "samples": 46,
+      "rss_kib_max": 1276,
+      "hwm_kib_max": 1276,
+      "cpu_percent_of_one_guest_vcpu": 0.6264293526896689
+    },
+    "profile": {
+      "samples": 46,
+      "rss_kib_max": 1152,
+      "hwm_kib_max": 1152,
+      "cpu_percent_of_one_guest_vcpu": 0.12926319976136025
+    }
+  },
+  "native_flow_verdicts": 82,
+  "fixture_enqueue_to_nft_readback_ms": [
+    522.74627999941,
+    664.5217340001182,
+    1237.9079789998286
+  ],
+  "fixture_latency_includes": [
+    "SSH enqueue/readback transport",
+    "controller queue/tick",
+    "nft installation"
+  ],
+  "does_not_measure": "packet-to-Flow-completion or real ML attack detection latency",
+  "capture_diagnostics": "eth0: requested capture buffer=3072 KiB\neth0: kernel egress exclusion enabled\nIngress capture: eth0\neth1: requested capture buffer=3072 KiB\neth1: kernel egress exclusion enabled\nIngress capture: eth1\neth2: requested capture buffer=3072 KiB\neth2: kernel egress exclusion enabled\nIngress capture: eth2\neth3: requested capture buffer=3072 KiB\neth3: kernel egress exclusion enabled\nIngress capture: eth3\neth4: requested capture buffer=3072 KiB\neth4: kernel egress exclusion enabled\nIngress capture: eth4\nNative detector: features=7 streak=2 group=1/60s sources=512 config=9324eecfb7f84e77 mode=live-arrival-time\nMulti-interface batch capture (512 packets/turn, 1s reorder holdback). Ctrl+C stops.\nTimeout direction evictions: 0\nMulti parsed=16770 skipped=0 late=0 emitted=82 single_packet_excluded=0 queue_peak=1366/16384\neth0: observed=2786 recv=2948 drop=162 ifdrop=0\neth1: observed=44 recv=44 drop=0 ifdrop=0\neth2: observed=13940 recv=14339 drop=399 ifdrop=0\neth3: observed=0 recv=0 drop=0 ifdrop=0\neth4: observed=0 recv=0 drop=0 ifdrop=0\nDetector rows=82 alerts=0 invalid=0 negative_time=0 state_evictions=0\n",
+  "response_source_sha256": "18d5393b64354098fdb011bc765eca0a4f810532f7d4df9f39b8d05988078947",
+  "sample_overhead_included": true,
+  "recorded_at_unix": 1796572541.799662,
+  "pcap_received": 17331,
+  "pcap_dropped": 561,
+  "pcap_drop_fraction": 0.032369742080664704,
+  "capture_quality_qualified": false,
+  "counter_scope_note": "RSS/CPU samples span the reported guest interval; PCAP counters cover the whole capture including startup and graceful drain."
+}

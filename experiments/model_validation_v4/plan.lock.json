@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-04T14:55:17Z",
+  "plan_sha256": "26c52e3f4e3ceee0b57c883cd006f0f2388e7438ea30f10e8e9c1df66cc0192f",
+  "source_commit": "8a5a956f03ef906df1a9413f94ef093c953d3dd7",
+  "camera_A_sha256": "13acfeaa6f081d014a081b179e79cd52a696b5f329fdc5848b55997dc458a832",
+  "prepared_sha256": "b4e389778cefb1b219e9e5f0b8939bf7ec23df27d6c1fb1f1493acb3883a4ded",
+  "rolling_metrics_sha256": "e9859b5fc59567799f326e04d4c1e4cd7790f20369d76de7d54932e34ba4e63d",
+  "sample_weight_camera": 100,
+  "jobs": 1,
+  "public_test_predicted": false,
+  "lab_RunB_read": false,
+  "executed_script_sha256": "e3d7ffa57f07231823af13074e32b8fbc6849b98defe14361531e3433a2d86b7",
+  "reproduction_script_sha256": "73c88b72f96fa1c00449ad47592b910213443b5dfce13cfd6716aa8cf2585379",
+  "post_execution_code_note": "Published reproduction extension accepts the de-identified exact float32 camera matrix and includes the subsequently executed stratified ABI check; training parameters unchanged."
+}
