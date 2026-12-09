@@ -7,6 +7,9 @@
   for(const [label,url] of [['Physical camera','?environment=physical#slide-6'],['Virtual KIT / saved scenarios','?environment=virtual#slide-6'],['Team guide','/guide']]){const a=document.createElement('a');a.textContent=label;a.href=url;links.append(a);}
   const header=slide.querySelector('.op-header');(header||container).append(links);
   if(physical){
+    // Keep source DOM IDs for the original deck, but prevent keyboard and
+    // accessibility navigation into the virtual dashboard behind the iframe.
+    for(const old of slide.querySelectorAll('.op-main,.op-review,.op-ledger')){old.inert=true;old.setAttribute('aria-hidden','true');}
     slide.querySelector('.op-subject').textContent='Physical camera · Reviewed access';
     slide.querySelector('.op-toolbar').style.display='none';document.getElementById('dash-heading').textContent='Camera access monitor';document.getElementById('dash-mode').disabled=true;
     const panel=document.createElement('section');panel.className='physical-panel';panel.setAttribute('aria-label','Actual physical-camera demonstration');
