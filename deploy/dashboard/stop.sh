@@ -15,7 +15,8 @@ import sys
 import time
 state,server=map(Path,sys.argv[1:])
 pidfile=state/'console/server.pid'
-if not pidfile.exists():raise SystemExit('No console PID file; use the foreground terminal to stop it.')
+if not pidfile.exists():
+    print('Console already stopped.');raise SystemExit(0)
 pid=int(pidfile.read_text())
 def owned():
     try:
@@ -23,6 +24,8 @@ def owned():
         configured=Path(parts[parts.index('--state')+1]) if '--state' in parts else Path.home()/'nids-lab/physical-camera'
         return str(server) in parts and configured.resolve()==state.resolve()
     except (OSError,ValueError,IndexError):return False
+if not (Path('/proc')/str(pid)).exists():
+    print('Console process already exited.');raise SystemExit(0)
 if not owned():raise SystemExit('PID does not match this console; refusing to stop it.')
 os.kill(pid,signal.SIGTERM)
 for _ in range(300):

@@ -115,7 +115,7 @@ class Firewall:
     def ensure(self):
         existing=self.snapshot()
         if existing is not None:
-            return
+            return existing
         self.remote(f'''nft -f - <<'NFT'
 add table inet {TABLE} {{ comment "{SIGNATURE}"; }}
 add set inet {TABLE} blocked_connections {{ type ipv4_addr . ipv4_addr . inet_service; flags timeout; timeout 5m; size 64; }}
@@ -131,13 +131,15 @@ add rule inet {TABLE} input ip saddr @blocked_clients tcp dport 8554 counter dro
 add rule inet {TABLE} output ip daddr @blocked_clients tcp sport 8554 counter drop
 NFT
 ''')
-        if self.snapshot() is None:
+        observed=self.snapshot()
+        if observed is None:
             raise RuntimeError('방화벽 테이블을 확인할 수 없습니다.')
         self.created=True
+        return observed
 
-    def blocks(self):
+    def blocks(self,data=None):
         with self.lock:
-            data=self.snapshot()
+            if data is None:data=self.snapshot()
             if data is None:return []
             result=[]
             for item in data:
@@ -174,8 +176,8 @@ NFT
     def apply(self,event,action,ttl=300):
         src,dst,ttl=self.policy.validate(event,ttl)
         with self.lock:
-            self.ensure()
-            connections=self.blocks();clients=self.client_elements(self.snapshot())
+            before=self.ensure()
+            connections=self.blocks(before);clients=self.client_elements(before)
             connection_exists=any(b['src']==src and b['dst']==dst and b['dport']==554 for b in connections)
             existing=connection_exists or src in clients
             if action=='block' and existing:
@@ -193,9 +195,11 @@ NFT
                 self.remote("nft -f - <<'NFT'\n"+'\n'.join(commands)+"\nNFT\n")
             elif action not in ('block','unblock'):
                 raise PolicyError('지원하지 않는 조치입니다.')
-            blocks=self.blocks()
+            after=self.snapshot()
+            if after is None:raise RuntimeError('방화벽 적용 후 테이블이 사라졌습니다.')
+            blocks=self.blocks(after)
             present=any(b['src']==src and b['dst']==dst and b['dport']==554 for b in blocks)
-            client_present=src in self.client_elements(self.snapshot())
+            client_present=src in self.client_elements(after)
             if present!=(action=='block') or client_present!=(action=='block'):
                 raise RuntimeError('방화벽 적용 결과가 요청과 다릅니다.')
             return blocks

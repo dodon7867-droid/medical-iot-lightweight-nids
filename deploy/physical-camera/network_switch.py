@@ -35,7 +35,9 @@ def verify_camera_via_vm(camera,state):
     sys.path.insert(0,str(ROOT/'deploy/auth'))
     from rtsp_auth import describe
     credentials=json.loads((state/'rtsp_credentials.json').read_text())
-    for _ in range(20):
+    # Cold QEMU/TCG viewer boots can exceed twenty seconds.
+    deadline=time.monotonic()+180
+    while time.monotonic()<deadline:
         try:
             result=describe(18554,camera,credentials['username'],credentials['password'])
             if result['authorized']:return True
