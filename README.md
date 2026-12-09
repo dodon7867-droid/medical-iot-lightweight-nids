@@ -1,5 +1,14 @@
 # Lightweight NIDS with Tiered Automated Response for Medical IoT
 
+## Unified presentation and demonstration
+
+Start with [the Korean team guide](docs/TEAM_GUIDE_KO.md), [reproduction instructions](docs/REPRODUCTION.md), [the five-minute strategy](docs/PRESENTATION_STRATEGY.md), and [architecture and decision flow](docs/ARCHITECTURE.md).
+
+The team's paper-style eight-slide deck now embeds a real physical-camera monitor. Authentication-model alerts, count rules, raw flow verdicts and saved replay remain distinct. An operator reviews a fresh qualified model alert before a bounded trial-IP block; the normal viewer stays protected. The physical profile and separate virtual KIT retain their own state and response policies.
+
+For slides only, run `python presentation/doctor.py --profile slides` and `python presentation/start_integration.py`, then open `http://127.0.0.1:8883/`. Live operation needs the approved images, local dependencies, SDK builds and camera setup in the reproduction guide. Private camera footage and credentials are not included. Final English PDF/video publication and the school-site rehearsal remain team tasks.
+
+
 Physical-camera prototype update (2026-12-05, dedicated branch): [current model/rule evidence](docs/MODEL_EVIDENCE.md), [VM/acceptance results](deploy/integration/results/v5/), [school hotspot guide](docs/SCHOOL_REPRO_GUIDE.md), [English HTML/PDF presentation](docs/final-presentation/README.md). Authentication count-rule warnings are explicitly separate from trained Flow ML; independent camera-attack and school-field qualification remain open.
 
 ## WBS 2.1 integration on this branch

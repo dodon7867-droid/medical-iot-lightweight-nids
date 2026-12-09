@@ -1,77 +1,329 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedSec 통합 검토·발표 피드백</title><style>body{font:17px/1.75 system-ui,"Malgun Gothic",sans-serif;color:#243d44;max-width:1100px;margin:45px auto;padding:0 25px}h1{font-size:38px;line-height:1.3}h2{margin-top:45px;border-top:2px solid #c9d8d9;padding-top:20px}h3{margin-top:26px}a{color:#176e76}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #d3dfe0}th{background:#edf4f3}code,pre{font-family:Consolas,monospace}pre{padding:18px;background:#eff4f4;white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:#176e55}.open{color:#9a4e28}blockquote{border-left:4px solid #21715d;margin:20px 0;padding:10px 24px;background:#f1f6f5}nav{display:flex;gap:18px;flex-wrap:wrap}small{color:#61757a}@media print{body{font-size:11pt;margin:0;max-width:none}h2{break-after:avoid}tr{break-inside:avoid}a{overflow-wrap:anywhere}}</style><h1>발표자료 검토와 VM·실물 시연 통합 결과</h1><p>2026-12-08 · 팀원 검토용 · 원본 ZIP 보존 · 학교 현장 검증은 별도</p>
-<nav><a href="/">통합 시작 화면</a><a href="/nids-presentation.html?environment=physical#slide-6">발표 + 실물</a><a href="/camera-console">실물 전체 화면</a><a href="/nids-presentation.html?mode=live#slide-6">가상 대시보드</a><a href="/virtual-probe">실제 VM 요청</a></nav>
-<h2>최신 카톡 반영: WBS13·15 결과 확인</h2><p>12/8 20:20 업로드 공지를 반영했습니다. GitHub main <code>822c259c7419e91f95c237cc6da7e1d38327c420</code>의 <a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/822c259c7419e91f95c237cc6da7e1d38327c420/results/final/three_configs_B.csv">최종 8개 CSV</a>와 <a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/822c259c7419e91f95c237cc6da7e1d38327c420/results/s11_final_eval_B.log">평가 로그</a>, 평가 코드를 읽었으며 <a href="https://docs.google.com/document/d/1-L1KuCDLjEE1mY95ItYHNPknJFphHNhBZjDaUBkpSIQ/edit">WBS15 통합 시험 보고서</a>도 확인했습니다. 원본 run B 입력은 다시 열지 않았고 평가·학습도 다시 실행하지 않았습니다.</p>
-<table><tr><th>run B 구성</th><th>오경보 실측(2.21 정상 시간)</th><th>탐지 세션</th></tr><tr><td>1 trees</td><td>20</td><td>2/4</td></tr><tr><td>2 + filters</td><td>4</td><td>0/4</td></tr><tr><td>3 + profile</td><td>4</td><td>2/4</td></tr></table>
-<p>오경보는 20→4건(80% 감소)이지만 필터만 썼을 때 공격 세션 탐지가 2/4→0/4로 줄었습니다. 프로파일을 더하면 확산·유출 2개 세션을 포착해 2/4로 회복합니다. 이 결과는 ML이 모든 단계를 탐지한다는 결론을 지지하지 않습니다. 정찰은 놓쳤고 대입도 필터 후 놓쳤습니다. 43.4건/일은 4건을 2.21시간에서 환산한 값이지 하루 동안 관측한 건수가 아닙니다.</p>
-<p>대응 오프라인 재생에서는 필터 구성 1조치 중 1건, 프로파일 구성 3조치 중 1건이 정상 흐름으로 촉발됐습니다. 정상 흐름 때문에 카메라 출발지를 미리 차단한 상태가 뒤의 공격 세션과 겹쳐 <code>sessions_held=2/4, delay=0</code>가 됩니다. <code>s11_response.py:score()</code>의 overlap 판정에 따른 값이므로 “2개 공격을 0초 만에 정확히 차단했다”로 쓰면 안 됩니다. 탐지 세션·차단 세션·잘못 차단은 별도 지표입니다.</p>
-<p>WBS15는 별개의 실제 KIT 자동 대응 시험입니다. 최종 정상 구간(원장 보기 2회·업체 점검 3회·관리 PC 업무 20회)에서 차단/격리 0건을 보고하며, 정찰 미탐지, 대입 ML 경보 약 50초·알림만, 카메라 출발 확산/유출은 프로파일 기반 격리를 보고합니다. 4초는 수동 시각 확인이 포함된 관측이며 정밀 end-to-end ML 지연이 아닙니다. 원본 <code>wbs16_retest_events.jsonl</code>은 보고서 작성자 PC 경로로만 제시되어 이번에는 보고서와 현재 로컬 수용 검증을 구분했습니다.</p>
-<p>보고서의 “대입 단독 차단은 커널 규칙 담당”이라는 문장은 추가 정합 확인이 필요합니다. 현재 6d74d09 실행본에서 실제 TCP 연결 12회는 단일 단계 알림으로 기록됐고 자동 차단되지 않았습니다. 이는 공용 stage 정책의 단일 단계 알림 조건과 일치합니다. 발표에서는 검증하지 않은 단독 자동 차단을 확정 기능으로 소개하지 말고 건식·도훈님과 의도한 수위표를 맞추세요.</p>
-<p>따라서 WBS13은 <b>결과 업로드·내용 확인 완료</b>, WBS15는 <b>팀 시험 보고서 수령·내용 확인 완료</b>로 갱신합니다. 남은 일은 결과 수령이 아니라 발표 수치 반영·원본 로그/영상 인수·정책 설명 정합·학교 현장 시험입니다. 본문 7번 슬라이드는 이 결과 요약으로 바꾸고 기존 추세 그래프는 <code>?mode=live&amp;trends=1#slide-7</code> 부록으로 유지했습니다.</p><h2>1. 이번에 확인하고 수정한 내용</h2>
-<p>해찬님이 제공한 8장짜리 HTML의 기존 디자인·슬라이드 ID·그래프·발표 도구를 유지했습니다. 실물 카메라 관제는 같은 로컬 통합 서버의 별도 화면으로 연결하고, 6번 슬라이드에 같은 출처의 관제 화면을 내장했습니다. 원본의 보안 헤더는 수정하지 않았으며, 통합 서버에서만 동일 출처 내장을 허용합니다. 운영자 쿠키와 CSRF 검증은 기존 서버가 계속 담당합니다. 새 창에서 보기 전용이면 운영자 세션 복구가 필요합니다.</p>
-<table><tr><th>원본에서 확인한 문제</th><th>통합본 처리</th></tr>
-<tr><td>시나리오 버튼은 저장된 특징값·로그를 재평가. 실행 시각과 IP를 현재 시험 사용자로 덮어쓸 수 있음.</td><td>재생에 [REPLAY] 표시. 원본 시각·출발지·목적지를 유지하고 재생 시각은 별도 기록. 기록 재생은 현재 방화벽 조치 후보에서 제외.</td></tr>
-<tr><td>가상 수신 카운터를 “송출중”으로 표시하지만 실제로는 HTTP 파일 일부를 받는 상태.</td><td>“HTTP fixture received”로 명시. 실제 영상은 실물 카메라 화면의 디코딩된 JPEG와 프레임 수로 확인.</td></tr>
-<tr><td>8765 포트 충돌, QEMU 8 이상 요구, 구버전 a8c805a 대응 모듈.</td><td>물리 관제 8765 유지. 통합 8883 / 가상 중계 8884. QEMU 6.2 호환 전용망 230.0.0.4, 관리 SSH 31982–31984. 최신 검토본 6d74d09 설치.</td></tr>
-<tr><td>첨부 실행 파일의 출처와 현재 팀 모델의 일치 여부.</td><td>현재 팀 헤더로 SDK에서 빌드한 검증된 C 실행 파일로 교체하고 SHA256 고정. 저장 특징값 재생 7종 모두 실제 실행 확인.</td></tr>
-<tr><td>notify:false·qualified:false 감사 기록이 일반 경보와 섞일 가능성.</td><td>필드를 중계 과정에서 보존. 조치 후보·알림 그래프에서 제외하고 로그에는 유지.</td></tr>
-<tr><td>통신 명세 위반은 모든 등급에서 알림만이라는 구 정책 설명.</td><td>WBS16에 맞춰 Tier 3 카메라 출발 Off-profile 격리 예외와 공용 KIT/실물 승인 정책 차이를 표기.</td></tr>
-<tr><td>ID와 PW가 같은 실습 계정의 ID가 발표 로그 화면에 노출될 수 있음.</td><td>통합 화면에서 ID와 터미널의 ID 부분을 마스킹. 통합 로그 다운로드도 ID 마스킹. 8765의 원본 로그는 운영자 전용으로 별도 보존.</td></tr></table>
-<h2>2. 실제 검증 결과</h2>
-<h3 class="ok">실물 카메라: 6개 항목 통과</h3>
-<p>새로운 실제 인증 실패 6회 → OpenWrt 로그 → WSL 구간 집계 → OpenWrt native C 추론 → <code>auth_model</code> 경보 → 운영자 API 승인 → nft 차단 → 해제·재인증 복구를 확인했습니다. 새 경보 점수는 <b>0.9854</b>, 기준은 <b>0.90</b>, 마지막 시도 후 대기는 <b>약 10.16초</b>였습니다. 이 대기에는 10초 idle 구간 종료 조건이 포함됩니다. 점수는 악성 의도의 현실 확률이 아닙니다.</p>
-<ul><li>인증 없는 HTTP 요청은 정상·시험 사용자 JPEG를 얻지 못합니다.</li><li>정확한 ID/PW로 시험 영상과 독립적인 RTSP 수신기가 실제 프레임을 수신했습니다.</li><li>해당 새 ML 이벤트 ID로 시험 IP만 차단했습니다. 별도 수신기의 프레임 증가도 멈췄으므로 UI를 검게 가린 것만이 아닙니다.</li><li>차단 중 정확한 계정으로 새로 접속해도 거부됐으며 커널 drop 증가 로그를 확인했습니다.</li><li>정상 사용자 영상은 차단 중 계속 수신됐습니다. 해제 후 재인증으로 시험 영상이 복구됐습니다.</li><li>검증용 차단은 모두 해제했습니다. 시연 초기화를 위해 시험 영상만 인증 전 상태로 되돌렸습니다. 새 브라우저의 운영자 열람 인증은 별도입니다.</li></ul>
-<p><small>근거: physical_ml_acceptance.json. 단일 카메라·통제된 로컬 환경 기능 검증이며 학교/실제 임상 성능 검증은 아닙니다. 초기화는 수용 검증 완료 후 수행한 별도 준비 단계입니다.</small></p>
-<h3 class="ok">통합 서버와 가상 VM: 7개 항목 통과</h3>
-<p>4대 VM의 실수신 상태, 네이티브 C 모델의 실제 패킷 판정, 기록 재평가 7종, 재생의 조치 후보 제외, 실제 TCP 연결 규칙 경보, 운영자 승인에 의한 선택 차단, 해제 후 두 수신기 복구를 확인했습니다. 연결 횟수 규칙 경보는 ML 경보가 아닙니다. 최신 WBS16에서는 <b>단일 단계 반복만으로 자동 차단하지 않는 것이 정상</b>입니다.</p>
-<p>실제 HTTP 정상 요청에서도 Flow 모델은 Exfiltration·Lateral movement 등 여러 원시 클래스를 출력했습니다. 일부 종료 패킷에는 음수 rate sentinel과 0 payload가 포함됐습니다. 따라서 이 실시간 연결은 <b>모델이 실행된다는 증명</b>이며 공격 탐지 정확도의 증명이 아닙니다. 이 통합 VM에서는 원시 ML 출력이 자동 대응기로 전달되지 않는 observe 모드를 사용합니다. 독립적인 WBS16 프로파일·연결 규칙은 활성 상태이므로 observe를 “모든 자동 대응 꺼짐”으로 설명하면 안 됩니다.</p>
-<p><small>근거: gateway_vm_acceptance.json, native_vm_sample.json, vm_setup.json. 최초 nc 옵션 미지원 실패와 구 자동차단 기대를 사용한 검사 실패도 각각 보존했습니다. 검사 기대를 최신 정책으로 수정했으며 대응 정책 자체를 약화시키지 않았습니다.</small></p>
-<h3>추가 RTSP 모델의 성능 범위</h3>
-<p>기존 학습 연구는 실제 통제 인증 구간 44개(학습 24 / 검증 8 / 고정 holdout 12)입니다. holdout에서 추측 패턴 6개 중 5개를 탐지하고, 정상 6개에서 경보는 없었으며, 전체 12개 중 3개는 불확실 판정입니다. 다른 장비·학교·현장 일반화는 미검증입니다. 9개 특징의 LR과 횟수만 쓴 LR의 집계 성능이 같았으므로 “9개 특징이 더 우수하다”거나 “단순 횟수 규칙보다 우수하다”고 결론 내리지 않습니다. 이 모델은 인증 결과를 별도로 관측한다는 운영상의 가치가 있습니다.</p>
-<h2>3. 8장 발표자료별 피드백</h2>
-<table><tr><th>슬라이드</th><th>평가와 수정 제안</th></tr>
-<tr><td>1. 보안 공백</td><td>사회적 문제와 대상이 명확합니다. 2026년 10월 연합뉴스 원문에서 80건·21건 및 5/75,560, 누적 109/133을 확인했습니다. 올해 1–9월의 약 90%와 누적 82%를 혼합하지 마세요.</td></tr>
-<tr><td>2. 라우터 선택</td><td>비교표는 유지할 가치가 있습니다. AWS의 $3,250은 특정 Centrix Standard 계약 최소 금액이며 전체 시장 평균이나 같은 기능의 총비용 비교가 아닙니다. “저렴한 상용제품 대체”보다 “단말 설치가 어려운 소규모 기관의 검토 가능한 관제 보조”로 범위를 좁히세요. 실물 RTSP 인증 중계는 인라인이며 패시브 Flow 분석기와 구분해야 합니다.</td></tr>
-<tr><td>3. 아키텍처</td><td>구조도 가독성은 좋습니다. 공용 KIT의 자동 정책과 실물 운영자 승인 경로를 구분해야 합니다. 추가 인증 모델은 WSL에서 특징 집계, OpenWrt에서 추론하며 영상 미리보기는 호스트가 처리합니다. 전체 시스템이 128MiB에서 돌아가거나 모든 처리가 헤더만 사용한다고 주장하면 안 됩니다.</td></tr>
-<tr><td>4. 3개 트리</td><td>기존 MedSec-25 기준선이라고 표시된 점은 적절합니다. 최신 main 문서로 구 기준선 3,667바이트·105/21/293노드, 배포 K=100은 3,843바이트·105/23/323노드임을 확인했습니다. 두 모델의 수치를 혼용하지 마세요. C 일치 60,000/60,000은 분류 정확도가 아니라 Python/C 구현 일치입니다. 현재 결과와 다른 과거 수치를 최종 결과로 승격하지 마세요. 128MB 메모리 비교도 측정 프로세스·VM/호스트를 명시해야 합니다.</td></tr>
-<tr><td>5. 통신 프로파일</td><td>서비스·통신 상대 특징의 운영 의미를 설명하기 좋습니다. 0/740과 0/41,605는 해당 기록에서 프로파일 미일치가 없었다는 뜻이며 일반 현장 FPR=0%의 증명이 아닙니다. 실제 물리 카메라에서 확산·유출을 수행한 것은 아닙니다. 승인된 유지보수도 새 통신이 될 수 있다는 한계를 유지하세요.</td></tr>
-<tr><td>6. 시연</td><td>실물은 실제 인증 ML·로그·운영자 차단을 사용합니다. 가상 시나리오 재생은 저장 특징값 재평가임을 말해야 합니다. 단일 화면에 정상/시험 영상과 로그·터미널이 연결되지만 발표 중에는 “Open full console”로 넓게 보여주는 편이 읽기 쉽습니다. 기술 UI가 한국어이므로 최종 영어 발표에는 영문 캡션 또는 영문 녹화 자막을 추가하세요.</td></tr>
-<tr><td>7. 추세</td><td>분당 그래프는 운영 설명용 부록으로 좋습니다. 본 발표 마지막 핵심 장은 “무엇을 발견했고 어떤 서비스를 만들 수 있는가”가 더 적합해 최종 run B 결과·비용·한계 요약으로 바꿨습니다. 아래 영문 결론 초안과 검증 범위를 넣고 그래프는 질의응답용으로 이동하는 것을 제안합니다. 팀의 8장 순서와 디자인은 유지하고 원본 추세 그래프는 부록 URL로 남겼습니다.</td></tr>
-<tr><td>8. 참고자료</td><td>기존 외부 출처에 코드 저장소·고정 최종 결과·재현 안내 링크를 추가했습니다. 최종 PDF에는 추가 인증 데이터/코드 위치와 실제 영상 URL·시청 방법도 넣어야 합니다. 공개 영상 URL은 아직 없으므로 완료한 것처럼 적지 않습니다. HTML만 제출하지 말고 실질 내용이 들어 있는 영어 PDF/PPT를 확정해야 합니다.</td></tr></table>
-<h3>영문 결론 초안</h3><blockquote><b>Use the right evidence before interrupting care.</b><br>Flow features describe network behavior, but cannot confirm whether a camera password was accepted. We added authentication outcomes and a learned episode model, then verified selective blocking with a real camera. Device roles and operator review limit the effect of a false alarm. Our prototype supports clinic security operations; it does not establish clinical or field effectiveness.</blockquote>
-<p>권장 후속 실험은 승인된 사용자 오타 복구·유지보수·반복 실패를 분리 수집하고 장치/날짜를 바꾼 평가, 단순 규칙·횟수 LR·전체 LR의 동일 비용 비교, 잘못 차단한 정상 세션 수와 복구 시간을 함께 측정하는 것입니다. 공식 run B는 담당자가 정한 최종 1회 평가를 보존하며 이번 통합 과정에서는 열거나 재학습하지 않았습니다.</p>
-<h2>4. 5분 발표·시연 전략</h2>
-<p><b>총 4분 35초 + 25초 여유.</b> 지표 나열보다 “왜 인증 결과가 필요했고 정상 진료 연결을 어떻게 보호했는가”를 중심에 둡니다. 발표문 암기 대신 아래 연결 단어와 화면 증거를 익히세요.</p>
-<table><tr><th>구간</th><th>시간</th><th>발표 핵심</th></tr>
-<tr><td>1</td><td>0:00–0:25</td><td>보호 공백과 환자 영상 노출. 대상은 작은 병·의원.</td></tr>
-<tr><td>2</td><td>0:25–0:55</td><td>단말 설치가 어려움. 연결을 모두 끊을 수 없음. 라우터 관제 + 역할별 조치.</td></tr>
-<tr><td>3</td><td>0:55–1:30</td><td>Flow / 프로파일 / 인증 로그의 서로 다른 증거. KIT 자동 정책과 실물 승인 경로.</td></tr>
-<tr><td>4</td><td>1:30–2:05</td><td>7개 Flow 특징의 실행 가능성과 RTSP 의미 한계. 최종 수치는 담당자 검증본만 사용.</td></tr>
-<tr><td>5</td><td>2:05–2:30</td><td>누가 누구와 어떤 서비스로 통신하는가. 장비 역할에 따른 오차 비용.</td></tr>
-<tr><td>6</td><td>2:30–4:00</td><td>90초 시연. 0–10초 정상 영상/시험 초기 검정 → 10초쯤 올바른 계정으로 접속, 20초까지 시험 영상 확인 → 20–41초 정상 인증과 실패 묶음의 분리 조건 설명 → 41–50초 잘못된 계정 3회씩 두 번 → 50–62초 10초 idle 종료와 최신 auth_model 경보 확인 → 62–76초 승인 차단, 시험 영상 중단/정상 지속 → 76초 이후 해제, 80초쯤 재인증해 90초까지 복구 확인. 첫 정상 인증과 실패 6회 묶음 시작 사이에는 31초 이상, 마지막 실패 묶음 시작과 복구 로그인 사이에도 31초 이상을 확보해 30초 최대 6회 제한을 지키세요. 실제 영상 연결 지연에 따라 90초를 넘을 수 있으므로 사전 리허설과 70–90초 편집 녹화를 기본으로 준비하세요.</td></tr>
-<tr><td>7</td><td>4:00–4:25</td><td>발견: 트래픽 모양과 인증 성공은 다름. 모델·프로파일·역할 정책의 조합으로 검토 가능한 서비스.</td></tr>
-<tr><td>8</td><td>4:25–4:35</td><td>저장소·데이터·재현법 제시. 현장 성능과 장비 확장 검증은 후속 과제.</td></tr></table>
-<p>시연 중 10초 이상 환경 복구에 소비하면 준비된 녹화로 전환하세요. 공식 기본 경로는 팀 합의의 Plan B 가상 전체 단계 녹화이며, 실물 Plan A 채택은 별도 확정해야 합니다. 두 영상을 같은 성능 근거로 합치지 마세요. 출발 IP·모델 ID·실제 조치가 보이는 자막과 <code>events.jsonl</code>, 녹화 시작/끝 공유기 시각을 함께 보존하세요. 실물은 RTSP 인증·선택 차단 범위이며 물리 장치 침해·확산·유출 실습이 아닙니다.</p>
-<h2>5. 실행·복구 안내</h2>
-<p>이 PC에서는 <code>통합 대시보드 시작.cmd</code>로 시작 화면을 엽니다. 기존 물리 관제 서버(8765)는 <code>MedSec_Final/관제 서버 시작.cmd</code>를 사용합니다. 새 운영자 세션은 기존 <code>운영자 복구 코드 복사.cmd</code>와 관제 화면의 “연결·복구 → 운영자 세션 복구”를 사용합니다. 통합 서버에는 별도 관리자 비밀번호나 자동 인증 우회 기능이 없습니다. 주소는 127.0.0.1로 통일하세요. localhost와 127.0.0.1은 쿠키가 다릅니다.</p>
-<pre>Windows 통합 서버: python presentation/integration_server.py
-WSL 가상 중계: python3 presentation/operator_relay.py --ssh-config ~/nids-lab/dashboard-integration/ssh-config --port 8884
-WSL 새 가상망: python3 presentation/lab/dashboard_lab.py up --image-dir ~/nids-lab/lab-v1 --state-dir ~/nids-lab/dashboard-integration
-WSL 가상망 종료: python3 presentation/lab/dashboard_lab.py down --state-dir ~/nids-lab/dashboard-integration</pre>
-<p>새 가상망은 원본 디스크를 바꾸지 않는 snapshot VM입니다. 명시적으로 종료하거나 재부팅하면 게스트 변경이 사라집니다. <code>lab/setup_live.py</code>로 검토된 네이티브 실행 파일과 캡처 도구를 다시 설치하세요. 전체 재현에는 기존 OpenWrt/카메라 이미지, 로컬 공용 및 실물 저장소, SDK 빌드가 필요하며 ZIP에 VM 이미지·계정·SSH 키는 포함하지 않습니다. 포트/프로세스 소유권이 다르면 자동으로 종료하지 않고 중단합니다. 물리/공용 KIT VM을 이 가상망의 down 명령으로 정리하지 마세요.</p>
-<p>상태 새로고침은 표시를 갱신하며 로그·경보·차단을 지우지 않습니다. 검증 이후 쌓인 경보는 과거 증거이므로 새 시연에서 최신 시각·출발지·auth_model 출처를 확인하세요. 정상 영상만 오류이면 해당 화면의 “정상 영상 다시 연결”을 사용합니다. 계정 변경이 원인일 때만 정상 계정을 수정하세요. 학교에서는 기존 <code>학교 연결 점검.cmd</code>와 <code>카메라 새 IP 적용.cmd</code>를 사용하되 실제 iPhone14 Pro 단일 핫스팟에서 장치 간 통신·새 카메라 IP·인증·ML·선택 차단·정상 영상·복구를 다시 확인해야 합니다. 이번 집 Wi-Fi 성공은 현장 성공의 대체 증거가 아닙니다.</p>
-<h2>6. WBS·브랜치·남은 과업</h2>
-<p>담당은 <a href="https://docs.google.com/spreadsheets/d/13cTocF17NXc8Btgq015lzvBK3-xzEv0P/edit?gid=854304711#gid=854304711">최신 주 WBS 시트</a>를 기준으로 정리했습니다. 아래 협업 항목은 새 배정이 아니라 현재 산출물을 넘기기 위한 제안입니다. 팀에 메시지 전송·WBS 변경·main 병합은 수행하지 않았습니다.</p>
-<table><tr><th>항목</th><th>현재 결과와 남은 일</th><th>WBS / 담당</th></tr>
-<tr><td>대응·실물</td><td>새 인증 ML→실제 선택 차단 E2E 완료. RTSP+브라우저+인증 LR+운영자 승인을 원안 VLC/Telnet·FTP 시연의 대안으로 채택할지 팀 합의 필요. 실물 Telnet·FTP 활성화는 수행하지 않음.</td><td>9·11 민우 / 8 건식 / 15 도훈</td></tr>
-<tr><td>통합 HTML</td><td>시연 화면 연결 및 출처 보강 완료. 최종 결과 요약 7번 장까지 반영. 영문 UI/자막과 최종 PDF/PPT·외부 영상 링크는 해찬님 최종 편집 필요.</td><td>12·19 해찬 / 9·11 민우 연동</td></tr>
-<tr><td>최종 모델·정책</td><td>공용 WBS16 6d74d09와 현재 C 모델 고정. 공식 run B 8개 CSV·로그 수령 확인. 발표 결과표 반영과 원본 KIT 로그/영상 인수·해석 확인이 남음.</td><td>13·14·15 도훈 / 16 건식</td></tr>
-<tr><td>학교·녹화</td><td>학교 단일 핫스팟 수용 시험 미실시. 실물 Plan A 및 가상 전체 공격 단계 Plan B 녹화·원본 로그·공유기 시각 증적 필요.</td><td>10·11 민우·현장 / 18 건식 → 12 해찬</td></tr>
-<tr><td>표·그림</td><td>이번 6+7개 검증 결과를 기존 WBS17 노트북/그림에 반영 가능. 담당자 공식 최종 평가 수치와 구분.</td><td>17 민우</td></tr></table>
-<p><b>main:</b> 팀 최종 공통 모델·정책의 검토된 변경만 담당자 경로로 병합. <b>물리 전용:</b> 카메라 IP, RTSP 인증 중계·모델, 호스트 영상, 통합 어댑터와 복구. 이번 통합본은 실물 전용 브랜치에서 검토하며 main에 넣지 않습니다.</p>
-<h2>7. 코드·데이터·주요 근거</h2><ul>
-<li><a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids">프로젝트 GitHub</a> · <a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/pull/2">물리 전용 draft PR #2</a> · <a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/pull/3">공용 통합 draft PR #3</a></li>
-<li><a href="https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset">MedSec-25 학습 데이터</a>. 추가 인증 실험은 물리 브랜치 <code>experiments/rtsp_auth_v5/results</code>의 구간 특징 데이터·모델·보고서를 사용. 원본 비밀번호·Digest 헤더는 공유하지 않음.</li>
-<li><a href="https://www.yna.co.kr/amp/view/AKR20261006195300004">연합뉴스 2026-10-06</a>, <a href="https://www.yna.co.kr/view/AKR20261017027400530">연합뉴스 2026-10-18</a>: 1번 슬라이드의 사건·대상·기간별 수치 확인.</li>
-<li><a href="https://unit42.paloaltonetworks.com/infusion-pump-vulnerabilities/">Unit42 펌프 조사</a>: 75%는 조사한 장치 집합의 알려진 보안 공백/경고. 실제 감염률이나 전체 의료기기 위험률이 아님.</li>
-<li><a href="https://aws.amazon.com/marketplace/pp/prodview-zhbfuevcbnjfw">AWS Marketplace Armis 가격</a>: 특정 계약 최소 금액의 비교 문맥만 확인. 설문·도입 의향·임상 효과 데이터는 아직 없음.</li></ul>
-<p><small>이 문서는 검토·통합 결과이며 최종 제출용 슬라이드를 대신하지 않습니다. 원본 ZIP SHA256과 변경 파일 목록은 배포본 manifest에 포함됩니다. 녹화·학교 검증·최종 교수 평가 점수는 만들어 내지 않았습니다.</small></p></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedSec · Team guide</title><style>
+:root{color-scheme:light;--ink:#172528;--teal:#0d4f57}*{box-sizing:border-box}body{margin:0;background:#eee9df;color:var(--ink);font:18px/1.55 Georgia,serif}main{max-width:1180px;margin:32px auto;padding:36px;background:#fffdf8;border:1px solid #bfc6c1}h1{font-size:46px;line-height:1.1;font-weight:500}h2{font-weight:500;color:var(--teal)}a{color:var(--teal)}nav{display:flex;gap:22px;flex-wrap:wrap;border-bottom:2px solid var(--teal);padding-bottom:18px}small{font:14px/1.5 Arial,sans-serif}section{padding:12px 0}table{border-collapse:collapse;width:100%;font:16px/1.5 Arial,sans-serif}td,th{padding:12px;border-bottom:1px solid #d7d9d4;text-align:left}summary{cursor:pointer;color:var(--teal);font-size:25px;padding:15px 0}details{border-top:1px solid #ccd3ce}pre{font:16px/1.6 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f1;padding:20px}code{font-size:15px}@media(max-width:700px){main{margin:0;padding:20px}h1{font-size:34px}}@media print{details{display:block}pre{font-size:11px}nav{display:none}}
+</style></head><body><main><nav><a href="/">Portal</a><a href="/nids-presentation.html?environment=physical">English presentation</a><a href="/live-console">Physical live monitor</a><a href="/nids-presentation.html?environment=virtual#slide-6">Separate virtual KIT</a></nav>
+<p><small>Local presentation integration · Reviewed laboratory prototype</small></p><h1>Protect access.<br>Preserve monitoring.</h1><p>The service story connects a monitoring gap to authentication-aware evidence, reviewed response and continuity for legitimate viewers. It is a laboratory demonstration, with limits shown in the presentation.</p>
+<section><h2>Choose the level you need</h2><table><thead><tr><th>Level</th><th>What works</th><th>What is required</th></tr></thead><tbody><tr><td>Review slides</td><td>Eight substantive English slides and frozen final results</td><td>Public checkout + Python; no camera or VM credentials</td></tr><tr><td>Prepared demo laptop</td><td>Real RTSP authentication, native C alert and reviewed IP response</td><td>Existing local VM state, actual camera, operator session</td></tr><tr><td>Fresh live lab</td><td>Reproducible owned environment after preparation</td><td>Approved VM images, SDK builds, dependencies, private local setup</td></tr></tbody></table></section>
+<section><h2>90-second live sequence</h2><p>Normal video continues; trial begins black. Submit an intentionally wrong account six times in two bounded batches. Wait for the completed native-C authentication-model event and the lab cooldown. Enter the correct account to open trial video. Review and approve the retained alert: the trial IP is blocked while normal frames continue. Release and reauthenticate to recover.</p><p><strong>No automatic attack replay or automatic model blocking.</strong> Initial RTSP 401 challenge, rejected credentials, count rules, raw flow labels and learned authentication alerts are distinct evidence.</p></section>
+<section><h2>Submit a self-contained English PDF</h2><p>The deck is scheduled for 275 seconds, leaving 25 seconds of margin. Printed slides hide private live camera frames and include the service path. Freeze the final demonstration video, add a viewer-accessible URL and instructions, then verify access from another account. This local server address is not a shareable recording link.</p></section>
+<p><a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids">Project code, datasets, detailed instructions and evidence</a></p>
+<details open><summary>Team guide</summary><pre># 최종 발표와 시연 환경 안내
+
+발표용 HTML의 8장 흐름과 종이 배색을 유지하면서 실물 카메라 시연을 같은 영어 화면에 연결했다. 발표의 핵심은 **의심 접근을 근거에 따라 제한하면서 정상 모니터링을 유지하는 운영 서비스**다. 모델 성능 순위만을 결론으로 삼지 않는다.
+
+## 먼저 열어 볼 곳
+
+준비된 노트북에서 통합 서버를 시작한 뒤 다음 주소를 연다.
+
+| 목적 | 주소 |
+|---|---|
+| 시작 화면 | `http://127.0.0.1:8883/` |
+| 발표 1장부터 | `http://127.0.0.1:8883/nids-presentation.html?environment=physical#slide-1` |
+| 같은 디자인의 실물 모니터 | `http://127.0.0.1:8883/live-console` |
+| 가상 KIT 대시보드 | `http://127.0.0.1:8883/nids-presentation.html?environment=virtual#slide-6` |
+| 실제 가상망 요청 발생 | `http://127.0.0.1:8883/virtual-probe` |
+| 상세 운영·복구용 기존 한국어 화면 | `http://127.0.0.1:8883/camera-console` |
+| 브라우저용 안내 | `http://127.0.0.1:8883/guide` |
+
+`127.0.0.1`은 이 노트북 자신이다. 팀원 PC나 교수님 PC에서 이 주소를 열어도 우리 노트북으로 연결되지 않는다. 외부에서 볼 최종 녹화 영상은 별도의 공유 URL을 고정해서 발표자료에 추가해야 한다.
+
+## 세 가지 사용 수준
+
+### 발표 내용만 검토
+
+저장소를 받은 뒤 Python 3으로 다음을 실행한다. VM과 카메라 없이도 정적인 발표 내용과 최종 평가 표를 볼 수 있다. 실제 서비스가 없으면 모니터는 연결 불가로 표시하며 영상을 꾸며 내지 않는다.
+
+```bash
+python presentation/doctor.py --profile slides
+python presentation/start_integration.py
+```
+
+Windows에서는 `presentation/통합 대시보드 시작.cmd`를 사용할 수 있다. 시작기는 통합 웹 서버만 띄운다. VM, 카메라 계정, SDK를 설치하는 명령이 아니다.
+
+### 준비된 노트북에서 시연
+
+1. 노트북과 카메라를 같은 허용된 Wi-Fi에 연결한다. 카메라 주소가 달라지면 먼저 Windows와 WSL에서 실제 RTSP 401 응답을 확인한다.
+2. WSL의 `physical-camera-nids` 체크아웃에서 카메라 주소를 적용한다. 이 과정은 전용 관제와 사용자 VM을 재시작할 수 있다. 집·핫스팟의 이전 프로필은 보존한다.
+
+```bash
+cd ~/medical-iot-lightweight-nids-physical-camera
+read -r -p &#x27;Current camera IPv4: &#x27; CAMERA_IP
+python3 deploy/physical-camera/network_switch.py --camera-ip &quot;$CAMERA_IP&quot;
+# 인증 요구 응답이 확인됐을 때만 적용
+python3 deploy/physical-camera/network_switch.py --camera-ip &quot;$CAMERA_IP&quot; --apply
+bash deploy/integration/run_console.sh
+```
+
+3. 관제는 WSL의 루프백 8765, 통합 화면은 8883을 사용한다. 새 관제 시작 시 발급된 **비공개 운영자 링크**를 통합 주소로 열거나, 기존 `운영자 복구 코드 복사.cmd`와 화면의 `Connection &amp; recovery`를 사용한다.
+4. 정상 영상이 실제로 움직이고 시험 영상은 인증 대기인지 확인한다. 보기 전용 상태에서는 정상 영상과 승인 버튼이 잠긴다.
+5. 아래 시연 순서를 실행한다. 오래된 경보와 새 시도는 시각과 출처로 구분한다. 상태 새로고침은 로그·차단을 지우지 않는다.
+
+### 새 PC에 환경 구성
+
+복제만으로 전체 실물 시연이 실행되지는 않는다. WSL/Linux, QEMU, 팀의 VM 이미지, OpenWrt SDK, 빌드 결과, 영상 디코더와 사설 계정 설정이 필요하다. [영문 재현 절차](REPRODUCTION.md)의 준비 목록을 먼저 확인한다. VM 이미지는 팀의 승인된 공유 경로에서 받으며 저장소에 개인 디스크와 키를 올리지 않는다.
+
+## 환경을 혼동하지 않기
+
+| 구분 | 실물 경로 | 가상 KIT 경로 |
+|---|---|---|
+| 장치 | 실제 RTSP 카메라 1대 | KIT 카메라 VM의 HTTP fixture |
+| 사용자 | 정상·시험 사용자 VM | 별도의 정상·시험 VM |
+| 로그 | 카메라의 실제 RTSP 응답을 OpenWrt가 기록 | KIT 탐지·연결·프로파일 이벤트 |
+| ML | 기존 3개 Flow 모델 + 별도 9특징 인증 모델 | 기존 Flow 모델의 실제 패킷 관측 또는 저장 특징 재추론 |
+| 주요 조치 | 신선한 인증 ML 경보를 검토한 운영자의 시험 IP 차단 | WBS16 단계·등급·프로파일 정책 |
+| 카메라 출발 Off-profile | 이번 실물 시연의 공격 시나리오가 아님 | 카메라 격리로 이어질 수 있음 |
+| 영상 설명 | 실제 디코딩된 영상 | HTTP 수신 성공은 영상 재생이 아님 |
+
+실물 방화벽은 노트북 안에서 OpenWrt를 **경유하도록 구성한 VM 경로**를 제어한다. 같은 Wi-Fi의 모든 다른 장치 트래픽을 노트북이 자동 통제하는 구조는 아니다. 실제 운영망에서는 대상 통신이 방화벽을 지나도록 토폴로지를 구성해야 한다.
+
+## 시연 순서
+
+1. 정상 영상 수신, 시험 검은 화면, 활성 차단 상태를 확인한다.
+2. 시험 입력칸에 의도적으로 잘못된 계정을 넣고 `Try this account 6×`를 누른다. 서버의 기존 제한을 지키는 **3회씩 두 배치**다. 자동으로 반복 공격하지 않는다.
+3. OpenWrt 로그의 `Authentication rejected`를 확인한다. 첫 401 challenge는 비밀번호 실패가 아니다.
+4. 10초 idle 구간이 끝난 뒤 `Authentication ML alert`와 `OpenWrt native C`, 실제 점수·임계값·실패 특징을 확인한다. 횟수 규칙 경고는 별도다.
+5. 화면의 lab cooldown이 끝나면 올바른 계정으로 `Attempt access`를 누른다. 경보가 존재해도 올바른 인증은 영상 접근을 허용한다. 아직 운영자가 차단하지 않았기 때문이다.
+6. 새 ML 경보를 검토하고 `Approve trial IP block` → 사유 확인 → 승인한다. 실제 방화벽 확인을 기다린다. 시험 영상이 멈추는 동안 정상 프레임은 계속 증가해야 한다.
+7. `Release trial IP`를 승인하고 다시 올바른 계정으로 인증한다. 시험 영상이 돌아오는 것을 확인한다.
+
+영상·계정·복구 코드가 보이는 준비 과정은 녹화 전 처리한다. 카메라 ID도 기본 마스킹한다. 모니터는 계정과 비밀번호를 URL이나 브라우저 저장소에 보관하지 않는다.
+
+## 왜 조건문만으로 만든 시연이 아닌가
+
+* `3회/60초` 같은 횟수 규칙은 별도 경고다. 영어 화면의 ML 승인 버튼을 이 규칙이나 기록 재생으로 활성화하지 않는다.
+* 인증 모델은 실제 카메라 인증 결과를 구간으로 모아 9개 특징을 만들고, OpenWrt의 C 로지스틱 모델에서 점수를 얻는다. 특징 집계와 영상 디코딩은 노트북에서 실행한다.
+* 모델은 자동으로 차단하지 않는다. 정상 사용자 보호와 승인·TTL·커널 재확인을 통과한 조치만 수행한다.
+* 기존 Flow 모델이 비밀번호 시도를 lateral movement로 분류할 수 있는 문제를 일반적으로 해결했다고 주장하지 않는다. 트래픽 패턴과 인증 의미를 분리한 것이 이번 확장의 핵심이다.
+* 작은 통제 실험의 holdout과 기능 시험은 실제 공격 정확도나 병원 현장 성능의 증거가 아니다. 9특징 모델이 횟수 기반 기준모델보다 우월하다는 결론도 내리지 않았다.
+
+## 오류와 복구
+
+| 증상 | 확인할 것 |
+|---|---|
+| 정상 영상도 검은 화면 | 운영자 세션 → 카메라 전원/IP → VM 경로 → `Reconnect normal viewer` |
+| 시험 영상이 계속 검은 화면 | 실제 카메라 계정, 인증 로그, 활성 시험 IP 차단 여부 |
+| 경보는 있지만 승인 비활성 | 운영자 세션, 신선한 `auth_model` 경보인지, 정상 IP 보호·조치 범위 |
+| 모델 결과가 바로 안 나옴 | 마지막 요청 뒤 10초 idle과 OpenWrt 처리·로그 전달 시간 |
+| 승인 응답이 지연됨 | 재클릭하지 말고 상태를 새로고침하여 실제 커널 상태부터 확인 |
+| VM은 살아 있는데 영상 중계가 멈춤 | 중계의 6시간 기한 확인. 소유한 관제를 재시작하면 준비 점검이 복구를 시도함 |
+| 핫스팟에서 노트북이 다른 Wi-Fi로 돌아감 | 실제 SSID 유지, 호환성 모드의 보안 방식과 저장 프로필 일치 여부 |
+| 가상 시나리오는 뜨지만 실제 공격이 없음 | 저장 특징 재추론인지 확인. `/virtual-probe`의 고정된 실제 요청과 구분 |
+
+## 발표 분담과 남은 결정
+
+WBS 9·11·17의 통합·실물 검증·도표를 WBS 12·19 발표자료와 연결하는 전달본이다. WBS 13 최종 Run B, WBS 15 KIT 통합시험, 실물 확장 시험은 서로 다른 근거다. WBS 16 정책 설명을 맞추고, WBS 18 녹화 경로를 팀에서 확정해야 한다.
+
+권장 핵심 시연은 실물 인증·ML·선택 차단 한 경로다. 가상 KIT의 확산·유출과 기록 트렌드는 별도 근거·부록으로 둔다. 최종 녹화 URL, 학교 실제 장소 리허설, 이해관계자 의견과 운영비 검증은 남아 있다. 팀원에게 메시지는 자동 전송하지 않았다.
+</pre></details><details ><summary>Reproduction</summary><pre># Reproducing the presentation and demonstration
+
+The HTML presentation, physical-camera service and virtual KIT are distinct layers. The public checkout supports reviewing the presentation without private camera credentials. A full live run needs the lab images and local setup described below.
+
+## Review the slides without a lab
+
+```bash
+git clone --branch physical-camera-nids https://github.com/dodon7867-droid/medical-iot-lightweight-nids.git
+cd medical-iot-lightweight-nids
+python presentation/doctor.py --profile slides
+python presentation/start_integration.py
+```
+
+Open `http://127.0.0.1:8883/`. The gateway binds to loopback. It does not expose a public website or install VMs. Static final results remain visible when the live services are absent; the monitor reports a connection failure rather than generating example traffic.
+
+On a prepared WSL host, run the physical and virtual services in separate terminals. On Windows, use the provided presentation launcher for the gateway. Do not start a second owner on the same port.
+
+## Physical-camera prerequisites
+
+* WSL/Linux and Python 3; QEMU x86_64, `qemu-img`, `debugfs`, OpenSSH client, `socat`, a C compiler and the matching OpenWrt SDK.
+* The team&#x27;s approved `lab-v1` source images: `openwrt.img`, `admin.qcow2`, `remote.qcow2`. Original images are not edited. Viewer profiles are separate local raw copies.
+* A supported authenticated RTSP/TCP camera. This prototype uses the existing YI RTSP path `/ch0_0.h264`; other paths require an explicit code/configuration adaptation.
+* A local Python environment with the dashboard&#x27;s declared dependencies, including PyAV and Pillow.
+* The frozen traffic-model build and checked offload/extractor helpers. Follow [team-header integration](../deploy/integration/README.md), [physical profile](../deploy/physical-camera/README.md) and [authentication recovery](../deploy/auth/RECOVERY_GUIDE.md). Use an approved non-Run-B input matrix for ABI verification; do not reopen Run B to rebuild or tune a model.
+
+For consistency with existing defaults, the prepared checkout is usually named `~/medical-iot-lightweight-nids-physical-camera` and local state lives in `~/nids-lab/physical-camera`. Pass documented path overrides when using a different layout. The SDK default is defined in the deployment scripts; a generic Linux compiler is not a substitute for the guest&#x27;s musl toolchain.
+
+Initial profile preparation, after the prerequisites and approved builds are available:
+
+```bash
+cd ~/medical-iot-lightweight-nids-physical-camera
+read -r -p &#x27;Camera IPv4: &#x27; CAMERA_IP
+export CAMERA_IP
+python3 deploy/physical-camera/configure_credentials.py
+bash deploy/physical-camera/up.sh router
+bash deploy/physical-camera/apply.sh
+bash deploy/physical-camera/start_viewers.sh
+bash deploy/auth/install_gateway.sh --install-lab
+python3 experiments/rtsp_auth_v5/install_native.py --apply
+# Use the local environment containing av/Pillow:
+~/nids-lab/model-study/venv/bin/python presentation/doctor.py --profile physical
+bash deploy/integration/run_console.sh
+```
+
+Camera credentials are entered locally, not copied into a command URL. Keep the credential file, SSH keys, operator link, recovery code, VM disks and raw personal logs outside the checkout. Configuration does not change the camera password. Do not factory-reset or reflash a working camera for a Wi-Fi move.
+
+For a subsequent network change, use `deploy/physical-camera/network_switch.py --camera-ip &quot;$CAMERA_IP&quot;` to check the real authentication challenge, then explicitly add `--apply`. The helper preserves previous per-IP profiles, waits for cold viewer startup, and attempts rollback on failure. Start the console and restore the operator session again after a migration.
+
+## Virtual KIT prerequisites and launch
+
+This is the separate disposable four-guest lab, not the physical profile. It needs the existing `openwrt.img` and `camera.qcow2`. The reviewed WBS16 response bundle is included with its source revision. Images, personal state and management keys are not bundled.
+
+```bash
+P=presentation/integrated-dashboard/presentation
+STATE=&quot;$HOME/nids-lab/dashboard-integration&quot;
+python3 &quot;$P/lab/dashboard_lab.py&quot; up --state-dir &quot;$STATE&quot; --image-dir &quot;$HOME/nids-lab/lab-v1&quot;
+# Start the local relay in a separate terminal:
+python3 &quot;$P/operator_relay.py&quot; --ssh-config &quot;$STATE/ssh-config&quot; --port 8884
+```
+
+Raw live C verdict capture additionally requires the checked `flow_extractor`, `detector`, `gro_ctl` and offload helper from the approved response build. `lab/setup_live.py --help` lists the path overrides; `--state`, `--shared-repo`, `--physical-repo`, `--binary-dir` and `--offload-helper` must refer to actual reviewed local artifacts. Install this observer once per fresh owned snapshot. Do not repeatedly install into an already-running capture pipeline.
+
+Saved scenarios re-infer previously recorded feature rows with the source-built detector; they retain original timestamps and are labeled replay. They do not become current firewall candidates. `/virtual-probe` generates only the two bounded fixed-target lab commands. The FTP connection probe sends no password attempts. HTTP receiver fixtures are not camera video. Raw traffic inference in this integration lab is observational; independent profile/connection policy remains separate.
+
+## Address and port ownership
+
+| Layer | Service | Role |
+|---|---|---|
+| Windows or local host | loopback 8883 | Slides, paper-style monitor and fixed upstream gateway |
+| WSL | loopback 8765 | Physical authentication, video, audit and reviewed response |
+| WSL | loopback 8884 | Separate virtual KIT relay |
+| Physical guests | owned management/viewer ports | Normal/trial identities routed through OpenWrt |
+| Camera | DHCP address on the current AP | Real RTSP target; discover and verify at each move |
+
+Only the deliberately VM-routed trial path is governed by the physical OpenWrt firewall. Other Wi-Fi clients do not automatically pass through this laptop. An operational deployment must force the intended traffic through the enforcement point.
+
+## Acceptance and presentation
+
+Verify anonymous video denial, correct authentication, a fresh native-C `auth_model` event, explicit approval, normal-frame continuity, denial of a new blocked login, release and reauthentication. Raw traffic labels, count warnings, device-profile violations and authentication-model alerts are different evidence sources.
+
+Review [the Korean team guide](TEAM_GUIDE_KO.md) and [presentation strategy](PRESENTATION_STRATEGY.md). Export the substantive HTML slides to English PDF or PowerPoint for submission. Live private camera frames are suppressed in print; slide six contains the service path and viewing instructions instead. Add a frozen video URL and test access from another account before submission. Localhost is not that video URL.
+
+Do not modify main model headers, rerun the final Run B inputs, merge the physical branch into main, or represent functional tests as a field attack-accuracy estimate. A same-AP lab reproduction is not a school-site RF test or hospital deployment.
+</pre></details><details ><summary>Five-minute strategy</summary><pre># Five minute presentation strategy
+
+The service proposition is evidence-based access control that preserves legitimate monitoring. The presentation should answer three questions: whose harm matters, what the dataset changed in the design, and what the working prototype actually proves. Preserve the supplied eight-slide paper design and use the integrated monitor as the demonstration, not a separate unrelated application.
+
+## Timing and argument
+
+| Slide | Seconds | Audience takeaway | Three speaking cues |
+|---|---:|---|---|
+| 1. Clinic privacy and monitoring gap | 20 | Small sites face a privacy and operating problem | Privacy harm / monitoring-program gap / continuity |
+| 2. Deployment alternatives | 25 | Installation and operating constraints shape the service | Legacy devices / market scope / reviewed response |
+| 3. Architecture | 35 | Observation and enforcement have explicit boundaries | Router path / device policy / host versus guest |
+| 4. Data and model roles | 35 | Traffic timing is not authentication meaning | Domain gap / three flow heads plus auth model / C parity |
+| 5. Communication profile | 30 | Expected peers add context to a model label | Who talks to whom / maintenance exceptions / tier policy |
+| 6. One service demonstration | 90 | A legitimate viewer continues while a trial source is restricted | Real log / learned output / explicit approval |
+| 7. Final results and implications | 30 | Lower noise does not mean complete protection | 20→4 / 2 of 4 / Recon missed |
+| 8. Sources and viewing instructions | 10 | The work can be inspected and reproduced | Code / dataset / frozen recording |
+
+Main content totals 275 seconds. Keep 25 seconds for transitions or a slow camera response. Rehearse to the hard five-minute stop. The notes are reference material; use the three cues instead of reading a script.
+
+## Why this balances social impact and technical depth
+
+The social problem is the privacy and availability of monitoring at sites with limited operating resources. The market comparison is about deployment trade-offs, not a claim that this prototype is equivalent to an enterprise platform. The Armis listing is a broader-service benchmark, not a full cost comparison. No survey, adoption, clinical-outcome or total-cost result has been measured.
+
+The technical argument is a chain: dataset timing/source-activity features can carry testbed artifacts; their labels do not establish whether a password was correct; therefore authentication outcomes need their own episode model and operator review. The three traffic heads share seven inputs. The separate authentication model uses nine completed-episode features. Camera authentication, rule warnings, model predictions, profile exceptions and firewall decisions remain distinct.
+
+Native scoring and enforcement run on OpenWrt; episode aggregation and video decoding run on the laptop. The 3,843-byte figure describes traffic-tree headers, not the whole application. Python/C agreement checks implementation parity, not accuracy. The controlled authentication holdout is small; the counts-only baseline had the same aggregate result, so added-feature superiority is unproven.
+
+## Ninety second demonstration
+
+Prepare the camera, VMs and private operator session before the talk. Start with the normal viewer receiving real video, trial video black and no unexpected active block.
+
+1. Enter an intentionally incorrect account and explicitly request six attempts. The UI sends two supported batches of three, respecting the lab limit.
+2. Show actual `Authentication rejected` router records. The first 401 challenge is not counted as a wrong password.
+3. During the ten-second episode close and the lab cooldown, explain failure ratio/streak, host aggregation and OpenWrt C scoring. Point to a fresh `auth_model` result, not the three-failure rule.
+4. After cooldown, authenticate correctly so the trial stream opens while the alert remains. This makes the separation between detection and authorization visible.
+5. Review that model event and approve a short trial-IP block. The trial stream stops while normal frames continue. State that the backend verifies the actual kernel state.
+6. Release and reauthenticate. Show restored trial viewing if the timing budget permits; the frozen recording must include the full recovery.
+
+Use a measured, frozen 75–90 second recording as the fallback if typing, rate limits or cold video decoding make live timing unreliable. Label any time cut across an idle interval. A recording remains recorded evidence; do not call it a live attack. The virtual KIT&#x27;s full attack sequence remains a separate team option and appendix, not a silent substitute for the physical demonstration.
+
+## Evidence hierarchy and claims
+
+| Evidence | Valid conclusion | Invalid conclusion |
+|---|---|---|
+| Immutable final Run B | In 2.21 benign hours: 20/4/4 false alerts and 2/0/2 of four attack sessions | A full-day field rate, all attacks caught, or zero-second ML response |
+| Team WBS15 KIT report | A separate final-policy integration report; profile-driven camera quarantine | Our independent reproduction of all KIT trials or ML-driven lateral/exfiltration isolation |
+| Physical service acceptance | Real authentication, native model event, approved VM-path block and normal continuity worked in the lab | General attack accuracy, clinical safety or control over every hotspot client |
+| Saved scenario re-inference | Current code can process the recorded feature rows with preserved provenance | A fresh attack, current response authorization or physical camera video |
+
+The response scorer&#x27;s zero held-session delay can overlap a previous benign-source block. It is not causal proof of instant detection. Reconnaissance was missed. Present these findings as reasons for better context and review, not inconvenient numbers to hide.
+
+## Stakeholder validation to collect
+
+No responses are currently claimed. Ask a small, clearly labeled exploratory sample:
+
+1. Which interruption would matter most in your workflow: lost monitoring, blocked maintenance or privacy exposure?
+2. What evidence would you need before approving a temporary viewer block?
+3. How many false alerts could you realistically review during a shift?
+4. Who would maintain device profiles and approve legitimate new services?
+5. What existing device, installation and operating-budget constraints would affect adoption?
+
+Record participant role, sample size, recruitment and limitations. Student opinions are not clinician validation. Use the results to refine the service proposition and operating burden; do not fabricate survey percentages.
+
+## Questions to answer without a script
+
+* **Is it really ML?** A real completed authentication episode is scored by the learned C model in the VM. The count rule is separately labeled; the model does not auto-block.
+* **Why did the flow model call guessing lateral movement?** Flow timing does not encode credential correctness and can transfer poorly. The specialized auth path adds semantic evidence; it does not universally fix the frozen traffic classifier.
+* **Why does normal video survive?** The response scope is one reviewed trial source and camera service, with protected normal addresses and a bounded TTL.
+* **Does it protect all Wi-Fi users?** Only traffic forced through the lab OpenWrt path is governed. Deployment must place that enforcement point inline.
+* **What is new socially?** The prototype tests an accessible operating workflow with visible evidence and continuity. Real benefit and adoption remain hypotheses for stakeholder study.
+
+## Source checks
+
+The original reference URLs remain in the deck. Background figures were checked against [Yonhap&#x27;s camera investigation](https://www.yna.co.kr/amp/view/AKR20261006195300004), [monitoring-program enrollment report](https://www.yna.co.kr/view/AKR20261017027400530), [Unit 42&#x27;s scanned-pump study](https://unit42.paloaltonetworks.com/infusion-pump-vulnerabilities/) and the [AWS Armis listing](https://aws.amazon.com/marketplace/pp/prodview-zhbfuevcbnjfw). Government-program enrollment is not the share with any cybersecurity protection; the pump study is its scanned sample, not a population estimate.
+
+Final evaluation uses [immutable main results](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/822c259c7419e91f95c237cc6da7e1d38327c420/results/final). Do not reopen final Run B inputs for tuning. Add and test the actual frozen video URL before submission.
+</pre></details><details ><summary>Architecture and boundaries</summary><pre># Two laboratories, one presentation
+
+The presentation gateway chooses a lab; it never joins their networks. Camera IPs, credentials, VM disks and footage remain local. The three frozen traffic trees and the authentication model have different inputs and roles.
+
+```mermaid
+flowchart LR
+  subgraph Physical[Physical-camera profile]
+    N[Normal viewer VM] --&gt; R[OpenWrt VM: route / audit / nftables]
+    T[Trial viewer VM] --&gt; R
+    R --&gt; C[Authenticated RTSP camera]
+    R --&gt; H[Host: audit extraction and 9-feature episodes]
+    H --&gt; M[OpenWrt native C: authentication LR]
+    M --&gt; E[Fresh qualified model event]
+    E --&gt; O[Operator review]
+    O --&gt; B[TTL block: trial source / camera / TCP 554]
+    B --&gt; R
+    C --&gt; V[Two independent VM-routed video receivers]
+  end
+  subgraph Virtual[Separate disposable virtual KIT]
+    K[Router / camera fixture / doctor / vendor VMs] --&gt; X[Live capture and 3 frozen traffic trees]
+    S[Saved feature rows] --&gt; Y[Explicit replay]
+    K --&gt; P[Independent WBS16 profile policy]
+  end
+  V --&gt; G[Loopback gateway 8883]
+  E --&gt; G
+  X --&gt; G
+  Y --&gt; G
+  P --&gt; G
+  G --&gt; D[Original paper-style 8-slide deck / live monitor / guides]
+```
+
+The host aggregates authentication episodes; the router runs the trained C inference and enforces the firewall. This is not an all-in-router implementation. Video comes from the camera through the owned viewer VM paths. Other clients on the same Wi-Fi do not automatically traverse this firewall.
+
+```mermaid
+flowchart TD
+  A[Explicit trial ID / password request] --&gt; Q{Active trial IP block?}
+  Q -- Yes --&gt; Z[Kernel denial; record drop evidence; no video]
+  Q -- No --&gt; C{Camera validates credentials?}
+  C -- No --&gt; F[Rejected authentication; trial remains black]
+  C -- Yes --&gt; V[Permit this trial session and receive real video]
+  F --&gt; L[OpenWrt authentication audit]
+  V --&gt; L
+  L --&gt; H[Host closes episode after 10 seconds idle]
+  H --&gt; M[Native C learned authentication score]
+  M --&gt; E{Fresh, lab-qualified, in-scope alert?}
+  E -- No --&gt; K[Keep evidence; no model response candidate]
+  E -- Yes --&gt; O{Operator approves?}
+  O -- No --&gt; K
+  O -- Yes --&gt; B[Bounded TTL trial-source block and revoke session]
+  B --&gt; R[Verify actual router state; normal frames continue]
+  R --&gt; U[Release / TTL expiry; correct reauthentication restores trial]
+```
+
+For the post-authentication demonstration, generate failures first, wait for their completed model episode, then authenticate correctly before approving the retained alert. Failed login attempts deliberately revoke trial viewing, so generating failures during an existing trial stream would stop it before the IP-block step. Count-rule warnings, raw flow labels, profile violations and learned authentication alerts are displayed separately.
+</pre></details><p><small>Clinical benefit, deployment-wide coverage and field attack accuracy have not been established. Source credentials, operator tickets, VM disks and raw camera footage are excluded from the public bundle.</small></p></main></body></html>

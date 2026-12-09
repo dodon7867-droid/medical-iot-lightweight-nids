@@ -1,0 +1,17 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),C=require('./live-contract.js');
+const now=10000,trial='203.0.113.50',camera='192.0.2.25';
+const event={id:'a'.repeat(24),origin:'auth_model',runtime:'OpenWrt native C',model_qualified:true,actionable:true,src:trial,dst:camera,dport:554,proto:6,received_at:now-5,score:.97,threshold:.9};
+const state=e=>({camera,auth:{source_ip:trial,normal_source_ip:'10.0.40.10',session_authorized:false},events:[e],blocks:[]});
+test('fresh native auth evidence is eligible for review',()=>assert.equal(C.candidate(state(event),now),event));
+test('count rule cannot impersonate a learned-model alert',()=>assert.equal(C.candidate(state({...event,origin:'auth_rule'}),now),null));
+test('saved replay cannot authorize a physical response',()=>assert.equal(C.candidate(state({...event,source:'scenario-replay'}),now),null));
+test('normal viewer is outside the response target',()=>assert.equal(C.candidate(state({...event,src:'10.0.40.10'}),now),null));
+test('different camera or service cannot authorize this block',()=>{assert.equal(C.candidate(state({...event,dst:'192.0.2.26'}),now),null);assert.equal(C.candidate(state({...event,dport:80}),now),null);});
+test('old and unqualified model events are not eligible',()=>{assert.equal(C.candidate(state({...event,received_at:now-901}),now),null);assert.equal(C.candidate(state({...event,model_qualified:false}),now),null);});
+test('a score below the event threshold is not a model alert',()=>assert.equal(C.candidate(state({...event,score:.2}),now),null));
+test('trial video requires camera authentication even for an operator',()=>assert.equal(C.viewerAllowed('remote',state(event),true,false),false));
+test('anonymous viewers cannot obtain the protected normal view',()=>assert.equal(C.viewerAllowed('admin',state(event),false,false),false));
+test('an authenticated trial cookie cannot grant normal-viewer access',()=>{const s=state(event);s.auth.session_authorized=true;assert.equal(C.viewerAllowed('remote',s,false,true),true);assert.equal(C.viewerAllowed('admin',s,false,true),false);});
+test('initial 401 challenge is not labeled a password failure',()=>{assert.match(C.auditResult({result:'challenge'}),/not a password failure/);assert.equal(C.auditResult({result:'auth_failure'}),'Authentication rejected');});
+test('six explicit attempts stay within two supported batches',()=>{assert.deepEqual(C.batches(6),[3,3]);assert.throws(()=>C.batches(7));});

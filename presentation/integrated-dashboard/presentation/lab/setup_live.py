@@ -5,7 +5,7 @@ p.add_argument('--state',type=Path,default=Path.home()/'nids-lab/dashboard-integ
 p.add_argument('--shared-repo',type=Path,default=Path.home()/'medical-iot-lightweight-nids-wbs9')
 p.add_argument('--physical-repo',type=Path,default=Path.home()/'medical-iot-lightweight-nids-physical-camera')
 p.add_argument('--binary-dir',type=Path,default=Path.home()/'nids-lab/wbs9-integration/build')
-p.add_argument('--offload-helper',type=Path,default=a.offload_helper)
+p.add_argument('--offload-helper',type=Path,default=Path.home()/'nids-lab/physical-camera/build/offload_ctl_openwrt')
 a=p.parse_args();S=a.state;R=a.shared_repo;F=a.physical_repo
 P=Path(__file__).resolve().parents[1]
 assert (S/'.dashboard-vms').read_text().strip()=='isolated dashboard lab'

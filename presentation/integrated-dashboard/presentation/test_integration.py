@@ -47,5 +47,12 @@ class GatewayTests(unittest.TestCase):
     def test_unknown_action_rejected(self):self.assertEqual(self.request('POST','/api/anything',{'Content-Type':'application/json'},'{}')[0],404)
     def test_anonymous_action_remains_forbidden(self):
         self.assertEqual(self.request('POST','/api/action',{'Content-Type':'application/json'},'{}')[0],403)
+    def test_unified_monitor_and_assets_are_local_static_resources(self):
+        for path in ['/live-console','/live-console.css','/live-console.js','/live-contract.js']:
+            self.assertEqual(self.request('GET',path)[0],200)
+    def test_unified_monitor_top_level_navigation_keeps_api_guard(self):
+        headers={'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'}
+        self.assertEqual(self.request('GET','/live-console',headers)[0],200)
+        self.assertEqual(self.request('GET','/api/bootstrap',headers)[0],403)
 
 if __name__=='__main__':unittest.main()

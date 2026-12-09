@@ -32,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
         hosts={f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}'}
         navigation=(self.command=='GET' and self.headers.get('Sec-Fetch-Mode')=='navigate'
                     and self.headers.get('Sec-Fetch-Dest')=='document'
-                    and urlsplit(self.path).path in {'/','/nids-presentation.html','/guide','/virtual-probe','/camera-console'})
+                    and urlsplit(self.path).path in {'/','/nids-presentation.html','/guide','/virtual-probe','/camera-console','/live-console'})
         return (self.headers.get('Host') in hosts and
                 (navigation or (self.headers.get('Origin') in (None,*('http://'+x for x in hosts)) and
                                 self.headers.get('Sec-Fetch-Site')!='cross-site')))
@@ -61,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             extra=[]
             for key,value in res.getheaders():
                 if key.lower()=='set-cookie':extra.append((key,value))
-                if key.lower()=='location':extra.append((key,'/camera-console' if value=='/' else value))
+                if key.lower()=='location':extra.append((key,'/live-console' if value=='/' else value))
                 if key.lower() in ('x-nids-event-source','x-router-time'):extra.append((key,value))
             if path=='/api/state' and res.status==200:raw=redact_state(raw)
             if path=='/api/auth/logs.jsonl' and res.status==200:
@@ -81,11 +81,13 @@ class Handler(BaseHTTPRequestHandler):
         if path=='/camera-console':return self.proxy(self.server.physical,'/')
         if re.fullmatch('/operator/[A-Za-z0-9_-]{20,128}',path):return self.proxy(self.server.physical,path)
         files={'/':'portal.html','/nids-presentation.html':'nids-presentation.html','/integration.js':'integration.js',
+               '/live-console':'live-console.html','/live-console.css':'live-console.css','/live-console.js':'live-console.js','/live-contract.js':'live-contract.js',
                '/guide':'integration-guide.html','/virtual-probe':'virtual-probe.html','/virtual-probe.js':'virtual-probe.js'}
         if path not in files:return self.send(404,{'error':'Not found'})
         file=ROOT/files[path]
         if not file.is_file():return self.send(404,{'error':'Not yet available'})
-        return self.send(200,file.read_bytes(),'text/javascript; charset=utf-8' if file.suffix=='.js' else 'text/html; charset=utf-8')
+        kinds={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8'}
+        return self.send(200,file.read_bytes(),kinds.get(file.suffix,'application/octet-stream'))
     def do_POST(self):
         if not self.trusted():return self.send(403,{'error':'Untrusted local request'})
         path=urlsplit(self.path).path

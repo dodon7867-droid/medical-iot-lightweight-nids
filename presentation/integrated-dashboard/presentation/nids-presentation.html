@@ -2573,7 +2573,11 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
 }
 @media print {#dash-chart-tooltip,#dash-chart-cursor,.op-toolbar,.op-file,#dash-chart-values {display:none!important}.op-chart-scroll {overflow:visible}}
 </style>
-</head>
+<style id="unified-story-v1">
+.unified-ml .ml-scores{table-layout:fixed}.unified-ml .ml-scores th:first-child{width:36%}.unified-ml .ml-scores th:nth-child(2){width:64%}.unified-ml .ml-scores td{font-size:20px}.unified-ml .model-boundary{padding-top:15px;border-top:1px solid #d5dfe0;margin-top:17px}.unified-ml .ml-sizes>div{align-items:flex-start}.unified-ml .ml-sizes dd{font-size:19px;text-align:right}.unified-ml .ml-memory .ml-measurement{margin-top:17px}.unified-ml h1{font-size:65px}.unified-ml .ml-inputs .ml-intro{font-size:20px}
+.unified-results .slide-body{display:block!important}.final-summary{color:#101a1c;padding-top:3px}.final-summary .final-top{font:600 17px Inter,system-ui;color:#566669}.final-summary h1{font:500 61px/1.08 "STIX Two Text",Georgia,serif;letter-spacing:-.035em;margin:14px 0 22px;max-width:none}.final-summary table{border-collapse:collapse;width:100%;font:25px/1.3 Inter,system-ui;margin-bottom:27px}.final-summary th,.final-summary td{border-bottom:1px solid #cbd8d8;text-align:left;padding:11px 14px}.final-summary th{font-size:18px;background:#edf3f2}.final-summary td:nth-child(n+2){font-weight:600;color:#0d4f57}.final-findings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}.final-findings section{border-top:2px solid #0d4f57;padding-top:13px}.final-findings h2{font-size:24px;margin-bottom:9px}.final-findings p{font:21px/1.4 Inter,system-ui;margin:0}.final-summary .limit{font:16px/1.45 Inter,system-ui;color:#6b5b53;border-top:1px solid #d5dfe0;padding-top:13px;margin-top:20px}.final-summary nav{display:flex;gap:24px;font:15px Inter,system-ui;margin-top:17px}.final-summary a{color:#0d4f57}.source-history[hidden]{display:none!important}.physical-panel{background:#faf9f5;inset:106px 0 0;gap:5px}.physical-panel header{font:14px/1.4 Inter,system-ui;color:#0d4f57;display:flex;align-items:center;gap:16px}.physical-panel iframe{border:0;border-radius:0;min-height:0}.integration-links{font-size:13px}.demo-print{display:none}.reference-page .citation a{font-size:25px}.reference-page .citation-list li{padding:12px 0}.reference-page .citation p{font-size:16px}
+@media print{.physical-panel,.integration-links,#slide-6 .op-toolbar,#slide-6 .op-main,#slide-6 .op-review,#slide-6 .op-ledger{display:none!important}.demo-print{display:block!important;font:25px/1.5 Inter,system-ui;padding-top:24px}.demo-print ol{margin:15px 0}.demo-print p{font-size:21px}.unified-results .source-history{display:none!important}.final-summary{position:relative}.final-summary nav{font-size:15px}}
+</style><style>.unified-ml .ml-scores{height:auto!important;min-height:0;flex:none}.unified-ml .ml-scores tr{height:auto}.unified-ml .ml-scores th,.unified-ml .ml-scores td{text-align:left;vertical-align:top;padding:11px 7px;font-size:19px;white-space:normal}</style></head>
 <body data-deck-id="medical-iot-evidence-opening-paper" data-template="executive" data-style-source="executive" data-style-family="executive-report" data-motion-mode="static" data-aspect="16-9" data-presenter-server="/Users/sunffull/.codex/skills/awesome-presentation/scripts/presenter-server.mjs" data-pdf-exporter="/Users/sunffull/.codex/skills/awesome-presentation/scripts/export-html-to-pdf.mjs">
   <main class="deck" aria-live="polite">
     <div class="slides" id="slides">
@@ -2610,7 +2614,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             </div>
           </div>
         </div>
-        <aside class="notes">In October, Yonhap reported that footage from medical facilities had appeared online, including videos linked to a Seoul clinic. Separately, only five of more than seventy-five thousand smaller hospitals and clinics had enrolled in government monitoring. Hospitals and clinics accounted for 109 of the 133 incidents reported since 2020 through September 2026. That gap is why we chose the clinic router as a place to look for suspicious connections.</aside>
+        <aside class="notes">Twenty seconds. Begin with the privacy harm and the service gap. These reports concern suspected leaked clinical footage and low enrollment in one government monitoring program; they do not establish every leak vector or the share with any cybersecurity protection. Our question is how a small site can restrict suspicious access without interrupting an authorized viewer.</aside>
       </section>
       <section class="slide router-choice" id="slide-2" data-title="One router can watch what clinics cannot fix" aria-labelledby="router-title">
         <div class="slide-body choice-layout">
@@ -2634,15 +2638,15 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
                 <tbody>
                   <tr><th scope="row">Full network isolation</th><td>Remote viewing and vendor maintenance still need authorized connections.</td></tr>
                   <tr><th scope="row">Security software on each device</th><td>Some cameras and medical devices cannot run software installed by the clinic.</td></tr>
-                  <tr><th scope="row">Commercial medical device security</th><td>Armis lists a $3,250 monthly minimum for its Centrix Standard platform.</td></tr>
+                  <tr><th scope="row">Commercial medical device security</th><td>Armis marketplace minimum: $3,250/month. Broader scope; not a like-for-like comparison.</td></tr>
                   <tr><th scope="row">Inline intrusion prevention or unified threat management</th><td>A false alarm that triggers a block can interrupt legitimate clinical traffic.</td></tr>
-                  <tr class="chosen"><th scope="row">Our choice<br><span>Network intrusion detection and firewall</span></th><td>The existing router inspects a copy of traffic without installing software on devices. Its firewall uses device risk tiers to block a camera viewer while preserving monitor traffic.</td></tr>
+                  <tr class="chosen"><th scope="row">Our choice<br><span>Network intrusion detection and firewall</span></th><td>A router observes traffic without a detection agent on each device. Reviewed, bounded responses aim to preserve legitimate monitoring.</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
-        <aside class="notes">A clinic may have to keep a pump or monitor in service for years. Some devices cannot run additional security software, and closing every connection would also stop remote viewing and maintenance. We chose the router because those connections already pass through it. The detector reads a copy, so the devices need no changes. A separate firewall rule limits a response according to the device’s clinical role. For example, we can restrict one camera viewer while keeping the patient monitor connected.</aside>
+        <aside class="notes">Twenty-five seconds. The problem is deployment and operation, not simply choosing the best classifier. Legacy devices may not accept an agent, isolation still needs approved maintenance, and a broad commercial platform has a different scope. The listed price is a market benchmark, not proof that our prototype replaces that platform or has lower total cost. We propose a router-level service with reviewed, bounded responses; adoption and clinical benefit still need stakeholder testing.</aside>
       </section>
 
       <section class="slide system-design" id="slide-3" data-title="How the router protects the clinic network" aria-labelledby="system-heading">
@@ -2776,80 +2780,17 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             </dl>
           </aside>
         </div>
-        <aside class="notes">This is the proposed clinical topology, not a hospital deployment. In the KIT policy, camera-origin off-profile activity may quarantine the camera. An external source labeled lateral movement or exfiltration is alert-only. The physical extension instead uses operator-approved viewer IP blocks, protecting the normal viewer. These policies are intentionally distinct.</aside>
+        <aside class="notes">Thirty-five seconds. This is the proposed clinical topology. The virtual KIT evaluates device tiers and communication profiles. The physical extension uses two viewer VMs and one consumer RTSP camera. Actual authentication auditing, C scoring and enforcement are on OpenWrt; episode aggregation and video decoding are on the laptop. Only VM-routed traffic is controlled by this lab router. It is not automatically inline for every Wi-Fi client. Camera-origin off-profile quarantine and an external viewer-IP block are different policies.</aside>
       </section>
-      <section class="slide ml-detection" id="slide-4" data-title="Three trees, seven features, 3.7 KB of C code" aria-labelledby="ml-heading">
-        <div class="slide-body ml-layout">
-          <header>
-            <p class="ml-subject">Machine learning · MedSec-25 baseline before clinic-lab retraining</p>
-            <h1 id="ml-heading">Three trees, seven features, 3.7 KB of C code</h1>
-          </header>
-          <div class="ml-process">
-            <section class="ml-zone ml-training" aria-labelledby="ml-training-title">
-              <h2 id="ml-training-title">Training and inputs</h2>
-              <ol class="ml-steps">
-                <li class="ml-step"><h3>Start with 554,534 flows</h3><p>MedSec-25 records normal traffic and four attack stages in a medical device lab.</p></li>
-                <li class="ml-step"><h3>Correct 31,921 labels</h3><p>Mark ordinary connections in attack recordings as benign.</p></li>
-                <li class="ml-step"><h3>77 → 32 → 7 features</h3><p>Of 84 columns, 77 are features. Test 32 router-ready candidates and remove one at a time until seven remain.</p></li>
-              </ol>
-              <section class="ml-inputs" aria-labelledby="ml-feature-title">
-                <h3 id="ml-feature-title">Seven inputs from the flow extractor</h3>
-                <div class="ml-input-grid">
-                  <section><h4>Per flow</h4>
-                    <ul class="ml-features">
-                      <li>Packets per second</li>
-                      <li>Shortest packet gap, either direction</li>
-                      <li>Shortest forward packet gap</li>
-                      <li>Largest packet payload in bytes</li>
-                      <li>Synchronization flag count</li>
-                    </ul>
-                  </section>
-                  <section><h4>Per source in the last 60 seconds</h4>
-                    <ul class="ml-features">
-                      <li>Flows started</li>
-                      <li>Distinct destination ports contacted</li>
-                    </ul>
-                  </section>
-                </div>
-              </section>
-            </section>
-            <svg class="ml-join" viewBox="0 0 46 18" aria-hidden="true" focusable="false"><path d="M1 9h40m-8-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-            <section class="ml-zone ml-trees" aria-labelledby="ml-trees-title">
-              <h2 id="ml-trees-title">Three decision trees</h2>
-              <p class="ml-intro">Each tree uses the same seven inputs. These results are from the MedSec-25 test set.</p>
-              <table class="ml-scores" aria-label="Test results by decision tree">
-                <thead><tr><th scope="col">Tree</th><th scope="col">Nodes</th><th scope="col">Attack recall</th><th scope="col">FPR</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Service flooding</th><td>105</td><td>100%</td><td>1.40%</td></tr>
-                  <tr><th scope="row">Server login guessing</th><td>21</td><td>100%</td><td>0.01%</td></tr>
-                  <tr><th scope="row">Attack stage</th><td>293</td><td>99.78%</td><td>0.59%</td></tr>
-                </tbody>
-              </table>
-            </section>
-            <svg class="ml-join" viewBox="0 0 46 18" aria-hidden="true" focusable="false"><path d="M1 9h40m-8-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-            <section class="ml-zone ml-footprint" aria-labelledby="ml-size-title">
-              <h2 id="ml-size-title">Compiled model code</h2>
-              <div class="ml-code">
-                <p class="ml-result">3,667<span>bytes across all three trees</span></p>
-                <p class="ml-measurement">The C code matched scikit-learn on <strong>100%</strong> of the sampled predictions.</p>
-              </div>
-              <section class="ml-memory" aria-labelledby="ml-memory-title">
-                <h3 id="ml-memory-title">Router memory</h3>
-                <p class="ml-measurement">Of 128 MB installed, about 108 MB were visible to the system.</p>
-                <div class="ml-memory-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                <dl class="ml-sizes" aria-label="Measured router memory in MB">
-                  <div><dt>Operating system</dt><dd>34 MB</dd></div>
-                  <div><dt>Flow extractor</dt><dd>17 MB</dd></div>
-                  <div><dt>Free for detection and response</dt><dd>≈57 MB</dd></div>
-                </dl>
-                <p class="ml-measurement">Running scikit-learn alone takes about 178 MB.</p>
-              </section>
-            </section>
-          </div>
-        </div>
-        <aside class="notes">This slide reports the original MedSec-only baseline, before the final K=100 trees. Its 3,667-byte size and baseline metrics must not be presented as final Run B results. Current final trees have 105, 23 and 323 nodes, use 3,843 bytes of headers, and show Python/C prediction parity on 60,000 rows. Prediction parity is not attack accuracy. Final independent lab results are on slide seven.</aside>
-      </section>
-      <section class="slide device-profile" id="slide-5" data-notes-key="device-profile" data-title="A second opinion on who talks to whom" aria-labelledby="profile-title">
+      <section class="slide ml-detection unified-ml" id="slide-4" aria-labelledby="ml-heading" data-title="Traffic features need authentication context">
+<div class="slide-body ml-layout"><header><p class="ml-subject">Data-driven design · Frozen traffic models and a separate authentication model</p><h1 id="ml-heading">Traffic features need authentication context</h1></header>
+<div class="ml-process"><section class="ml-zone ml-training" aria-labelledby="ml-training-title"><h2 id="ml-training-title">From data to a service</h2><ol class="ml-steps"><li class="ml-step"><h3>554,534 MedSec-25 flows</h3><p>Correct 31,921 labels before selecting router-ready inputs.</p></li><li class="ml-step"><h3>77 → 32 → 7 features</h3><p>Packet rate, minimum gaps, payload length, SYN count and recent source activity.</p></li><li class="ml-step"><h3>A domain gap changes the design</h3><p>Bursts and timing can reflect the testbed. A traffic label does not tell us whether a camera password was correct.</p></li></ol><section class="ml-inputs" aria-labelledby="ml-feature-title"><h3 id="ml-feature-title">Add authentication meaning</h3><p class="ml-intro">Failure ratio, repeated failures and recovery after failure become episode features. The camera validates the password; the learned model scores the resulting pattern.</p></section></section>
+<svg class="ml-join" viewBox="0 0 46 18" aria-hidden="true"><path d="M1 9h40m-8-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<section class="ml-zone ml-trees" aria-labelledby="ml-trees-title"><h2 id="ml-trees-title">Different evidence, different roles</h2><p class="ml-intro">Three flow trees share seven inputs. The authentication model uses nine completed-episode features.</p><table class="ml-scores" aria-label="Four model roles, not a ranking"><thead><tr><th>Model</th><th>Role</th></tr></thead><tbody><tr><th>Flood tree</th><td>Flooding patterns</td></tr><tr><th>Guess tree</th><td>Dataset login-guess patterns</td></tr><tr><th>Stage tree</th><td>Movement, exfiltration, Recon</td></tr><tr><th>Auth model</th><td>RTSP authentication episodes</td></tr></tbody></table><p class="ml-intro model-boundary">A model alert is evidence for review. Count rules and device-profile violations remain separate signals.</p></section>
+<svg class="ml-join" viewBox="0 0 46 18" aria-hidden="true"><path d="M1 9h40m-8-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<section class="ml-zone ml-footprint" aria-labelledby="ml-size-title"><h2 id="ml-size-title">Native C on the router</h2><div class="ml-code"><p class="ml-result">3,843 <span>bytes of frozen traffic-tree headers</span></p><p class="ml-measurement">105 / 23 / 323 nodes. Python/C agreement on 60,000 rows checks implementation parity, not attack accuracy.</p></div><section class="ml-memory" aria-labelledby="ml-memory-title"><h3 id="ml-memory-title">Compute placement</h3><dl class="ml-sizes"><div><dt>OpenWrt VM</dt><dd>1 vCPU / 128 MiB</dd></div><div><dt>Router</dt><dd>C inference + firewall</dd></div><div><dt>Laptop</dt><dd>Episode aggregation + video</dd></div></dl><p class="ml-measurement">Authentication model: 44 controlled episodes, 12 held out. Field accuracy and the benefit of extra features remain unproven.</p></section></section></div></div>
+<aside class="notes">Thirty-five seconds. The useful result is the gap between traffic patterns and authentication meaning. The three frozen trees share seven flow inputs; source bursts and minimum gaps can reflect how the dataset was generated. They cannot establish whether an RTSP password was correct. We added a separate nine-feature authentication-episode model; it is not a renamed three-failures rule. The camera validates credentials, a host builds the episode, and a native C scorer on OpenWrt returns the learned result. The traffic headers occupy 3,843 bytes, but the entire application is larger. Python/C agreement is parity, not accuracy. The authentication holdout is only twelve controlled episodes; a counts-only baseline had the same aggregate outcome, so we do not claim that nine features beat counting. Final independent Run B results are on slide seven.</aside></section>
+<section class="slide device-profile" id="slide-5" data-notes-key="device-profile" data-title="A second opinion on who talks to whom" aria-labelledby="profile-title">
         <div class="slide-body profile-layout">
           <header>
             <p class="profile-subject">Device communication profiles</p>
@@ -2925,7 +2866,7 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             </div>
           </div>
         </div>
-        <aside class="notes">The decision trees check how traffic behaves. The profile asks who usually talks to whom. In our first 90 minutes, the admin computer contacted the patient monitor on port 1883. That was one of seven rules. Now follow the camera row. Its login to the medical records server and its upload to an external host both fell outside the profile. Across the two lab recordings, every benign flow we checked matched the profile. A new route raises an alert for review. In a clinic, even a legitimate maintenance visit can introduce a route the router has never seen.</aside>
+        <aside class="notes">Thirty seconds. A profile answers who talks to whom; the trees answer how a flow behaves. The observed profile flags camera-origin movement and exfiltration. A legitimate new maintenance route can also be off-profile, so context matters. Keep Tier 1 continuity, protect normal addresses, and do not turn an external movement label into automatic camera quarantine.</aside>
       </section>
       <section class="slide router-dashboard" id="slide-6" data-notes-key="virtual-router-dashboard" data-title="Clinic operations" aria-labelledby="dash-heading">
         <div class="slide-body op-layout">
@@ -2960,11 +2901,10 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
               </section>
             </div>
           </div>
-        </div>
-        <aside class="notes">Select one environment. In VM mode, live receipt means an actual HTTP fixture received by separate guests; it is not physical camera video. Scenario replay re-infers saved features and retains recorded timestamps; REPLAY events do not become current response candidates. The virtual-probe page generates bounded real lab traffic. In physical mode the normal video is authenticated and live; the trial starts black. Correct camera ID/PW permits video. The authentication model completes after ten seconds idle. Review an ML-origin event, approve a trial-IP block, verify the existing receiver stops while normal video continues, then release and reauthenticate. Do not substitute a count-rule warning for ML evidence.</aside>
+        <section class="demo-print"><h2>Physical demonstration: authentication, ML evidence and continuity</h2><ol><li>Normal viewer streams; trial video is denied before valid camera ID/PW.</li><li>Six intentional failures become router audit records and a completed authentication episode.</li><li>The OpenWrt C model raises a reviewable alert; the first 401 challenge is not a failure.</li><li>An operator-approved trial-IP block stops existing and new trial access while normal frames continue.</li><li>Release and reauthentication restore the trial receiver.</li></ol><p>Six fresh functional checks passed in the prototype. This is service-path evidence, not an attack-accuracy estimate.</p><p>View on the prepared laptop: http://127.0.0.1:8883/live-console · Source and environment guide: GitHub physical-camera-nids branch. Frozen video URL: add before submission.</p></section></div>
+        <aside class="notes">Ninety-second demonstration. Start with normal video live and trial video black. Use an intentionally wrong account for six bounded attempts. Point to the actual OpenWrt failures and explain why the first 401 challenge is not a failed password. During the idle and rate-limit wait, show episode features and native-C provenance. Then use the correct account: video opens even though the alert exists, because the model does not bypass authentication or auto-block. Review that fresh model event and approve a short trial-IP block. Trial video stops; normal frames continue. Release and reauthenticate to restore trial video. Saved-feature VM scenarios are explicitly REPLAY and cannot authorize a current physical action. Use a frozen video if live timing is unreliable; do not silently present a replay as a live attack.</aside>
       </section>
-      <section class="slide router-dashboard" id="slide-7" data-notes-key="virtual-alert-trends" data-title="Alerts per minute" aria-labelledby="dash-trends-title">
-        <div class="slide-body op-layout">
+      <section class="slide router-history unified-results" id="slide-7" data-title="Final evaluation and service implications"><div class="slide-body"><section class="final-summary" aria-labelledby="final-heading"><p class="final-top">Frozen K=100 · Run B · 2.21 benign hours · 4 attack sessions</p><h1 id="final-heading">Reduce noise without hiding missed attacks</h1><table><thead><tr><th>Configuration</th><th>False alerts</th><th>Attack sessions detected</th></tr></thead><tbody><tr><td>1 trees</td><td>20</td><td>2/4</td></tr><tr><td>2 + filters</td><td>4</td><td>0/4</td></tr><tr><td>3 + profile</td><td>4</td><td>2/4</td></tr></tbody></table><div class="final-findings"><section><h2>Data insight</h2><p>Filters removed 16 false alerts, but detected 0/4 attack sessions. The profile recovered movement and exfiltration. Recon was missed.</p></section><section><h2>Operational proof</h2><p>Physical camera: six fresh service-path checks passed. An authentication-model alert supported a reviewed viewer block while the normal receiver continued.</p></section><section><h2>Social value to validate</h2><p>Give small sites evidence they can review and a response that preserves monitoring. Clinical benefit, adoption and operating cost remain unmeasured.</p></section></div><p class="limit">One benign-triggered response remains in offline Run B. Its reported zero-second hold delay overlaps a prior block; it is not instant detection. KIT camera quarantine is profile-driven and differs from the physical viewer-IP block. School-site rehearsal and the final video link remain pending.</p><nav><a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/blob/822c259c7419e91f95c237cc6da7e1d38327c420/results/final/three_configs_B.csv">Immutable final results</a><a href="/guide">Environment and evidence guide</a><a href="?mode=live&amp;trends=1#slide-7">Recorded trend appendix</a></nav></section><div class="source-history" hidden>
           <header class="op-header"><div><p class="op-subject">Virtual clinic · Alert history</p><h1 id="dash-trends-title">Alerts per minute</h1></div><div class="op-toolbar"><a class="op-link" href="#slide-6">← Operations</a></div></header>
           <div class="op-chart-bar"><div><strong id="dash-chart-range"></strong><p id="dash-chart-source"></p></div><div class="op-toolbar"><button id="dash-chart-prev" type="button" aria-label="Earlier ten minutes">← Earlier</button><button id="dash-chart-next" type="button" aria-label="Later ten minutes">Later →</button><button id="dash-chart-latest" type="button">Latest</button></div></div>
           <div class="op-chart-grid">
@@ -2972,10 +2912,8 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
             <section class="op-chart-key"><div class="op-section-title"><h2>Scenarios</h2></div><label class="op-source" for="dash-chart-filter">Series<select id="dash-chart-filter"><option value="all">All scenarios</option></select></label><ol id="dash-chart-legend"></ol></section>
           </div>
           <details id="dash-chart-values"><summary>Minute-by-minute values</summary><div class="op-data-wrap"><table id="dash-chart-data"><caption>Alarm counts by scenario and minute in Korea Standard Time (KST)</caption><thead></thead><tbody></tbody></table></div></details>
-        </div>
-        <aside class="notes">The default view now shows immutable final Run B results from main 822c259: false alerts 20 to 4; sessions caught two of four, zero of four, then two of four with the device profile. Recon was missed. The benign recording lasts only 2.21 hours; 43.4 alerts per day is an extrapolation. The zero-second held-session response metric overlaps a prior benign-source block, so it is not instant detection. The WBS15 KIT report is separate team-reported evidence: 25 normal tasks had zero final-policy blocks, and fast camera quarantine was profile-driven. Our physical extension passed six fresh functional checks. These are three different scopes. The original scenario trend chart is available only as an appendix with trends=1.</aside>
-      </section>
-      <section class="slide reference-page" id="slide-8" data-notes-key="4" data-title="References" aria-labelledby="references-title">
+        </div></div><aside class="notes">Thirty seconds. Over 2.21 benign hours, false alerts fall from twenty to four, while the filter alone misses all sessions. The profile recovers two sessions, not all four; reconnaissance is still missed. That trade-off argues for different evidence sources and reviewed actions instead of blocking every model label. The KIT report and physical-camera acceptance are separate tests. KIT profile violations caused whole-camera quarantine; our physical extension proved selective viewer blocking. A reported zero-second held-session delay in the offline scorer overlaps an earlier false block, so it is not zero detection latency. The contribution is an operational design to test with small sites; we have not measured clinical outcomes, user adoption or total ownership cost.</aside></section>
+<section class="slide reference-page" id="slide-8" data-notes-key="4" data-title="References" aria-labelledby="references-title">
         <div class="slide-body reference-layout">
           <h1 id="references-title">References</h1>
           <ol class="citation-list" aria-label="External references">
@@ -2986,9 +2924,9 @@ body[data-aspect="9-16"] .op-layout {gap:18px}
               <li><div class="citation"><a href="https://aws.amazon.com/marketplace/pp/prodview-zhbfuevcbnjfw" lang="en" target="_blank" rel="noopener noreferrer">Armis Device Security Platform</a><p>Armis on Amazon Web Services Marketplace · Accessed December 7, 2026</p></div></li>
               <li><div class="citation"><a href="https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset" target="_blank" rel="noopener noreferrer">MedSec-25 medical device network traffic dataset</a><p>Muhammad Abdullah · Training data for the three decision trees</p></div></li>
               <li><div class="citation"><a href="https://www.rfc-editor.org/rfc/rfc8520.html" target="_blank" rel="noopener noreferrer">Manufacturer Usage Description Specification</a><p>Internet Engineering Task Force · RFC 8520 · March 2019</p></div></li>
-          </ol>
+          <li><div class="citation"><a href="https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids">Project code, final tables and reproduction instructions</a><p>physical-camera-nids · open /guide on the prepared local server · final recording URL pending</p></div></li></ol>
         </div>
-        <aside class="notes">Sources include the original background references and newly linked source code, frozen results, dataset URL and reproduction guide. The original links do not establish clinical effectiveness of this prototype. Localhost pages require the prepared laptop and are not publicly reachable videos. Freeze the WBS18 recording and add a tested viewing URL before the final submission.</aside>
+        <aside class="notes">Ten seconds. The repository contains the source, immutable evaluation references and environment instructions; the dataset URL is included. Localhost requires the prepared laptop. Before final submission, add the frozen demonstration-video URL and verify external access. The submitted material must be an English PDF or PowerPoint with substantive content; HTML is the linked demonstration.</aside>
       </section>
     </div>
 
