@@ -187,6 +187,20 @@ wait "$p"
         elif action=='unblock':
             with self.lock:self.blocked=False;self.windows.pop('203.0.113.50',None);self.job_status='awaiting_credentials'
             self.line('OpenWrt IP 차단 해제 · ID/PW로 다시 접속하세요.','success');self.router_audit('ip_unblock')
+    def end_session(self):
+        """Revoke only the trial receiver; preserve blocks, logs and normal video."""
+        with self.app.action_lock:
+            with self.lock:
+                if self.active_job:raise PolicyError('Wait for the active authentication attempt before ending the trial session.')
+                self.authorized=False;self.current_cookie=None;self.username=None
+                self.job_status='blocked' if self.blocked else 'awaiting_credentials'
+            stream=self.app.videos['remote']
+            stream.stop_event.set();stream.clear('session_ended')
+            threading.Thread(target=stream.close,daemon=True).start()
+            self.router_audit('session_end')
+            self.line('Operator ended trial viewing session; correct authentication is required again.','info')
+        return {'ok':True,'session_authorized':False}
+
     def cookie_valid(self,value):
         with self.lock:return self.authorized and isinstance(value,str) and value.isascii() and self.current_cookie is not None and secrets.compare_digest(value,self.current_cookie)
     def snapshot(self):

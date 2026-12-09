@@ -83,13 +83,14 @@ function render(state){
   $('login-once').disabled=$('login-six').disabled=!connected||!bootstrap.test_csrf||!auth.enabled||auth.busy||loginBusy||cooldown>0;
   $('reconnect-normal').disabled=!connected||!bootstrap.authenticated||!!state.recovery?.busy;
   $('export-log').hidden=!bootstrap.authenticated;
+  $('end-trial').disabled=!connected||!bootstrap.authenticated||auth.busy||actionBusy;
   put('recovery-status',`Local service: responding. Operator: ${bootstrap.authenticated?'signed in':'view only'}. Normal video: ${state.videos?.admin?.live?'live':'not live'}. Router audit: ${auth.reader_status||'unknown'}. Normal recovery: ${state.recovery?.status||'idle'}.`);
   renderVideo('normal','admin',state);renderVideo('trial','remote',state);renderAudit(state);renderModel(state);renderDecision(state);
 }
 async function poll(force=false){
   if(pollBusy||(!force&&(!enabled||document.hidden)))return;pollBusy=true;
   try{if(force||Date.now()-lastBootstrap>15000)await session();const state=await request('/api/state');connected=true;lastSuccess=Date.now();render(state);}
-  catch(error){connected=false;hideImages();put('connection-status','Local service unavailable · preserved evidence is not live');notice(error.message,true);for(const id of ['approve-block','release-block','login-once','login-six','reconnect-normal'])$(id).disabled=true;}
+  catch(error){connected=false;hideImages();put('connection-status','Local service unavailable · preserved evidence is not live');notice(error.message,true);for(const id of ['approve-block','release-block','login-once','login-six','reconnect-normal','end-trial'])$(id).disabled=true;}
   finally{pollBusy=false;}
 }
 async function login(repeat){
@@ -126,6 +127,7 @@ $('show-addresses').addEventListener('change',()=>{if(current)render(current);})
 $('reconnect-normal').addEventListener('click',async()=>{try{await request('/api/recovery/normal',{});notice('Normal decoder recovery started. Audit history and firewall policy are preserved.');await poll(true);}catch(error){notice(error.message,true);}});
 $('open-recovery').addEventListener('click',()=>{$('recovery-code').value='';$('recovery-dialog').showModal();});
 $('recovery-close').addEventListener('click',()=>{$('recovery-dialog').close();$('recovery-code').value='';});$('recovery-refresh').addEventListener('click',()=>poll(true));
+$('end-trial').addEventListener('click',async()=>{if(actionBusy)return;actionBusy=true;$('end-trial').disabled=true;try{await request('/api/operator/end-trial',{});notice('Trial session ended. Logs and blocks are preserved; correct credentials are required again.');}catch(error){notice(error.message,true);}finally{actionBusy=false;await poll(true);}});
 $('operator-recovery').addEventListener('submit',async e=>{e.preventDefault();$('recover-operator').disabled=true;try{await request('/api/operator/recover',{code:$('recovery-code').value.trim()},'trial');$('recovery-code').value='';await poll(true);if(bootstrap.authenticated){$('recovery-dialog').close();notice('Operator viewing and approval session restored.');}}catch(error){notice(error.message,true);$('recovery-code').value='';}finally{$('recover-operator').disabled=false;}});
 window.addEventListener('message',e=>{if(!embedded||e.origin!==location.origin||e.source!==window.parent||e.data?.type!=='medsec-visibility')return;enabled=e.data.active===true;if(enabled)poll(true);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true);});

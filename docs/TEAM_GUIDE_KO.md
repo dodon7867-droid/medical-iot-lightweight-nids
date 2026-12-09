@@ -69,7 +69,7 @@ bash deploy/integration/run_console.sh
 
 ## 시연 순서
 
-1. 정상 영상 수신, 시험 검은 화면, 활성 차단 상태를 확인한다.
+1. 정상 영상 수신, 시험 검은 화면, 활성 차단 상태를 확인한다. 이전 시연의 시험 영상이 남아 있으면 `Connection & recovery` → `End trial viewing session`으로 시험 세션만 종료한다. 로그·정상 영상·IP 차단은 유지된다. 잘못된 새 인증이 별도로 성공했던 RTSP 세션까지 종료시키는 것은 아니다.
 2. 시험 입력칸에 의도적으로 잘못된 계정을 넣고 `Try this account 6×`를 누른다. 서버의 기존 제한을 지키는 **3회씩 두 배치**다. 자동으로 반복 공격하지 않는다.
 3. OpenWrt 로그의 `Authentication rejected`를 확인한다. 첫 401 challenge는 비밀번호 실패가 아니다.
 4. 10초 idle 구간이 끝난 뒤 `Authentication ML alert`와 `OpenWrt native C`, 실제 점수·임계값·실패 특징을 확인한다. 횟수 규칙 경고는 별도다.
@@ -92,6 +92,7 @@ bash deploy/integration/run_console.sh
 | 증상 | 확인할 것 |
 |---|---|
 | 정상 영상도 검은 화면 | 운영자 세션 → 카메라 전원/IP → VM 경로 → `Reconnect normal viewer` |
+| 시험 영상을 처음의 검은 화면으로 돌리기 | 운영자 상태에서 `Connection & recovery` → `End trial viewing session`; 진행 중인 인증은 먼저 끝나야 함 |
 | 시험 영상이 계속 검은 화면 | 실제 카메라 계정, 인증 로그, 활성 시험 IP 차단 여부 |
 | 경보는 있지만 승인 비활성 | 운영자 세션, 신선한 `auth_model` 경보인지, 정상 IP 보호·조치 범위 |
 | 모델 결과가 바로 안 나옴 | 마지막 요청 뒤 10초 idle과 OpenWrt 처리·로그 전달 시간 |

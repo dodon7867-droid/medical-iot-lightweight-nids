@@ -24,6 +24,10 @@ A response connection was interrupted once during approval. The monitor did not 
 
 Earlier physical acceptance separately exercised anonymous JPEG denial, an independent RTSP receiver stopping after the same selective block, a blocked correct-password attempt producing kernel-drop evidence, and release/recovery. Its six checks passed. Raw evidence remains local; the acceptance source and scope are documented in the project. This is distinct from the frozen final Run B evaluation and the separate WBS15 KIT report.
 
+## Trial-session recovery
+
+A rejected new login must not be confused with revocation of a previously authenticated RTSP receiver. The operator-only `End trial viewing session` control explicitly revokes trial viewing, closes that receiver, records a router audit event and preserves normal video, history and active blocks. It rejects an in-flight authentication job to prevent a competing grant. Three unit checks cover those invariants; the actual route is also checked in the prepared environment.
+
 ## Presentation checks and limits
 
 The eight-slide flow, original paper palette, topology/profile visual language and editable native HTML remain. Model and result claims were corrected in the HTML itself, so they do not depend on a late runtime replacement. Private live frames are suppressed in print and slide six retains substantive demonstration instructions. Mobile/narrow layouts and the original slide designs were visually reviewed; a final check on the actual classroom projector and exported PDF is still required.

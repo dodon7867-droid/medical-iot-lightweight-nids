@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parent
 PHYSICAL_GET={'/api/bootstrap','/api/state','/api/auth/logs.jsonl','/api/video/admin.jpg','/api/video/remote.jpg',
               '/app.js','/recovery.js','/model.js','/styles.css'}
-PHYSICAL_POST={'/api/operator/recover','/api/recovery/normal','/api/test/login','/api/action'}
+PHYSICAL_POST={'/api/operator/end-trial','/api/operator/recover','/api/recovery/normal','/api/test/login','/api/action'}
 VIRTUAL_GET={'/api/operator','/events.jsonl','/api/verdicts'}
 VIRTUAL_POST={'/api/scenario','/api/block','/api/dismiss','/api/release','/api/probe'}
 

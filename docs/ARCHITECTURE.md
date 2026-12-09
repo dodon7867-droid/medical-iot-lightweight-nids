@@ -51,4 +51,4 @@ flowchart TD
   R --> U[Release / TTL expiry; correct reauthentication restores trial]
 ```
 
-For the post-authentication demonstration, generate failures first, wait for their completed model episode, then authenticate correctly before approving the retained alert. Failed login attempts deliberately revoke trial viewing, so generating failures during an existing trial stream would stop it before the IP-block step. Count-rule warnings, raw flow labels, profile violations and learned authentication alerts are displayed separately.
+For the post-authentication demonstration, generate failures first, wait for their completed model episode, then authenticate correctly before approving the retained alert. A failed new login does not revoke an existing separately authenticated RTSP session. For a repeatable initial black screen, use the operator-only End trial viewing session control; it revokes viewing authorization while preserving normal video, audit history and firewall state. Count-rule warnings, raw flow labels, profile violations and learned authentication alerts are displayed separately.

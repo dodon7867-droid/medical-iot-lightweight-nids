@@ -42,6 +42,18 @@ class RecoveryTests(unittest.TestCase):
     def done(self):
         self.app.recovery.thread.join(timeout=3);self.assertFalse(self.app.recovery.busy)
         return self.app.recovery.snapshot()
+    def test_trial_end_requires_operator_not_just_a_trial_token(self):
+        from unittest.mock import Mock
+        end=Mock(return_value={'ok':True,'session_authorized':False})
+        self.app.auth=SimpleNamespace(end_session=end)
+        try:
+            self.assertEqual(self.request('/api/operator/end-trial',{})[0],403)
+            self.assertEqual(self.request('/api/operator/end-trial',{},self.trial())[0],403)
+            self.assertEqual(self.request('/api/operator/end-trial',{},self.api()|{'Origin':'https://invalid.test'})[0],403)
+            self.assertEqual(self.request('/api/operator/end-trial',{},self.api())[0],200)
+            end.assert_called_once_with()
+        finally:self.app.auth=None
+
     def test_code_is_private_rotates_and_revokes_previous_operator_cookie(self):
         code=self.app.recovery_code;old=self.app.session;old_ticket=self.app.ticket
         self.assertEqual((self.path/'console/recovery_code').stat().st_mode&0o077,0)

@@ -450,6 +450,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.operator_cookie=self.app.recover_operator(body.get('code'))
                 result={'ok':True}
             elif path=='/api/recovery/normal':result=self.app.recovery.submit(body)
+            elif path=='/api/operator/end-trial':
+                if not self.app.auth:return self.send(503,{'error':'Authentication service unavailable'})
+                result=self.app.auth.end_session()
             elif path=='/api/test/login':
                 if not self.app.auth:return self.send(503,{'error':'OpenWrt 인증 중계기가 활성화되지 않았습니다.'})
                 result,self.trial_cookie=self.app.auth.submit(body)
