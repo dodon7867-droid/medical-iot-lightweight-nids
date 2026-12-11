@@ -1,0 +1,29 @@
+{
+  "scope": "fixture response policy, not learned attack detection",
+  "checks": [
+    {
+      "check": "First model candidate is retained in events.jsonl with notify=false and qualified=false",
+      "passed": true
+    },
+    {
+      "check": "External lateral/exfiltration verdicts alert only and never add internal stages",
+      "passed": true
+    },
+    {
+      "check": "One camera-origin Off-profile event produces real kernel quarantine without a model streak",
+      "passed": true
+    },
+    {
+      "check": "Actual KIT clients lose virtual camera TCP replies while that virtual camera is quarantined",
+      "passed": true
+    },
+    {
+      "check": "Explicit camera release restores both actual KIT client connections",
+      "passed": true
+    }
+  ],
+  "main_modified": false,
+  "physical_policy_installed": false,
+  "holds_after_cleanup": 0,
+  "state_version": 16
+}

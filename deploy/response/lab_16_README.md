@@ -72,4 +72,3 @@ python3 검증/verify_wbs16_network.py --state /home/hw2/nids-lab/wbs16 --kit-di
 ```
 
 검증 결과는 정책·상태·설치 설정 33개(`wbs16_verification.json`), 실제 통신 차단·복구 및 원본 이미지 보존 8개(`wbs16_network_verification.json`), 기존 연결 사전검사 6개 모두 통과다. 네트워크 입력은 명시적인 시험 판정이며, ML 공격 탐지 정확도 측정이라고 주장하지 않는다.
-

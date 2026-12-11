@@ -1,6 +1,6 @@
 # WBS 8·16 판정 입력과 이벤트 출력 형식
 
-9번 탐지기 연결과 12번 대시보드 기록 읽기에 쓰는 문서다. 8번 최종본 위에 16번 수위표와 요청 세 항목을 반영했다. 전체 정책·기본값·범위는 [WBS16.md](WBS16.md)를 따른다. 9번 연결 명령은 `deploy/integration/README.md`에서 확인했다.
+9번 탐지기 연결과 12번 대시보드 기록 읽기에 쓰는 문서다. 8번 최종본 위에 16번 수위표와 요청 세 항목을 반영했다. 전체 정책·기본값·범위는 [lab_16_README.md](lab_16_README.md)를 따른다. 9번 연결 명령은 `deploy/integration/README.md`에서 확인했다.
 
 ## 9번에서 보내는 입력
 
@@ -37,7 +37,7 @@ flow_extractor --live-multi ... | detector --response-jsonl | /opt/nids-response
 
 한 단계만 반복되면 알림만 한다. 같은 출발지에서 서로 다른 공격 단계가 누적되고 모델 연속 조건도 충족하면 출발지를 시간 제한 자동 차단한다. 도착 순서는 별도 요건으로 두지 않는다. 커널 대입 관측도 대입 한 단계 반복만으로 차단하지 않는다. `Login guess`와 `Service flood`는 같은 초기 침투 단계다. 외부 출발 `Lateral movement`·`Exfiltration`은 알림만 하고 단계 누적에 넣지 않는다. 내부 3등급 카메라 출발 `Off-profile`은 모델 연속 조건과 별개로 즉시 격리한다. 그 외 Off-profile, 1등급·차단 금지 기기는 알림만 한다. 기존 8번 단일 단계 반복 차단 기준은 이 수위표로 대체한다.
 
-연속 2회 미달과 재알림 억제 중의 유효한 공격 판정도 events.jsonl에 남긴다. 기록만 하는 행은 `action:alert`, `notify:false`이며 자동 조치를 의미하지 않는다. config.json의 `stage_accumulation.policy`는 `observed_stages`다. 원문에 없는 누적 만료 창은 두지 않았다. 상세한 초기화·우선순위는 WBS16.md를 따른다.
+연속 2회 미달과 재알림 억제 중의 유효한 공격 판정도 events.jsonl에 남긴다. 기록만 하는 행은 `action:alert`, `notify:false`이며 자동 조치를 의미하지 않는다. config.json의 `stage_accumulation.policy`는 `observed_stages`다. 원문에 없는 누적 만료 창은 두지 않았다. 상세한 초기화·우선순위는 lab_16_README.md를 따른다.
 
 ## 12번에서 읽는 출력
 
