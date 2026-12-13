@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="482" fill="#101a1c" viewBox="0 0 1480 482" role="img" aria-labelledby="zone-title zone-desc">
+  <title id="zone-title">OpenWrt routing and firewall between remote access and clinic devices</title>
+  <desc id="zone-desc">The clinic owner can view the camera remotely, and the service provider uses approved connections for maintenance. Two horizontal blue arrows connect Remote access to Routing and firewall and then to Clinic devices. Both arrows show two-way traffic. The clinic devices are a camera, a clinical server and a patient monitor. The firewall forwards traffic according to the rules for each zone. Dotted purple arrows show observations feeding three independent checks. The response policy records events for the dashboard and can request a firewall change along the coral line. The operator sends block or unblock requests from the dashboard back to the response policy along the one-way blue arrow.</desc>
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Liberation Sans", sans-serif; text-anchor: start; }
+    .region-name { font-size: 25px; font-weight: 650; letter-spacing: -.55px; }
+    .node-name { font-size: 22px; font-weight: 650; letter-spacing: -.4px; }
+    .detail { font-size: 18px; }
+    .detail:not([fill]) { fill: #46595d; }
+    .key-title { font-size: 20px; font-weight: 650; }
+    .key-label { font-size: 18px; fill: #46595d; }
+    .line-label { font-size: 17px; font-weight: 620; }
+    .middle { text-anchor: middle; }
+    .link { fill: none; stroke-linejoin: round; stroke-width: 3.4; }
+    .traffic, .request { stroke: #086c9c; }
+    .evidence { stroke: #6f47c9; stroke-dasharray: 1 7; stroke-linecap: round; }
+    .action { stroke: #bf392e; stroke-dasharray: 12 4 2 4; }
+    .record { stroke: #435357; stroke-width: 2.3; }
+  </style>
+  <rect width="1480" height="482" fill="white"/>
+  <defs>
+    <marker id="zone-tip-traffic" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 6 0 12Z" fill="#086c9c"/></marker>
+    <marker id="zone-tip-evidence" markerWidth="9" markerHeight="11" refX="8.3" refY="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 9 5.5 0 11Z" fill="#6f47c9"/></marker>
+    <marker id="zone-tip-action" markerWidth="9" markerHeight="11" refX="8.3" refY="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 9 5.5 0 11Z" fill="#bf392e"/></marker>
+    <marker id="zone-tip-record" markerWidth="9" markerHeight="11" refX="8.3" refY="5.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.3 1.5 7.8 5.5 1.3 9.5" fill="none" stroke="#435357" stroke-width="2" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="18" y="24" width="229" height="152" rx="8" fill="#f6f6f6" stroke="#999" stroke-width="1.5"/>
+  <rect x="309" y="24" width="855" height="437" rx="8" fill="#eef5f6" stroke="#698f94" stroke-width="1.5"/>
+  <rect x="1204" y="24" width="258" height="312" rx="8" fill="white" stroke="#a1b0b2" stroke-width="1.5"/>
+  <rect x="1219" y="82" width="228" height="79" rx="6" fill="#fff7f5" stroke="#bf392e" stroke-dasharray="6 3"/>
+  <rect x="1219" y="173" width="228" height="68" rx="6" fill="#f6f6f6" stroke="#a1b0b2"/>
+  <rect x="1219" y="253" width="228" height="68" rx="6" fill="#f6f6f6" stroke="#a1b0b2"/>
+  <rect x="1204" y="350" width="258" height="111" rx="8" fill="#f6f6f6" stroke="#a1b0b2" stroke-width="1.5"/>
+  <g transform="translate(35 46)" fill="none" stroke="#46595d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="24" height="16" rx="2"/><path d="M13 18v5m-6 0h12"/></g>
+  <text x="70" y="62" class="region-name">Remote access</text>
+  <text x="37" y="93" class="node-name">Clinic owner</text>
+  <text x="37" y="115" class="detail">Camera viewing</text>
+  <text x="37" y="144" class="node-name">Service provider</text>
+  <text x="37" y="166" class="detail">Device maintenance</text>
+  <g transform="translate(328 45)" fill="none" stroke="#0d4f57" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="7" width="27" height="14" rx="3"/><path d="M5 7V1m17 6V1M6 14h5m6 0h4"/></g>
+  <text x="367" y="64" class="region-name">OpenWrt router</text>
+  <g transform="translate(1223 44)" fill="none" stroke="#46595d" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="0" width="10" height="7" rx="1"/><path d="M14 7v5M4 16v-4h20v4"/><rect x="0" y="16" width="8" height="6" rx="1"/><rect x="20" y="16" width="8" height="6" rx="1"/></g>
+  <text x="1262" y="64" class="region-name">Clinic devices</text>
+  <text x="1234" y="109" class="detail">Camera zone · Tier 3</text>
+  <text x="1234" y="142" class="node-name">Clinic camera</text>
+  <text x="1234" y="199" class="detail">Clinical zone · Tier 2</text>
+  <text x="1234" y="226" class="node-name">Clinical server</text>
+  <text x="1234" y="279" class="detail">Monitor zone · Tier 1</text>
+  <text x="1234" y="306" class="node-name">Patient monitor</text>
+  <g transform="translate(1224 366)" fill="none" stroke="#46595d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h16l5 5v16H3zM18 2v6h6M7 12h12m-12 5h9"/></g>
+  <text x="1263" y="385" class="region-name">Operator</text>
+  <text x="1224" y="418" class="node-name">Alert dashboard</text>
+  <text x="1224" y="444" class="detail">Reads the event log</text>
+  <text x="29" y="290" class="key-title">Line key</text>
+  <path class="link traffic" d="M31 316 H84" marker-start="url(#zone-tip-traffic)" marker-end="url(#zone-tip-traffic)"/>
+  <text x="96" y="322" class="key-label">Permitted traffic</text>
+  <path class="link evidence" d="M31 347 H84" marker-end="url(#zone-tip-evidence)"/>
+  <text x="96" y="353" class="key-label">Detection data</text>
+  <path class="link action" d="M31 378 H84" marker-end="url(#zone-tip-action)"/>
+  <text x="96" y="384" class="key-label">Firewall change</text>
+  <path class="link record" d="M31 409 H84" marker-end="url(#zone-tip-record)"/>
+  <text x="96" y="415" class="key-label">Event record</text>
+  <path class="link request" d="M84 440 H31" marker-end="url(#zone-tip-traffic)"/>
+  <text x="96" y="446" class="key-label">Operator request</text>
+  <rect x="403" y="87" width="667" height="82" rx="8" fill="#0d4f57" stroke="#0d4f57" stroke-width="1.5"/>
+  <text fill="white" x="736.5" y="122" class="node-name middle">Routing and firewall</text>
+  <text fill="white" x="736.5" y="149" class="detail middle">Forwards traffic allowed by zone rules</text>
+  <path class="link traffic" d="M247 118 H403" marker-start="url(#zone-tip-traffic)" marker-end="url(#zone-tip-traffic)"/>
+  <path class="link traffic" d="M1070 118 H1204" marker-start="url(#zone-tip-traffic)" marker-end="url(#zone-tip-traffic)"/>
+  <path class="link evidence" d="M472.5 170 V228" marker-end="url(#zone-tip-evidence)"/>
+  <rect x="349" y="229" width="247" height="94" rx="8" fill="white" stroke="#96abad" stroke-width="1.5"/>
+  <text x="472.5" y="258" class="node-name middle">Machine learning</text>
+  <text x="472.5" y="285" class="detail middle">Flow extractor reads copies.</text>
+  <text x="472.5" y="308" class="detail middle">Three trees, seven features.</text>
+  <path class="link evidence" d="M738.5 170 V228" marker-end="url(#zone-tip-evidence)"/>
+  <rect x="617" y="229" width="243" height="94" rx="8" fill="white" stroke="#96abad" stroke-width="1.5"/>
+  <text x="738.5" y="258" class="node-name middle">Additional rules</text>
+  <text x="738.5" y="285" class="detail middle">Check connection counts</text>
+  <text x="738.5" y="308" class="detail middle">and exposed services.</text>
+  <path class="link evidence" d="M1006.5 170 V228" marker-end="url(#zone-tip-evidence)"/>
+  <rect x="881" y="229" width="251" height="94" rx="8" fill="white" stroke="#96abad" stroke-width="1.5"/>
+  <text x="1006.5" y="258" class="node-name middle">Communication profile</text>
+  <text x="1006.5" y="285" class="detail middle">Check accepted flows against</text>
+  <text x="1006.5" y="308" class="detail middle">usual peers and services.</text>
+  <path class="link evidence" d="M472.5 324 V342 H1006.5 V324"/>
+  <path class="link evidence" d="M738.5 324 V367" marker-end="url(#zone-tip-evidence)"/>
+  <rect x="522" y="368" width="428" height="72" rx="8" fill="#f2edfb" stroke="#6f47c9" stroke-width="1.5"/>
+  <text x="736" y="398" class="node-name middle">Response policy</text>
+  <text x="736" y="424" class="detail middle">Checks device tier and protected addresses</text>
+  <path class="link action" d="M521 404 H325 V193 H416 V170" marker-end="url(#zone-tip-action)"/>
+  <text x="423" y="392" class="line-label middle" fill="#bf392e">If policy permits</text>
+  <path class="link record" d="M951 404 H1203" marker-end="url(#zone-tip-record)"/>
+  <text x="1085" y="390" class="line-label middle" fill="#435357">events.jsonl</text>
+  <path class="link request" d="M1203 430 H951" marker-end="url(#zone-tip-traffic)"/>
+  <text x="1066" y="454" class="line-label middle" fill="#086c9c">Block / unblock request</text>
+</svg>

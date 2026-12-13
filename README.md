@@ -6,26 +6,67 @@ when the device policy permits. Medical devices need no additional software.
 We tested it on a virtual router with one processor core and 128 MiB of memory in a
 [virtual clinic](deploy/lab/TOPOLOGY.md) with a patient monitor, a clinical server and a camera.
 
-## How it works
+## Motivation
 
-The router groups packets into **flows**, each describing a network conversation. It computes the
-features once per flow and runs all three trees. One checks for service flooding, one for server
-login guessing, and one for reconnaissance, device password guessing, lateral movement and data
-exfiltration. The router also counts repeated login connections and checks for unexpected communication.
+Small clinics may have little dedicated security support. Staff still need remote access to cameras
+and maintenance services, and an unnecessary block could interrupt patient monitoring.
+We chose the router because it can observe traffic between network segments without changing
+device firmware. To fit the router's limited resources, we reduced the number of model inputs
+and converted the trained models to C code.
 
-The clinic assigns each device a tier. The [response policy](deploy/response/lab_16_README.md)
-uses that tier and the evidence collected from each source to decide what action to take.
+## System architecture
+
+In the proposed clinic network, the camera, clinical server and patient monitor each have their
+own network zone. The OpenWrt firewall controls remote access and traffic between zones.
+
+[![Clinic topology showing remote access, the OpenWrt router and its three detection methods, the device zones and the operator dashboard](docs/clinic-topology.svg)](docs/clinic-topology.svg)
+
+- **Machine learning.** The [flow extractor](deploy/extractor/README.md) groups packets into **flows**,
+  each describing one network conversation. All three trees use the same seven measurements, or
+  **features**, from each flow. The first tree checks for service flooding and the second for
+  server login guessing. The **attack stage** tree checks for reconnaissance, device password
+  guessing, lateral movement and data exfiltration. An alert filter groups repeated warnings
+  and suppresses isolated model predictions.
+- **Additional rules.** The router counts repeated connections to login services and reports when
+  an external client connects to a camera's management service.
+- **Communication profile.** The router checks whether a new connection matches the clinic's usual
+  communication patterns. A camera contacting a clinical server for the first time can trigger an
+  alert even if the trees classify the flow as benign.
+
+The same models check every device. The [response policy](deploy/response/lab_16_README.md)
+uses the device's **tier** and evidence about the traffic source to decide how to respond.
+Protected sources can trigger alerts but are exempt from blocking.
+
+The dashboard reads the router's event log (`events.jsonl`). An operator can review an alert
+and ask the response policy to block or unblock the source address.
 
 | Tier | Example | Response |
 | --- | --- | --- |
 | 1 | Patient monitor | Alert staff and keep the device connected. |
-| 2 | Clinical server | Temporarily block an unprotected source when the evidence meets the policy criteria across multiple attack stages. |
-| 3 | Clinic camera | Apply the same source checks. The router can also isolate a camera that initiates an unexpected connection. |
+| 2 | Clinical server | Temporarily block a source when evidence from multiple attack stages meets the policy criteria. |
+| 3 | Clinic camera | Apply the same source checks. The router can also isolate a camera that initiates a connection outside its profile. |
+
+## Datasets and experimental workflow
+
+| Data | Source | How we used it |
+| --- | --- | --- |
+| [MedSec-25](data/README.md) | Public dataset of medical device traffic | Relabel flows, select features and train the initial models. |
+| Recording A | First recording from our [virtual clinic](deploy/lab/TOPOLOGY.md) | Retrain the models, choose alert settings and learn which connections to expect. |
+| Recording B | Separate recording from the same clinic | Keep all settings fixed and measure false alerts, detected attack sessions and detection delay. |
+
+1. **Training** → [Clean and label flows](#preprocessing) → [Reduce 32 candidate features to seven](#feature-selection-by-backward-elimination) → Train three trees
+2. **Lab evaluation** → [Retrain with recording A](#model-retraining) → [Fix the alert settings](#alert-filtering-and-communication-profile) → [Evaluate on recording B](#final-lab-evaluation)
 
 ## Run the analysis
 
+You can [read the final results](#final-lab-evaluation) without downloading any data.
+The commands below analyze saved traffic offline. To build the virtual network, see the
+[lab setup](deploy/lab/README.md) and [router flow extractor](deploy/extractor/README.md).
+
+### Set up the environment
+
 Use Python 3.12 or newer, a C compiler, `make` and GNU `size`. On Windows, use Ubuntu 24.04 under WSL 2.
-From the repository root, [download MedSec-25](data/README.md) into `data/MedSec-25.csv` and set up the environment.
+[Download MedSec-25](data/README.md) to `data/MedSec-25.csv`. Run the following commands from the repository root.
 
 ```bash
 python3 -m venv .venv
@@ -33,25 +74,31 @@ source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 ```
 
-### Public dataset
+### Train on the public dataset
+
+Use this command to reproduce the initial models using MedSec-25 alone.
+For the retrained models and final evaluation, use the commands in the expandable section below.
+
+**Both options overwrite the model headers in `c/models/` with the trees from that run.**
 
 ```bash
 ./run_all.sh
 ```
 
 This selects features, trains the MedSec-25 models, exports and checks the C code, and generates
-figures and logs in [results/](results/). Each run replaces the model headers in `c/models/` with the
-trees trained in that run.
+figures and logs in [results/](results/).
 
 <details>
 <summary>Reproduce the final evaluation with lab recordings A and B</summary>
 
-The two flow files are available separately from the project team. Save them as
+In addition to MedSec-25, this run requires two flow files available separately from the project
+team. Create `data/lab/` and save them as
 `data/lab/runA_v2_flows.csv` and `data/lab/runB_v2_flows.csv`. The repository includes the
-[time logs](results/alerts/), [alert settings](configs/alert_config.json) and
+[time logs](results/alerts/) that identify the attack periods, the [alert settings](configs/alert_config.json) and the
 [communication profile](configs/profile_lab.json).
 
-Use recording A to retrain the trees. Then evaluate the fixed configuration on recording B.
+The first command runs the training pipeline and retrains the trees with recording A.
+The second evaluates those trees and the saved settings on recording B.
 
 ```bash
 LAB_A_FLOWS=data/lab/runA_v2_flows.csv ./run_all.sh
@@ -59,8 +106,7 @@ python3 src/s11_final_eval.py --flows data/lab/runB_v2_flows.csv \
   --timelog results/alerts/runB_v2_timelog_pcap.csv --run B --final
 ```
 
-The [final tables](results/final/) can also be read directly. For the virtual network, see the
-[lab setup](deploy/lab/README.md) and [router flow extractor](deploy/extractor/README.md).
+The evaluation writes the [final tables](results/final/), including the outcome of each attack session.
 
 </details>
 
@@ -75,36 +121,59 @@ after cleaning and relabeling individual flows.
 | [1. Background traffic](results/eda/eda1_relabel.png) | In the lateral movement capture, 11,193 of 12,239 flows (91.5%) were benign under the flow-level rules. |
 | [2. Class balance](results/eda/eda2_classes.png) | Reconnaissance accounted for 391,612 flows. Server login guessing accounted for 346, a difference of about 1,132 to 1. |
 | [3. Source activity](results/eda/eda3_windows.png) | For each flow, we counted distinct ports its source contacted in the last 60 seconds. The median was 21,370 for reconnaissance and 2 for benign traffic. |
-| [4. Capture dates](results/eda/eda4_timeline.png) | The benign capture dates from 2022. The four attack captures date from 2025. |
+| [4. Capture dates](results/eda/eda4_timeline.png) | The dataset authors recorded benign traffic in 2022 and the four attack scenarios in 2025. |
 | [5. Services](results/eda/eda5_services.png) | Domain name lookups made up 76.7% of benign flows. None of the 43,203 benign flows used remote login ports 21, 22 or 23. |
 | [6. Packet timing](results/eda/eda6_shape.png) | Every TCP flow in the two password-guessing classes had a minimum packet interval of zero. Only 2.8% of benign TCP flows did. |
 | [7. Feature overlap](results/eda/eda7_corr.png) | Among the 32 candidates, 26 pairs had an absolute Spearman correlation of at least 0.90. None of those pairs survived together in the final seven. |
 
+We relabeled individual flows to separate routine traffic from attacks in the same recording.
+Because some attack types were rare, we [compared class weights](results/s02_detector_weights.log)
+to adjust how much each class influenced training. We also added counts of recent activity and
+tested whether we could remove overlapping features without losing detection performance.
+
 ## Preprocessing
 
 The [preprocessing code](src/common.py) uses addresses and timestamps to reconstruct what happened
-in each capture. It excludes those identifiers from the model inputs.
+in each capture. It excludes those identifiers from the model inputs so the trees cannot rely on
+the identities of particular lab machines or recording dates.
 
-| Step | Method | Result |
+| Step | What we did and why | Result |
 | --- | --- | --- |
 | 1. Inspect the records | Set aside the flow identifier, addresses, ports, timestamp and label. | 77 numeric columns out of 84. |
-| 2. Relabel each flow | Match the endpoints to known attack hosts, device–server transfers during exfiltration and internal connections involving the compromised device during lateral movement. Mark unrelated traffic as benign. | After cleaning, **31,921 flows** from attack captures had benign labels. |
-| 3. Measure recent activity | Remove 1,488 rows with protocol 0. For each source, count flows over 10 and 60 seconds, plus distinct ports and destinations over 60 seconds. | 553,046 rows with four additional features. |
-| 4. Clean the training data | After counting activity, exclude 385 background flows involving attack hosts and 370 other flows with negative timing or rate values. | **552,291 usable flows.** |
-| 5. Split by time | Within each capture, label and attack-source group, use the first 56% for training, the next 14% for validation and the last 30% for testing. | 309,289 training, 77,320 validation and 165,682 test flows. |
-| 6. Prepare the inputs | Remove 10 constants and two fields that could identify the test environment. Select 28 lightweight measurements from the remaining 65 and add the four activity counts. | **32 candidate features.** |
-| 7. Separate initial access behaviors | Use the source and target to distinguish service flooding, server login guessing and device password guessing. | Six attack classes and one benign class. |
+| 2. Relabel each flow | To separate attacks from routine traffic in the same capture, check for known attack hosts, device–server transfers during exfiltration and internal connections involving the compromised device during lateral movement. Label unrelated traffic as benign. | After cleaning, **31,921 flows** from attack captures had benign labels. |
+| 3. Measure recent activity | Remove 1,488 rows with protocol 0. To capture patterns across connections, count each source's flows over 10 and 60 seconds, plus distinct ports and destinations over 60 seconds. | 553,046 rows with four additional features. |
+| 4. Clean the training data | Count activity before removing rows so the counts reflect what the router observed. Then exclude 385 background flows involving attack hosts and 370 other flows with negative timing or rate values. | **552,291 usable flows.** |
+| 5. Split by time | Keep earlier observations for training and later ones for evaluation. Within each capture, label and attack-source group, use the first 56% for training, the next 14% for validation and the last 30% for testing. | 309,289 training, 77,320 validation and 165,682 test flows. |
+| 6. Prepare the inputs | Remove 10 constants and two fields that could identify the test environment. From the remaining 65, keep 28 measurements the router can calculate from packet counts, lengths, timing and flags. Add the four activity counts. | **32 candidate features.** |
+| 7. Split the original `Initial access` label | This label covered three behaviors. Use the known attack host and whether the server was involved to distinguish service flooding, server login guessing and device password guessing before training. | Six attack classes and one benign class. |
 
 [Preprocessing counts](results/s10_retrain.log) · [Label distribution](results/eda/eda2_classes.csv)
 
+## Model selection
+
+We chose one decision tree per detection task so the router could evaluate all three using a
+small set of shared inputs and simple comparisons in C. Two validation experiments illustrate the trade-offs.
+The **false positive rate (FPR)** is the share of benign flows flagged as attacks.
+**Attack recall** is the share of attack flows that the detector flags.
+
+- **Random forests and single trees.** With 69 inputs, the [random forests](results/s03_feature_count.log)
+  achieved a lower combined FPR (0.03%) than the single trees (0.17%) on MedSec-25 validation data.
+  Each forest used 100 trees. We kept one tree per task to limit the work on the router and then
+  tested how far we could reduce the input set.
+- **Decision trees and logistic regression.** A separate [comparison notebook](notebooks/model_choice_lr_vs_dt.ipynb)
+  tested both approaches on the same seven selected inputs. The largest difference was in the attack
+  stage detector, where the best tree flagged 0.10% of benign validation flows and the best logistic
+  regression model flagged 1.29%. The notebook explored alternative tree settings. The final evaluation
+  used the [retraining script](src/s10_retrain.py) with a maximum depth of 10 and at least five flows per leaf.
+
 ## Feature selection by backward elimination
 
-The router has to compute every input for every flow. We used **backward elimination** to reduce
-that work while testing how each feature contributes alongside the others. For example, the timing
+The router needs to supply every model input for every flow. We used **backward elimination** to
+reduce the number of inputs while testing how each feature contributes alongside the others. The timing
 of a single connection can be useful in combination with a source’s recent activity.
 
 1. **Establish a baseline.** Train all three trees with the same 32 features, a maximum depth of 10 and at least five flows per leaf.
-2. **Test one removal at a time.** Omit each remaining feature in turn, refit the trees and evaluate them on validation flows. Count a benign flow once if any tree flags it. The share of benign flows flagged is the false positive rate (FPR).
+2. **Test one removal at a time.** Omit each remaining feature in turn, refit the trees and evaluate them on validation flows. For the combined FPR, count a benign flow once if any tree flags it.
 3. **Protect attack recall.** Require the flood tree to retain its baseline recall. Allow the other two trees to lose at most 0.5 percentage points each. Among acceptable removals, choose the one with the lowest combined FPR.
 4. **Choose the smallest qualifying set.** Search down to one feature. Among the sets that meet the recall limits, take the smallest within 0.05 percentage points of the lowest FPR. Rechecking the class weights gave the same choices.
 
@@ -135,28 +204,71 @@ heavily on packet timing, which made testing with legitimate remote logins espec
 
 </details>
 
-[Elimination results](results/selection/backward_path_round1.csv) · [Model comparison](notebooks/model_choice_lr_vs_dt.ipynb) · [Feature contributions](results/shap/)
+[Elimination results](results/selection/backward_path_round1.csv) · [Feature contributions](results/shap/)
 
-## Adapting the model to the clinic
+## Model retraining
 
-**Recording A** includes routine video viewing and remote maintenance. We added the earliest
-70% of each activity group to the MedSec-25 training data. We compared six weights for the lab
-examples and required each tree to stay within one percentage point of its baseline validation
-recall. The selected weight (100 times the weight of a same-class public example) yielded
-**2 false positives among 1,035 benign validation flows** from recording A. After retraining,
-the combined FPR on the MedSec-25 test split rose from **1.94% to 3.00%**.
+MedSec-25 had no benign examples of remote login traffic on ports 21, 22 or 23. Our virtual
+clinic included remote maintenance and routine video viewing. When we tested the initial trees
+on normal traffic from **recording A**, video viewing alone accounted for 608 of 696 false positives.
+
+1. **Split recording A by time.** Add the earliest 70% of each activity group to the MedSec-25
+   training data. Reserve the rest for choosing how much weight to give the lab examples.
+2. **Compare six weights.** Keep settings where each tree's MedSec-25 validation recall falls
+   by at most one percentage point from its baseline. Among those, choose the setting that flags
+   the fewest benign flows in the reserved part of recording A.
+3. **Fit the final trees.** The best setting gave each lab flow 100 times the weight of a public
+   flow of the same class. We refit the trees on the public training and validation splits plus
+   the same training portion of recording A.
+
+| Recording A validation set | Public data only | With lab training data |
+| --- | ---: | ---: |
+| Benign flows evaluated | 1,035 | 1,035 |
+| Benign flows flagged by any tree | 696 | **2** |
+| Combined false positive rate | 67.25% | **0.19%** |
+
+This comparison measures how well the trees recognized routine clinic traffic during tuning.
+The reserved portion of recording A contained no attack flows. On the separate **MedSec-25 test
+split**, the combined FPR rose from **1.94% to 3.00%** after retraining.
+
 [Weight comparison](results/retrain/k_grid.csv) · [Retraining log](results/s10_retrain.log)
 
-We also used recording A to decide when staff should receive an alert.
+## Alert filtering and communication profile
+
+A tree flags an individual flow. Staff may receive a single alert for several related flows.
+We used recording A to decide when to alert staff and which connections to expect.
 
 - **Alert filter.** Two consecutive suspicious flows from the same source qualify for an alert. A benign verdict resets the count. Repeated alerts for the same source and behavior are grouped for one minute. [Filter evaluation](results/alerts/lab_A.log)
 - **Communication profile.** The first 90 minutes of normal traffic revealed seven expected communication patterns. The profile checks who contacted whom, over which protocol and service. An unexpected connection can trigger an alert even when the trees classify it as benign. [Profile evaluation](results/profile/s09_profile_A.log)
 
+## Model performance and size
+
+**How well did each tree classify individual flows?** We scored the retrained trees on the
+**MedSec-25 test split**. Each tree saw all benign flows and the attack types it was trained to
+detect. F1 combines precision and recall. Macro F1 gives each class equal weight in the average.
+
+| Tree | Nodes | Macro F1 | Attack recall | Benign FPR |
+| --- | ---: | ---: | ---: | ---: |
+| Service flooding | 105 | 0.992 | 100% | 2.22% |
+| Server login guessing | 23 | 0.998 | 100% | 0.01% |
+| Attack stage | 323 | 0.945 | 99.82% | 0.86% |
+
+The three compiled trees totaled **3,843 bytes** of model code. We checked the C export by
+comparing each tree's predictions with scikit-learn on 20,000 sampled flows.
+The two implementations agreed on **60,000 of 60,000** predictions.
+
+[Model scores](results/s10_retrain.log) · [C export checks](results/s06_export_c.log)
+
 ## Final lab evaluation
 
-We reserved **recording B** for evaluation after fixing the trees, filter and profile. The recording
-contains 4,240 benign flows and 15 attack flows across four attack sessions. A session is one recorded
-attack episode. Each session counts once, even if it contains several flows.
+**Which attacks triggered alerts?** We evaluated the alert logic offline on **recording B**
+after fixing the trees, filter and profile. The recording contains 4,240 benign flows and 15 attack
+flows across four attack sessions. A **session** is one recorded attack episode. It counts once,
+even if it contains several flows.
+
+The public test scores individual flows. In the virtual clinic, a session counts as detected
+when the alert system identifies it. For example, a tree flagged one of the three device password
+guessing flows in recording B. That single flag did not meet the two-flow alert threshold.
 
 | Configuration | False alerts in 2.21 hours | Sessions detected | Detected activity | Median delay |
 | --- | ---: | ---: | --- | ---: |
@@ -175,22 +287,7 @@ The two medians cover different pairs of sessions.
 In a separate replay of the response policy, **one benign flow triggered an incorrect block**.
 The replay estimates what the router would have done with the recorded traffic.
 
-[Configuration comparison](results/final/three_configs_B.csv) · [Session outcomes](results/final/sessions_B.csv) · [Response replay](results/final/response_actions_profile_B.csv) · [Evaluation log](results/s11_final_eval_B.log)
-
-## Retrained trees on MedSec-25
-
-These scores measure individual flows in the public test split. Attack recall is the share of each
-tree’s attack flows that it flagged.
-
-| Tree | Nodes | Macro F1 | Attack recall | Benign FPR |
-| --- | ---: | ---: | ---: | ---: |
-| Service flooding | 105 | 0.992 | 100% | 2.22% |
-| Server login guessing | 23 | 0.998 | 100% | 0.01% |
-| Attack stage | 323 | 0.945 | 99.82% | 0.86% |
-
-The three compiled trees totaled **3,843 bytes**. Their C predictions matched scikit-learn on
-**60,000 of 60,000** comparisons across 20,000 sampled flows.
-[Model scores](results/s10_retrain.log) · [C export checks](results/s06_export_c.log)
+[Configuration comparison](results/final/three_configs_B.csv) · [Flow counts by activity](results/final/stages_B.csv) · [Session outcomes](results/final/sessions_B.csv) · [Response replay](results/final/response_actions_profile_B.csv) · [Evaluation log](results/s11_final_eval_B.log)
 
 ## Limitations
 
