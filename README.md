@@ -6,9 +6,6 @@ when the device policy permits. Medical devices need no additional software.
 We tested it on a virtual router with one processor core and 128 MiB of memory in a
 [virtual clinic](deploy/lab/TOPOLOGY.md) with a patient monitor, a clinical server and a camera.
 
-Three decision trees share **seven inputs**. In the [final lab evaluation](#final-lab-evaluation),
-the system detected **two of four attack sessions** and raised **four false alerts** in 2.21 hours.
-
 ## How it works
 
 The router groups packets into **flows**, each describing a network conversation. It computes the
