@@ -57,6 +57,22 @@ and ask the response policy to block or unblock the source address.
 1. **Training** → [Clean and label flows](#preprocessing) → [Reduce 32 candidate features to seven](#feature-selection-by-backward-elimination) → Train three trees
 2. **Lab evaluation** → [Retrain with recording A](#model-retraining) → [Fix the alert settings](#alert-filtering-and-communication-profile) → [Evaluate on recording B](#final-lab-evaluation)
 
+## Source code
+
+All source code is in this repository. The `main` branch holds the offline analysis, the router
+flow extractor, the response policy and the virtual clinic. The live detector and the physical
+camera demo are on their own branches.
+
+| Part | Location | Branch |
+| --- | --- | --- |
+| Analysis, training and evaluation | [`src/`](src), [`run_all.sh`](run_all.sh), [`notebooks/`](notebooks) | `main` |
+| Trained trees as C code | [`c/`](c) | `main` |
+| Router flow extractor | [`deploy/extractor/`](deploy/extractor) | `main` |
+| Response policy and firewall control | [`deploy/response/`](deploy/response) | `main` |
+| Virtual clinic and traffic scenarios | [`deploy/lab/`](deploy/lab), [`deploy/scenario/`](deploy/scenario) | `main` |
+| Live detector on the router and the pipeline from flow extractor to response | [`deploy/runtime/`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/codex/wbs9-response-integration/deploy/runtime), [`deploy/integration/`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/codex/wbs9-response-integration/deploy/integration) | [`codex/wbs9-response-integration`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/codex/wbs9-response-integration) |
+| Physical camera demo and operator dashboard | [`deploy/physical-camera/`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids/deploy/physical-camera), [`deploy/dashboard/`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids/deploy/dashboard), [`presentation/`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids/presentation) | [`physical-camera-nids`](https://github.com/dodon7867-droid/medical-iot-lightweight-nids/tree/physical-camera-nids) |
+
 ## Run the analysis
 
 You can [read the final results](#final-lab-evaluation) without downloading any data.
