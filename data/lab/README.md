@@ -28,7 +28,10 @@ the matching time log (with a 2-second margin) and involves that period's source
 - [`results/alerts/runA_v2_timelog_pcap.csv`](../../results/alerts/runA_v2_timelog_pcap.csv)
 - [`results/alerts/runB_v2_timelog_pcap.csv`](../../results/alerts/runB_v2_timelog_pcap.csv)
 
-Every other flow is benign. [`src/lab.py`](../../src/lab.py) holds the exact rule.
+Flows to or from the attacker VM (`203.0.113.7`) that do not match an attack row are assigned
+to the latest attack stage whose start time, minus the same 2-second margin, is no later than
+the flow's start time. Such flows before the first attack stage's start margin are excluded
+as setup traffic. All remaining flows are benign. [`src/lab.py`](../../src/lab.py) holds the exact rule.
 
 ## Checksums
 
