@@ -24,8 +24,9 @@ sha256sum data/MedSec-25.csv
 
 ## Lab recordings
 
-Our lab recordings (runs A and B: pcap files, CICFlowMeter CSVs and time logs) are kept in the team
-Drive, not in this repository. If you copy them here, put them under `data/lab/` (ignored by git).
+The flow files from our virtual clinic (recordings A and B) are in [`data/lab/`](lab/README.md).
+The time logs that mark the attack periods are in [`results/alerts/`](../results/alerts/). The packet
+captures are kept in the team Drive, not in this repository.
 
 ## Citation
 

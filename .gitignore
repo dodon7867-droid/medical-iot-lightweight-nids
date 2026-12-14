@@ -2,10 +2,9 @@
 data/*.csv
 data/*.zip
 
-# lab recordings (pcap and flow CSV) stay in the team Drive, never in the repo
+# lab packet captures stay in the team Drive; the flow CSVs are in data/lab/
 *.pcap
 *.pcapng
-data/lab/
 
 # generated
 outputs/

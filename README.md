@@ -51,8 +51,8 @@ and ask the response policy to block or unblock the source address.
 | Data | Source | How we used it |
 | --- | --- | --- |
 | [MedSec-25](data/README.md) | Public dataset of medical device traffic | Relabel flows, select features and train the initial models. |
-| Recording A | First recording from our [virtual clinic](deploy/lab/TOPOLOGY.md) | Retrain the models, choose alert settings and learn which connections to expect. |
-| Recording B | Separate recording from the same clinic | Keep all settings fixed and measure false alerts, detected attack sessions and detection delay. |
+| [Recording A](data/lab/README.md) | First recording from our [virtual clinic](deploy/lab/TOPOLOGY.md) | Retrain the models, choose alert settings and learn which connections to expect. |
+| [Recording B](data/lab/README.md) | Separate recording from the same clinic | Keep all settings fixed and measure false alerts, detected attack sessions and detection delay. |
 
 1. **Training** → [Clean and label flows](#preprocessing) → [Reduce 32 candidate features to seven](#feature-selection-by-backward-elimination) → Train three trees
 2. **Lab evaluation** → [Retrain with recording A](#model-retraining) → [Fix the alert settings](#alert-filtering-and-communication-profile) → [Evaluate on recording B](#final-lab-evaluation)
@@ -91,9 +91,8 @@ figures and logs in [results/](results/).
 <details>
 <summary>Reproduce the final evaluation with lab recordings A and B</summary>
 
-In addition to MedSec-25, this run requires two flow files available separately from the project
-team. Create `data/lab/` and save them as
-`data/lab/runA_v2_flows.csv` and `data/lab/runB_v2_flows.csv`. The repository includes the
+In addition to MedSec-25, this run uses the two [flow files from our virtual clinic](data/lab/README.md),
+`data/lab/runA_v2_flows.csv` and `data/lab/runB_v2_flows.csv`. The repository also includes the
 [time logs](results/alerts/) that identify the attack periods, the [alert settings](configs/alert_config.json) and the
 [communication profile](configs/profile_lab.json).
 
