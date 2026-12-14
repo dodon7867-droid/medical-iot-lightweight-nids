@@ -54,6 +54,11 @@ and ask the response policy to block or unblock the source address.
 | [Recording A](data/lab/README.md) | First recording from our [virtual clinic](deploy/lab/TOPOLOGY.md) | Retrain the models, choose alert settings and learn which connections to expect. |
 | [Recording B](data/lab/README.md) | Separate recording from the same clinic | Keep all settings fixed and measure false alerts, detected attack sessions and detection delay. |
 
+**Where to get the data**
+
+- MedSec-25: https://www.kaggle.com/datasets/abdullah001234/medsec-25-iomt-cybersecurity-dataset (file hash and license in [`data/README.md`](data/README.md))
+- Recordings A and B: [`data/lab/`](data/lab) in this repository
+
 1. **Training** → [Clean and label flows](#preprocessing) → [Reduce 32 candidate features to seven](#feature-selection-by-backward-elimination) → Train three trees
 2. **Lab evaluation** → [Retrain with recording A](#model-retraining) → [Fix the alert settings](#alert-filtering-and-communication-profile) → [Evaluate on recording B](#final-lab-evaluation)
 
